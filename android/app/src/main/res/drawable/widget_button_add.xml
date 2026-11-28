@@ -6,5 +6,5 @@
         android:startColor="@color/brand_emerald"
         android:endColor="@color/brand_teal"
         android:type="linear" />
-    <corners android:radius="14dp" />
+    <corners android:radius="999dp" />
 </shape>

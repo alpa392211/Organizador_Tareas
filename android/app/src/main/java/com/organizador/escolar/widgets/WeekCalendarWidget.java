@@ -16,15 +16,17 @@ import androidx.core.content.ContextCompat;
 import com.organizador.escolar.MainActivity;
 import com.organizador.escolar.R;
 
-import java.util.Calendar;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.util.Calendar;
+import java.util.Locale;
+
 /**
  * Widget 2: Horario Semanal y Calendario (WeekCalendarWidget)
- * - Muestra las materias reales de cada día (Lunes a Domingo), abreviadas para mostrar mínimo 4 materias por día (+N si hay más).
- * - Modo claro y oscuro automático según el tema del teléfono (values/ y values-night/).
- * - Resalta el día actual y muestra resumen de clases de hoy o próxima entrega.
+ * - Diseño redondeado con píldoras de color por materia (hasta 4 visibles por día + contador "+N").
+ * - Táctil por día: tocar cualquier columna abre el calendario directamente en esa fecha.
+ * - Botones táctiles dedicados: Ver Mes, Materias (+ badge) y barra de resumen.
  */
 public class WeekCalendarWidget extends AppWidgetProvider {
 
@@ -54,7 +56,27 @@ public class WeekCalendarWidget extends AppWidgetProvider {
         R.id.day_num_4, R.id.day_num_5, R.id.day_num_6
     };
 
-    private static final int[][] DAY_SUB_IDS = {
+    private static final int[][] DAY_SUB_WRAP_IDS = {
+        { R.id.day_sub_wrap_0_0, R.id.day_sub_wrap_0_1, R.id.day_sub_wrap_0_2, R.id.day_sub_wrap_0_3 },
+        { R.id.day_sub_wrap_1_0, R.id.day_sub_wrap_1_1, R.id.day_sub_wrap_1_2, R.id.day_sub_wrap_1_3 },
+        { R.id.day_sub_wrap_2_0, R.id.day_sub_wrap_2_1, R.id.day_sub_wrap_2_2, R.id.day_sub_wrap_2_3 },
+        { R.id.day_sub_wrap_3_0, R.id.day_sub_wrap_3_1, R.id.day_sub_wrap_3_2, R.id.day_sub_wrap_3_3 },
+        { R.id.day_sub_wrap_4_0, R.id.day_sub_wrap_4_1, R.id.day_sub_wrap_4_2, R.id.day_sub_wrap_4_3 },
+        { R.id.day_sub_wrap_5_0, R.id.day_sub_wrap_5_1, R.id.day_sub_wrap_5_2, R.id.day_sub_wrap_5_3 },
+        { R.id.day_sub_wrap_6_0, R.id.day_sub_wrap_6_1, R.id.day_sub_wrap_6_2, R.id.day_sub_wrap_6_3 }
+    };
+
+    private static final int[][] DAY_SUB_BG_IDS = {
+        { R.id.day_sub_bg_0_0, R.id.day_sub_bg_0_1, R.id.day_sub_bg_0_2, R.id.day_sub_bg_0_3 },
+        { R.id.day_sub_bg_1_0, R.id.day_sub_bg_1_1, R.id.day_sub_bg_1_2, R.id.day_sub_bg_1_3 },
+        { R.id.day_sub_bg_2_0, R.id.day_sub_bg_2_1, R.id.day_sub_bg_2_2, R.id.day_sub_bg_2_3 },
+        { R.id.day_sub_bg_3_0, R.id.day_sub_bg_3_1, R.id.day_sub_bg_3_2, R.id.day_sub_bg_3_3 },
+        { R.id.day_sub_bg_4_0, R.id.day_sub_bg_4_1, R.id.day_sub_bg_4_2, R.id.day_sub_bg_4_3 },
+        { R.id.day_sub_bg_5_0, R.id.day_sub_bg_5_1, R.id.day_sub_bg_5_2, R.id.day_sub_bg_5_3 },
+        { R.id.day_sub_bg_6_0, R.id.day_sub_bg_6_1, R.id.day_sub_bg_6_2, R.id.day_sub_bg_6_3 }
+    };
+
+    private static final int[][] DAY_SUB_TXT_IDS = {
         { R.id.day_sub_0_0, R.id.day_sub_0_1, R.id.day_sub_0_2, R.id.day_sub_0_3 },
         { R.id.day_sub_1_0, R.id.day_sub_1_1, R.id.day_sub_1_2, R.id.day_sub_1_3 },
         { R.id.day_sub_2_0, R.id.day_sub_2_1, R.id.day_sub_2_2, R.id.day_sub_2_3 },
@@ -62,6 +84,11 @@ public class WeekCalendarWidget extends AppWidgetProvider {
         { R.id.day_sub_4_0, R.id.day_sub_4_1, R.id.day_sub_4_2, R.id.day_sub_4_3 },
         { R.id.day_sub_5_0, R.id.day_sub_5_1, R.id.day_sub_5_2, R.id.day_sub_5_3 },
         { R.id.day_sub_6_0, R.id.day_sub_6_1, R.id.day_sub_6_2, R.id.day_sub_6_3 }
+    };
+
+    private static final int[] DAY_EMPTY_IDS = {
+        R.id.day_empty_0, R.id.day_empty_1, R.id.day_empty_2, R.id.day_empty_3,
+        R.id.day_empty_4, R.id.day_empty_5, R.id.day_empty_6
     };
 
     private static final int[] DAY_MORE_IDS = {
@@ -77,6 +104,14 @@ public class WeekCalendarWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         updateWidgets(context, appWidgetManager, appWidgetIds);
+    }
+
+    private static PendingIntent buildDeepLink(Context context, ComponentName comp, int reqCode, String uriStr) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uriStr));
+        intent.setComponent(comp);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        return PendingIntent.getActivity(
+                context, reqCode, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     public static void updateWidgets(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -136,6 +171,9 @@ public class WeekCalendarWidget extends AppWidgetProvider {
                 : (pendingTotal == 1 ? "1 pendiente" : pendingTotal + " pendientes"));
 
         int colorWhite = ContextCompat.getColor(context, R.color.widget_text_white);
+        int colorPrimary = ContextCompat.getColor(context, R.color.widget_text_primary);
+        int colorSecondary = ContextCompat.getColor(context, R.color.widget_text_secondary);
+        int colorMuted = ContextCompat.getColor(context, R.color.widget_text_muted);
         int colorDotTask = ContextCompat.getColor(context, R.color.dot_task);
         int colorDotReminder = ContextCompat.getColor(context, R.color.dot_reminder);
         int colorAccent = ContextCompat.getColor(context, R.color.dot_class);
@@ -159,9 +197,15 @@ public class WeekCalendarWidget extends AppWidgetProvider {
                 views.setTextViewText(R.id.widget_week_cal_summary, summaryText);
 
                 for (int i = 0; i < 7; i++) {
-                    String dayName;
-                    int dayNum;
-                    boolean isToday;
+                    Calendar cellCal = (Calendar) weekStart.clone();
+                    cellCal.add(Calendar.DAY_OF_MONTH, i);
+                    String isoDate = String.format(Locale.US, "%04d-%02d-%02d",
+                            cellCal.get(Calendar.YEAR), cellCal.get(Calendar.MONTH) + 1, cellCal.get(Calendar.DAY_OF_MONTH));
+
+                    String dayName = DAY_LETTERS[i];
+                    int dayNum = cellCal.get(Calendar.DAY_OF_MONTH);
+                    boolean isToday = (cellCal.get(Calendar.YEAR) == todayYear
+                            && cellCal.get(Calendar.DAY_OF_YEAR) == todayDayOfYear);
                     boolean hasTasks = false;
                     boolean hasReminders = false;
                     JSONArray daySubjects = null;
@@ -170,18 +214,12 @@ public class WeekCalendarWidget extends AppWidgetProvider {
                         JSONObject day = weekDays.optJSONObject(i);
                         String rawDayName = day.optString("dayName", DAY_LETTERS[i]);
                         dayName = rawDayName.isEmpty() ? DAY_LETTERS[i] : rawDayName.substring(0, 1);
-                        dayNum = day.optInt("dayNumber", i + 1);
-                        isToday = day.optBoolean("isToday", false);
+                        dayNum = day.optInt("dayNumber", dayNum);
+                        isoDate = day.optString("date", isoDate);
+                        isToday = day.optBoolean("isToday", isToday);
                         hasTasks = day.optBoolean("hasTasks", false);
                         hasReminders = day.optBoolean("hasReminders", false);
                         daySubjects = day.optJSONArray("subjects");
-                    } else {
-                        Calendar cellCal = (Calendar) weekStart.clone();
-                        cellCal.add(Calendar.DAY_OF_MONTH, i);
-                        dayName = DAY_LETTERS[i];
-                        dayNum = cellCal.get(Calendar.DAY_OF_MONTH);
-                        isToday = (cellCal.get(Calendar.YEAR) == todayYear
-                                && cellCal.get(Calendar.DAY_OF_YEAR) == todayDayOfYear);
                     }
 
                     int subjectCount = daySubjects != null ? daySubjects.length() : 0;
@@ -196,23 +234,24 @@ public class WeekCalendarWidget extends AppWidgetProvider {
                         views.setTextColor(DAY_NUM_IDS[i], colorWhite);
                     } else if (hasAnyActivity) {
                         views.setInt(DAY_COL_IDS[i], "setBackgroundResource", R.drawable.widget_day_cell_active);
+                        views.setTextColor(DAY_NAME_IDS[i], colorSecondary);
+                        views.setTextColor(DAY_NUM_IDS[i], colorPrimary);
                     } else {
                         views.setInt(DAY_COL_IDS[i], "setBackgroundResource", R.drawable.widget_day_cell);
+                        views.setTextColor(DAY_NAME_IDS[i], colorSecondary);
+                        views.setTextColor(DAY_NUM_IDS[i], colorPrimary);
                     }
 
-                    // Poblar hasta 4 materias visibles por día (+N si hay más de 4)
+                    // Píldoras redondeadas de materias (hasta 4/día + "+N")
                     if (subjectCount == 0) {
-                        views.setViewVisibility(DAY_SUB_IDS[i][0], View.VISIBLE);
-                        views.setTextViewText(DAY_SUB_IDS[i][0], "—");
-                        if (isToday) {
-                            views.setTextColor(DAY_SUB_IDS[i][0], colorWhite);
-                            views.setInt(DAY_SUB_IDS[i][0], "setBackgroundResource", 0);
-                        }
-                        for (int s = 1; s < 4; s++) {
-                            views.setViewVisibility(DAY_SUB_IDS[i][s], View.GONE);
+                        views.setViewVisibility(DAY_EMPTY_IDS[i], View.VISIBLE);
+                        views.setTextColor(DAY_EMPTY_IDS[i], isToday ? colorWhite : colorMuted);
+                        for (int s = 0; s < 4; s++) {
+                            views.setViewVisibility(DAY_SUB_WRAP_IDS[i][s], View.GONE);
                         }
                         views.setViewVisibility(DAY_MORE_IDS[i], View.GONE);
                     } else {
+                        views.setViewVisibility(DAY_EMPTY_IDS[i], View.GONE);
                         int visibleSlots = Math.min(4, subjectCount);
                         for (int s = 0; s < 4; s++) {
                             if (s < visibleSlots) {
@@ -227,19 +266,19 @@ public class WeekCalendarWidget extends AppWidgetProvider {
                                     subColor = Color.parseColor(colorHex);
                                 } catch (Exception ignored) {}
 
-                                views.setViewVisibility(DAY_SUB_IDS[i][s], View.VISIBLE);
-                                views.setTextViewText(DAY_SUB_IDS[i][s], label);
-                                views.setInt(DAY_SUB_IDS[i][s], "setBackgroundColor", subColor);
-                                views.setTextColor(DAY_SUB_IDS[i][s], colorWhite);
+                                views.setViewVisibility(DAY_SUB_WRAP_IDS[i][s], View.VISIBLE);
+                                views.setTextViewText(DAY_SUB_TXT_IDS[i][s], label);
+                                views.setInt(DAY_SUB_BG_IDS[i][s], "setColorFilter", subColor);
+                                views.setTextColor(DAY_SUB_TXT_IDS[i][s], colorWhite);
                             } else {
-                                views.setViewVisibility(DAY_SUB_IDS[i][s], View.GONE);
+                                views.setViewVisibility(DAY_SUB_WRAP_IDS[i][s], View.GONE);
                             }
                         }
 
                         if (subjectCount > 4) {
                             views.setViewVisibility(DAY_MORE_IDS[i], View.VISIBLE);
                             views.setTextViewText(DAY_MORE_IDS[i], "+" + (subjectCount - 4));
-                            if (isToday) views.setTextColor(DAY_MORE_IDS[i], colorWhite);
+                            views.setTextColor(DAY_MORE_IDS[i], isToday ? colorWhite : colorSecondary);
                         } else {
                             views.setViewVisibility(DAY_MORE_IDS[i], View.GONE);
                         }
@@ -257,16 +296,23 @@ public class WeekCalendarWidget extends AppWidgetProvider {
                     } else if (hasReminders) {
                         views.setTextColor(DAY_DOTS_IDS[i], colorDotReminder);
                     }
+
+                    // Acción táctil por día: abre el calendario directamente en esa fecha
+                    views.setOnClickPendingIntent(
+                            DAY_COL_IDS[i],
+                            buildDeepLink(context, mainComp, 220 + i,
+                                    "organizador://app?action=calendar_date&date=" + Uri.encode(isoDate))
+                    );
                 }
 
-                Intent calIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("organizador://app?action=open_calendar"));
-                calIntent.setComponent(mainComp);
-                calIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                PendingIntent calPendingIntent = PendingIntent.getActivity(
-                        context, 201, calIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-
-                views.setOnClickPendingIntent(R.id.widget_week_cal_btn_open, calPendingIntent);
-                views.setOnClickPendingIntent(R.id.widget_week_calendar_root, calPendingIntent);
+                views.setOnClickPendingIntent(R.id.widget_week_cal_btn_open,
+                        buildDeepLink(context, mainComp, 201, "organizador://app?action=calendar_view"));
+                views.setOnClickPendingIntent(R.id.widget_week_cal_inst_badge,
+                        buildDeepLink(context, mainComp, 202, "organizador://app?action=subjects"));
+                views.setOnClickPendingIntent(R.id.widget_week_cal_summary_strip,
+                        buildDeepLink(context, mainComp, 203, "organizador://app?action=subjects"));
+                views.setOnClickPendingIntent(R.id.widget_week_calendar_root,
+                        buildDeepLink(context, mainComp, 204, "organizador://app?action=calendar_view"));
 
                 appWidgetManager.updateAppWidget(appWidgetId, views);
             } catch (Exception e) {

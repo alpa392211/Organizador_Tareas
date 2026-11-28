@@ -10,16 +10,16 @@ const APP_PKG_VERSION = require('../package.json').version;
 
 const tests = [
     // =========================================================================
-    // F01: Version Bump 1.7.1 & Scoped Changelog (Boundary & Corner)
+    // F01: Version Bump 1.7.2 & Scoped Changelog (Boundary & Corner)
     // =========================================================================
     {
         id: 'T2_F01_01_semver_strict_pattern',
         feature: 'F01',
-        name: 'package.json version matches strict semver 1.7.1',
+        name: 'package.json version matches strict semver 1.7.2',
         run: async (page, helpers) => {
             const pkgPath = path.join(helpers.PROJECT_ROOT, 'package.json');
             const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-            helpers.assertEqual(pkg.version, '1.7.1', 'package.json version must be 1.7.1');
+            helpers.assertEqual(pkg.version, '1.7.2', 'package.json version must be 1.7.2');
         }
     },
     {
@@ -31,7 +31,7 @@ const tests = [
                 localStorage.setItem('org_escolar_last_version', '');
             });
             const fallback = await page.evaluate(() => {
-                return window.StorageModule?.getLastSeenVersion?.() || '1.7.1';
+                return window.StorageModule?.getLastSeenVersion?.() || '1.7.2';
             });
             helpers.assert(typeof fallback === 'string' && fallback.length > 0, 'Fallback version must be a non-empty string');
         }
@@ -39,14 +39,14 @@ const tests = [
     {
         id: 'T2_F01_03_changelog_modal_dismiss_records_version',
         feature: 'F01',
-        name: 'Dismissing changelog modal records target 1.7.1 version in LocalStorage',
+        name: 'Dismissing changelog modal records target 1.7.2 version in LocalStorage',
         run: async (page, helpers) => {
             await page.evaluate(() => {
                 window.OrganizadorApp?.openChangelogModal?.();
                 document.getElementById('changelog-confirm-btn')?.click();
             });
             const saved = await page.evaluate(() => localStorage.getItem('org_escolar_last_version'));
-            helpers.assertEqual(saved, '1.7.1', 'LocalStorage must record version 1.7.1');
+            helpers.assertEqual(saved, '1.7.2', 'LocalStorage must record version 1.7.2');
         }
     },
     {
@@ -2617,7 +2617,7 @@ const tests = [
                     }
                     const exported = window.StorageModule?.exportJson?.() || '';
 
-                    // Test blur, scrim & focal point UI sliders
+                    // Test blur & scrim UI sliders (Horizontal/Vertical focal sliders intentionally removed in v1.7.2)
                     const setSlider = (id, val) => {
                         const el = document.getElementById(id);
                         if (!el) return;
@@ -2625,8 +2625,8 @@ const tests = [
                         el.dispatchEvent(new Event('input', { bubbles: true }));
                     };
                     const initialBrightScrim = window.StorageModule?.getBackgroundScrim?.();
-                    setSlider('settings-bg-focal-x', 25);
-                    setSlider('settings-bg-focal-y', 75);
+                    const hasFocalX = Boolean(document.getElementById('settings-bg-focal-x'));
+                    const hasFocalY = Boolean(document.getElementById('settings-bg-focal-y'));
                     setSlider('settings-bg-blur-range', 12);
                     setSlider('settings-bg-scrim-range', -30);
 
@@ -2642,7 +2642,8 @@ const tests = [
                         lsHasPhoto,
                         exportHasPhoto: exported.includes('data:image'),
                         photoSize: photoEl?.style.backgroundSize || '',
-                        photoPos: photoEl?.style.backgroundPosition || '',
+                        hasFocalX,
+                        hasFocalY,
                         photoFilter: photoEl?.style.filter || '',
                         scrimColor: scrimEl?.style.backgroundColor || ''
                     };
@@ -2656,7 +2657,7 @@ const tests = [
                 helpers.assertFalse(afterUpload.lsHasPhoto, 'Mi foto must NEVER be saved in localStorage');
                 helpers.assertFalse(afterUpload.exportHasPhoto, 'Mi foto must NEVER be exported in JSON backups');
                 helpers.assertEqual(afterUpload.photoSize, 'cover', 'Background photo must render with background-size: cover');
-                helpers.assertEqual(afterUpload.photoPos, '25% 75%', 'Focal point controls must update backgroundPosition');
+                helpers.assertFalse(afterUpload.hasFocalX || afterUpload.hasFocalY, 'Horizontal/Vertical focal sliders must be removed from background settings');
                 helpers.assertIncludes(afterUpload.photoFilter, 'blur(12px)', 'Blur slider must update backdrop filter on photo');
                 helpers.assertIncludes(afterUpload.scrimColor, '255, 255, 255', 'Negative scrim must lighten using white overlay');
 
@@ -3160,7 +3161,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.1');
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3248,7 +3249,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.1');
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3291,7 +3292,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.1');
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3333,7 +3334,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.1');
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3364,7 +3365,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.1');
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -5763,7 +5764,7 @@ const tests = [
             await page.evaluate(() => {
                 localStorage.setItem('org_escolar_onboarding_completed_v1', 'true');
                 localStorage.setItem('org_escolar_cycle_configured_v1', 'true');
-                localStorage.setItem('org_escolar_last_version', '1.7.1');
+                localStorage.setItem('org_escolar_last_version', '1.7.2');
                 window.StorageModule?.saveSubjects?.([
                     { id: 'sub_sel_1', name: 'Matemáticas', color: '#4f46e5' }
                 ]);
@@ -5997,7 +5998,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.1');
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6047,7 +6048,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.1');
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6110,7 +6111,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.1');
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6211,7 +6212,7 @@ const tests = [
         }
     },
     // =========================================================================
-    // F33: v1.7.1 Regressions (Drag commit, Nav no-drag, Light clarity, Drawer, Accordion framing, Tour tone, Blur wave)
+    // F33: v1.7.2 Regressions (Drag commit, Nav no-drag, Light clarity, Drawer, Accordion framing, Tour tone, Blur wave)
     // =========================================================================
     {
         id: 'T2_F33_01_v171_drag_nav_light_drawer_settings_tour_theme_perf',
@@ -6224,7 +6225,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.1');
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
                 window.StorageModule?.unlockCode?.('APOLLO11');
@@ -6343,32 +6344,40 @@ const tests = [
                 };
             });
 
-            // 4. Tour steady backdrop tone & Theme Blur Wave
+            // 4. Spotlight Welcome Tour inverse-mask & Theme Cascade + Background Sweep
             const tourAndWaveResult = await page.evaluate(async () => {
                 const Tour = window.TourModule;
                 Tour.start({ force: true, startIndex: 0 });
-                const bgStep1 = getComputedStyle(document.querySelector('.tour-backdrop')).backgroundColor;
-                const shadow1 = getComputedStyle(document.getElementById('tour-spotlight-ring')).boxShadow;
-                Tour.goTo(6);
-                const bgStep7 = getComputedStyle(document.querySelector('.tour-backdrop')).backgroundColor;
-                const shadow7 = getComputedStyle(document.getElementById('tour-spotlight-ring')).boxShadow;
+                const introCentered = document.getElementById('welcome-tour-root')?.classList.contains('is-centered-step') === true;
+                const introBackdrop = getComputedStyle(document.querySelector('.wt-backdrop-dim')).backgroundColor;
+                Tour.goTo(1);
+                const spotNotCentered = document.getElementById('welcome-tour-root')?.classList.contains('is-centered-step') === false;
+                const spotBackdrop = getComputedStyle(document.querySelector('.wt-backdrop-dim')).backgroundColor;
+                const spotShadow = getComputedStyle(document.querySelector('.wt-spotlight')).boxShadow;
                 Tour.close(true);
 
-                // Theme Blur Wave transition
+                // Theme Sweep + Block Cascade transition
                 const wasDark = document.documentElement.classList.contains('dark');
                 window.OrganizadorApp?.toggleTheme?.();
-                await new Promise(r => setTimeout(r, 60));
-                const waveMounted = Boolean(document.querySelector('.theme-blur-wave'));
-                await new Promise(r => setTimeout(r, 680));
+                await new Promise(r => setTimeout(r, 50));
+                const sweepMounted = Boolean(document.querySelector('.theme-bg-sweep-host'));
+                const cascadeActive = document.documentElement.classList.contains('theme-cascade-active');
+                const cascadeBlocks = document.querySelectorAll('.theme-cascade-block').length;
+                await new Promise(r => setTimeout(r, 560));
                 const isDarkAfter = document.documentElement.classList.contains('dark');
-                const waveUnmounted = !document.querySelector('.theme-blur-wave');
+                const sweepUnmounted = !document.querySelector('.theme-bg-sweep-host') && !document.documentElement.classList.contains('theme-cascade-active');
 
                 return {
-                    bgConsistent: bgStep1 === bgStep7,
-                    no9999Shadow: !String(shadow1).includes('9999px') && !String(shadow7).includes('9999px'),
-                    waveMounted,
+                    introCentered,
+                    spotNotCentered,
+                    spotBackdropTransparent: spotBackdrop === 'rgba(0, 0, 0, 0)' || spotBackdrop === 'transparent',
+                    introBackdropDimmed: introBackdrop !== 'rgba(0, 0, 0, 0)',
+                    hasInverseMaskShadow: String(spotShadow).includes('9999px'),
+                    sweepMounted,
+                    cascadeActive,
+                    cascadeBlocks,
                     themeToggled: wasDark !== isDarkAfter,
-                    waveUnmounted
+                    sweepUnmounted
                 };
             });
 
@@ -6384,9 +6393,92 @@ const tests = [
             helpers.assertTrue(uiChecks.fillAlpha <= 0.30, `Light Vault theme glass fill alpha (${uiChecks.fillAlpha}) must stay <= 0.30`);
             helpers.assertTrue(uiChecks.lightNotesInkDark && uiChecks.lightGalleryInkDark, 'Light mode Notas & Galeria buttons must keep dark readable ink');
             helpers.assertTrue(framingResult.ok, `Settings accordion must auto-frame cleanly below header (got top=${framingResult.cardTop}, hdrBottom=${framingResult.hdrBottom})`);
-            helpers.assertTrue(tourAndWaveResult.bgConsistent, 'Tour backdrop background tone must stay steady across steps');
-            helpers.assertTrue(tourAndWaveResult.no9999Shadow, 'Tour spotlight must not cast 9999px double-backdrop shadow');
-            helpers.assertTrue(tourAndWaveResult.waveMounted && tourAndWaveResult.waveUnmounted && tourAndWaveResult.themeToggled, 'Theme blur wave must mount cleanly, toggle theme, and clean up');
+            helpers.assertTrue(tourAndWaveResult.introCentered && tourAndWaveResult.introBackdropDimmed, 'Spotlight tour intro must center card with dimmed backdrop');
+            helpers.assertTrue(tourAndWaveResult.spotNotCentered && tourAndWaveResult.spotBackdropTransparent && tourAndWaveResult.hasInverseMaskShadow, 'Spotlight tour step must use 9999px inverse-mask shadow with transparent backdrop');
+            helpers.assertTrue(tourAndWaveResult.sweepMounted && tourAndWaveResult.cascadeActive && tourAndWaveResult.cascadeBlocks >= 2 && tourAndWaveResult.sweepUnmounted && tourAndWaveResult.themeToggled, 'Theme sweep + progressive block cascade must mount, cascade blocks, toggle theme, and clean up');
+        }
+    },
+    // =========================================================================
+    // F34: v1.7.2 Regressions (Liquid Glass suave translucency, Sidebar blur, Calendar perf & Tablet split)
+    // =========================================================================
+    {
+        id: 'T2_F34_01_v172_glass_suave_sidebar_blur_calendar_perf_tablet',
+        feature: 'F34',
+        name: 'Verify suave Liquid Glass keeps sliding pills translucent, sidebar has enhanced blur, calendar avoids nested cell blur and uses 2-col tablet split',
+        run: async (page, helpers) => {
+            await helpers.resetPageState(page);
+            await page.setViewport({ width: 1024, height: 768, isMobile: false, hasTouch: true });
+            await page.evaluate(() => {
+                localStorage.setItem('org_escolar_initialized_v3', 'true');
+                window.StorageModule?.setOnboardingCompleted?.(true);
+                window.StorageModule?.setCycleConfigured?.(true);
+                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setTourCompleted?.(true);
+                window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
+            });
+            await page.reload({ waitUntil: 'load' });
+            await new Promise(r => setTimeout(r, 150));
+
+            const res = await page.evaluate(() => {
+                // 1. Liquid Glass "suave" keeps sliding pills translucent (not opaque)
+                window.OrganizadorApp?.applyGlassIntensity?.('suave');
+                window.OrganizadorApp?.switchView?.('tasks');
+                const ind = document.querySelector('#view-tasks .segmented-glass-indicator');
+                const indAlpha = parseFloat(getComputedStyle(ind).getPropertyValue('--lgx-fill-a')) || 0;
+                const btnZ = parseInt(getComputedStyle(document.querySelector('#view-tasks .segmented-control-track > button')).zIndex || '0', 10);
+                window.OrganizadorApp?.applyGlassIntensity?.('normal');
+
+                // 2. Sidebar enhanced blur
+                const drawer = document.getElementById('sidebar-drawer');
+                const drawerBlur = getComputedStyle(drawer).backdropFilter || getComputedStyle(drawer).webkitBackdropFilter || '';
+                const backdropBlur = getComputedStyle(document.getElementById('drawer-backdrop')).backdropFilter || '';
+
+                // 3. Calendar fast selection (same-month click does not rebuild DOM nodes) + zero nested cell blur + tablet 2-col split
+                window.OrganizadorApp?.switchView?.('calendar');
+                const splitCols = getComputedStyle(document.querySelector('#view-calendar .cal-split-layout')).gridTemplateColumns;
+                const firstCell = document.querySelector('#cal-view-days-grid .cal-day-cell');
+                const secondCell = document.querySelectorAll('#cal-view-days-grid .cal-day-cell')[5];
+                const cellRefBefore = firstCell;
+                secondCell?.click();
+                const sameNodeAfterClick = document.querySelector('#cal-view-days-grid .cal-day-cell') === cellRefBefore;
+                const secondSelected = secondCell?.classList.contains('cal-day-selected') === true;
+
+                // Open modal and confirm day cells have NO nested backdrop-filter
+                window.CalendarModule?.openModal?.();
+                const modalCell = document.querySelector('#cal-days-grid .cal-day-cell');
+                const modalCellBlur = modalCell ? (getComputedStyle(modalCell).backdropFilter || 'none') : 'none';
+                window.CalendarModule?.closeModal?.();
+
+                // 4. Widget payload includes subjectsByDay for Monthly Calendar widget
+                window.WidgetSyncModule?.sync?.();
+                const payload = JSON.parse(localStorage.getItem('org_escolar_widget_payload') || '{}');
+
+                return {
+                    indAlpha,
+                    btnZ,
+                    drawerBlur,
+                    backdropBlur,
+                    splitColCount: splitCols ? splitCols.trim().split(/\s+/).length : 1,
+                    sameNodeAfterClick,
+                    secondSelected,
+                    modalCellBlur,
+                    hasSubjectsByDay: Boolean(payload.subjectsByDay && Array.isArray(payload.subjectsByDay.lun)),
+                    docOverflow: document.documentElement.scrollWidth <= window.innerWidth + 1
+                };
+            });
+
+            await page.setViewport({ width: 1280, height: 800, isMobile: false, hasTouch: false });
+            await helpers.resetPageState(page);
+
+            helpers.assertTrue(res.indAlpha > 0 && res.indAlpha <= 0.26, `Suave Liquid Glass indicator alpha (${res.indAlpha}) must stay translucent <= 0.26`);
+            helpers.assertTrue(res.btnZ >= 3, `Segmented buttons in suave mode must stay above indicator (zIndex=${res.btnZ})`);
+            helpers.assertIncludes(res.drawerBlur, 'blur', 'Sidebar drawer must apply backdrop-filter blur');
+            helpers.assertIncludes(res.backdropBlur, 'blur', 'Sidebar drawer backdrop must apply subtle blur');
+            helpers.assertEqual(res.splitColCount, 2, 'Tablet calendar view must render 2-column split layout');
+            helpers.assertTrue(res.sameNodeAfterClick && res.secondSelected, 'Clicking a day in same month must update selection without rebuilding grid DOM');
+            helpers.assertEqual(res.modalCellBlur, 'none', 'Calendar modal day cells must not use nested backdrop-filter');
+            helpers.assertTrue(res.hasSubjectsByDay, 'WidgetSyncModule payload must expose subjectsByDay for Monthly Calendar widget');
+            helpers.assertTrue(res.docOverflow, 'Tablet viewport must have 0px horizontal overflow');
         }
     }
 ];

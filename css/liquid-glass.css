@@ -174,18 +174,40 @@ html .app-switch-thumb[data-lg-surface] {
 }
 
 /* ---------------------------------------------------------------------------
-   5) Intensidad "Suave": sin refracción, vidrio simple y ligero
+   5) Intensidad "Suave": sin refracción pesada, pero mantiene cristal translúcido
+      (nunca se vuelve opaco ni tapa las etiquetas al deslizar)
    ------------------------------------------------------------------------- */
 html[data-glass-intensity="suave"] .segmented-glass-indicator,
 html[data-glass-intensity="suave"] .nav-sliding-indicator,
 html[data-glass-intensity="suave"] .chip-glass-indicator {
-    --lgx-fill-a: 0.30;
-    backdrop-filter: blur(3px) saturate(150%) !important;
-    -webkit-backdrop-filter: blur(3px) saturate(150%) !important;
+    --lgx-fill-a: 0.20;
+    backdrop-filter: blur(5px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(5px) saturate(145%) !important;
+}
+html.dark[data-glass-intensity="suave"] .segmented-glass-indicator,
+html.dark[data-glass-intensity="suave"] .nav-sliding-indicator,
+html.dark[data-glass-intensity="suave"] .chip-glass-indicator {
+    --lgx-fill-a: 0.22;
+}
+html[data-glass-intensity="suave"] .segmented-control-track > button,
+html[data-glass-intensity="suave"] .notes-segmented-control > button {
+    z-index: 3 !important;
+}
+html[data-glass-intensity="suave"] .segmented-glass-indicator,
+html[data-glass-intensity="suave"] .chip-glass-indicator {
+    z-index: 1;
 }
 html[data-glass-intensity="suave"] .segmented-glass-indicator::after,
 html[data-glass-intensity="suave"] .nav-sliding-indicator::after,
-html[data-glass-intensity="suave"] .chip-glass-indicator::after { opacity: 0.25; }
+html[data-glass-intensity="suave"] .chip-glass-indicator::after { opacity: 0.22; }
+html[data-glass-intensity="suave"] .app-switch-thumb[data-lg-surface] {
+    background-color: rgba(255, 255, 255, 0.36) !important;
+    backdrop-filter: blur(4px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(4px) saturate(140%) !important;
+}
+html.dark[data-glass-intensity="suave"] .app-switch-thumb[data-lg-surface] {
+    background-color: rgba(226, 232, 240, 0.30) !important;
+}
 
 /* ---------------------------------------------------------------------------
    6) Accesibilidad: transparencia reducida => vidrio sólido legible

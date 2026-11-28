@@ -226,6 +226,7 @@ window.WidgetSyncModule = (() => {
                 lastUpdated: Date.now(),
                 institution: { name: instLabel },
                 quickTask: quickTaskData,
+                subjectsByDay: subjectsByDayId,
                 weekCalendar: {
                     monthTitle: `${MONTHS_ES[now.getMonth()]} ${now.getFullYear()}`,
                     todaySubjectsSummary,
@@ -271,10 +272,12 @@ window.WidgetSyncModule = (() => {
         checkLaunchIntent() {
             const urlParams = new URLSearchParams(window.location.search);
             const action = urlParams.get('action') || (window.location.hash ? window.location.hash.replace('#', '') : '');
+            const date = urlParams.get('date') || '';
+            const taskId = urlParams.get('task_id') || '';
 
             if (action) {
                 setTimeout(() => {
-                    this.executeAction(action);
+                    this.executeAction(action, { date, taskId });
                 }, 350);
             }
         },
@@ -283,8 +286,10 @@ window.WidgetSyncModule = (() => {
             try {
                 const url = new URL(urlStr);
                 const action = url.searchParams.get('action');
+                const date = url.searchParams.get('date') || '';
+                const taskId = url.searchParams.get('task_id') || '';
                 if (action) {
-                    this.executeAction(action);
+                    this.executeAction(action, { date, taskId });
                     return;
                 }
             } catch {
@@ -294,6 +299,11 @@ window.WidgetSyncModule = (() => {
                 this.executeAction('new_task');
             } else if (String(urlStr).includes('action=new_note')) {
                 this.executeAction('new_note');
+            } else if (String(urlStr).includes('action=calendar_view')) {
+                this.executeAction('calendar_view');
+            } else if (String(urlStr).includes('action=calendar_date')) {
+                const m = /date=(\d{4}-\d{2}-\d{2})/.exec(String(urlStr));
+                this.executeAction('calendar_date', { date: m ? m[1] : '' });
             } else if (String(urlStr).includes('action=open_calendar')) {
                 this.executeAction('open_calendar');
             } else if (String(urlStr).includes('action=tasks')) {
@@ -305,7 +315,8 @@ window.WidgetSyncModule = (() => {
             }
         },
 
-        executeAction(action) {
+        executeAction(action, extra = {}) {
+            const date = extra && typeof extra === 'object' ? (extra.date || '') : '';
             if (action === 'new_task') {
                 window.OrganizadorApp?.switchView?.('tasks');
                 window.TasksModule?.openAddModal?.();
@@ -320,8 +331,12 @@ window.WidgetSyncModule = (() => {
                 window.OrganizadorApp?.switchView?.('notes');
                 window.NotesModule?.openAddModal?.();
                 window.showNotification?.('Acceso rápido desde Widget: Nueva Nota', 'info');
+            } else if (action === 'calendar_date' && date) {
+                window.CalendarModule?.selectDate?.(date, { openFullView: true });
+            } else if (action === 'calendar_view') {
+                window.OrganizadorApp?.switchView?.('calendar');
             } else if (action === 'open_calendar') {
-                window.CalendarModule?.openModal?.();
+                window.CalendarModule?.openModal?.(date || null);
             }
         }
     };

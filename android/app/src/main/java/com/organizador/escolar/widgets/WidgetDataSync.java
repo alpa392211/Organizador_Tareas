@@ -66,6 +66,13 @@ public class WidgetDataSync {
         if (deadlinesIds != null && deadlinesIds.length > 0) {
             TaskDeadlinesWidget.updateWidgets(context, manager, deadlinesIds);
         }
+
+        // 4. Refrescar Widget de Calendario Mensual Completo
+        ComponentName monthCalComponent = new ComponentName(context, MonthCalendarWidget.class);
+        int[] monthCalIds = manager.getAppWidgetIds(monthCalComponent);
+        if (monthCalIds != null && monthCalIds.length > 0) {
+            MonthCalendarWidget.updateWidgets(context, manager, monthCalIds);
+        }
     }
 
     // ==========================================

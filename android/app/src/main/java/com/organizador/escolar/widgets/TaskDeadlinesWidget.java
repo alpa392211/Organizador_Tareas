@@ -16,13 +16,21 @@ import org.json.JSONObject;
 
 /**
  * Widget 3: Calendario de Fechas de Entrega de Tareas (TaskDeadlinesWidget)
- * Usa referencias directas R.* y PendingIntents explícitos compatibles con Android 14+.
+ * Diseño redondeado con botones táctiles directos (Tareas, Calendario, + Tarea y cada elemento).
  */
 public class TaskDeadlinesWidget extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         updateWidgets(context, appWidgetManager, appWidgetIds);
+    }
+
+    private static PendingIntent buildActionIntent(Context context, ComponentName comp, int reqCode, String action) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("organizador://app?action=" + Uri.encode(action)));
+        intent.setComponent(comp);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        return PendingIntent.getActivity(
+                context, reqCode, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     public static void updateWidgets(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -52,19 +60,17 @@ public class TaskDeadlinesWidget extends AppWidgetProvider {
                 views.setRemoteAdapter(R.id.widget_deadlines_list, serviceIntent);
                 views.setEmptyView(R.id.widget_deadlines_list, R.id.widget_deadlines_empty);
 
-                Intent addIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("organizador://app?action=new_task"));
-                addIntent.setComponent(mainComp);
-                addIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                PendingIntent addPendingIntent = PendingIntent.getActivity(
-                        context, 301, addIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                views.setOnClickPendingIntent(R.id.widget_deadlines_btn_add, addPendingIntent);
+                PendingIntent tasksIntent = buildActionIntent(context, mainComp, 302, "tasks");
+                PendingIntent addIntent = buildActionIntent(context, mainComp, 301, "new_task");
+                PendingIntent calIntent = buildActionIntent(context, mainComp, 303, "calendar_view");
+                PendingIntent subjectsIntent = buildActionIntent(context, mainComp, 304, "subjects");
 
-                Intent itemClickIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("organizador://app?action=tasks"));
-                itemClickIntent.setComponent(mainComp);
-                itemClickIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                PendingIntent itemClickPendingIntent = PendingIntent.getActivity(
-                        context, 302, itemClickIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                views.setPendingIntentTemplate(R.id.widget_deadlines_list, itemClickPendingIntent);
+                views.setOnClickPendingIntent(R.id.widget_deadlines_header_title, tasksIntent);
+                views.setOnClickPendingIntent(R.id.widget_deadlines_inst_badge, subjectsIntent);
+                views.setOnClickPendingIntent(R.id.widget_deadlines_btn_cal, calIntent);
+                views.setOnClickPendingIntent(R.id.widget_deadlines_btn_add, addIntent);
+                views.setOnClickPendingIntent(R.id.widget_deadlines_empty, addIntent);
+                views.setPendingIntentTemplate(R.id.widget_deadlines_list, tasksIntent);
 
                 appWidgetManager.updateAppWidget(appWidgetId, views);
                 appWidgetManager.notifyAppWidgetViewDataChanged(appWidgetId, R.id.widget_deadlines_list);

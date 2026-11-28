@@ -1527,8 +1527,6 @@
             const adjustPhotoBtn = document.getElementById('settings-bg-photo-adjust-btn');
             const clearPhotoBtn = document.getElementById('settings-bg-photo-clear-btn');
             const customControls = document.getElementById('settings-bg-custom-controls');
-            const focalPreview = document.getElementById('settings-bg-focal-preview');
-            const focalDot = document.getElementById('settings-bg-focal-dot');
 
             if (uploadBtn) {
                 uploadBtn.disabled = isMono;
@@ -1545,20 +1543,8 @@
             if (clearPhotoBtn) clearPhotoBtn.classList.toggle('hidden', !hasPhoto);
             if (customControls) customControls.classList.toggle('hidden', !hasPhoto || isMono);
 
-            const focal = Storage.getBackgroundFocalPoint();
             const blur = Storage.getBackgroundBlur();
             const scrim = Storage.getBackgroundScrim();
-
-            if (focalPreview && hasPhoto) {
-                const previewUrl = this._customPhotoRecord.croppedDataUrl || this._customPhotoRecord.dataUrl;
-                focalPreview.style.backgroundImage = `url("${previewUrl}")`;
-                focalPreview.style.backgroundSize = 'cover';
-                focalPreview.style.backgroundPosition = `${focal.x}% ${focal.y}%`;
-            }
-            if (focalDot) {
-                focalDot.style.left = `${focal.x}%`;
-                focalDot.style.top = `${focal.y}%`;
-            }
 
             const blurRange = document.getElementById('settings-bg-blur-range');
             const blurVal = document.getElementById('settings-bg-blur-val');
@@ -1573,13 +1559,6 @@
                     ? `Oscurecer ${scrim}%`
                     : (scrim < 0 ? `Aclarar ${Math.abs(scrim)}%` : 'Neutro 0%');
             }
-
-            const focalXInput = document.getElementById('settings-bg-focal-x');
-            const focalYInput = document.getElementById('settings-bg-focal-y');
-            const focalLabel = document.getElementById('settings-bg-focal-label');
-            if (focalXInput) focalXInput.value = String(Math.round(focal.x));
-            if (focalYInput) focalYInput.value = String(Math.round(focal.y));
-            if (focalLabel) focalLabel.textContent = `${Math.round(focal.x)}% · ${Math.round(focal.y)}%`;
 
             const animToggle = document.getElementById('settings-bg-animate-toggle');
             if (animToggle) animToggle.checked = Storage.getBackgroundAnimated();
@@ -1630,9 +1609,6 @@
             const clearBtn = document.getElementById('settings-bg-photo-clear-btn');
             const blurRange = document.getElementById('settings-bg-blur-range');
             const scrimRange = document.getElementById('settings-bg-scrim-range');
-            const focalX = document.getElementById('settings-bg-focal-x');
-            const focalY = document.getElementById('settings-bg-focal-y');
-            const focalPreview = document.getElementById('settings-bg-focal-preview');
             const animToggle = document.getElementById('settings-bg-animate-toggle');
 
             if (uploadBtn && fileInput) {
@@ -1724,38 +1700,6 @@
                     }
                     this.applyBackground();
                 };
-            }
-
-            const updateFocalFromInputs = () => {
-                const x = focalX ? Number(focalX.value) : 50;
-                const y = focalY ? Number(focalY.value) : 50;
-                const saved = Storage.setBackgroundFocalPoint({ x, y });
-                const lbl = document.getElementById('settings-bg-focal-label');
-                const dot = document.getElementById('settings-bg-focal-dot');
-                if (lbl) lbl.textContent = `${Math.round(saved.x)}% · ${Math.round(saved.y)}%`;
-                if (dot) { dot.style.left = `${saved.x}%`; dot.style.top = `${saved.y}%`; }
-                if (focalPreview) focalPreview.style.backgroundPosition = `${saved.x}% ${saved.y}%`;
-                if (this.photoEl && !this.photoEl.classList.contains('hidden')) {
-                    this.photoEl.style.backgroundPosition = `${saved.x}% ${saved.y}%`;
-                }
-                this.applyBackground();
-            };
-
-            if (focalX) focalX.oninput = updateFocalFromInputs;
-            if (focalY) focalY.oninput = updateFocalFromInputs;
-
-            if (focalPreview) {
-                const setFromPointer = (ev) => {
-                    const rect = focalPreview.getBoundingClientRect();
-                    if (!rect.width || !rect.height) return;
-                    const x = Math.round(((ev.clientX - rect.left) / rect.width) * 100);
-                    const y = Math.round(((ev.clientY - rect.top) / rect.height) * 100);
-                    const saved = Storage.setBackgroundFocalPoint({ x, y });
-                    if (focalX) focalX.value = String(Math.round(saved.x));
-                    if (focalY) focalY.value = String(Math.round(saved.y));
-                    updateFocalFromInputs();
-                };
-                focalPreview.onclick = setFromPointer;
             }
 
             if (animToggle) {

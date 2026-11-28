@@ -96,9 +96,13 @@ select,
 }
 
 /* Optimización de overlays, tarjetas en scroll y hojas móviles en APK Android (60 FPS en Modo Alto y Medio) */
-html[data-platform="android-apk"] .app-modal-backdrop {
+html[data-platform="android-apk"] .app-modal-backdrop:not(#drawer-backdrop) {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) #drawer-backdrop {
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
 }
 
 html[data-platform="android-apk"] header,
@@ -985,20 +989,31 @@ html[data-reduced-effects="true"].dark .notes-segmented-control {
     box-shadow: none !important;
 }
 
+html[data-reduced-effects="true"] .segmented-control-track > button,
+html[data-reduced-effects="true"] .notes-segmented-control > button,
+html[data-reduced-effects="true"] .segmented-control-track.is-dragging-track > button,
+html[data-reduced-effects="true"] .segmented-control-track.is-animating-track > button,
+html[data-reduced-effects="true"] .notes-segmented-control.is-dragging-track > button,
+html[data-reduced-effects="true"] .notes-segmented-control.is-animating-track > button {
+    z-index: 3 !important;
+}
+
 html[data-reduced-effects="true"] .segmented-glass-indicator,
 html[data-reduced-effects="true"] .nav-sliding-indicator,
 html[data-reduced-effects="true"] .chip-glass-indicator {
-    background: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12) !important;
+    z-index: 1 !important;
+    background: rgba(255, 255, 255, 0.72) !important;
+    border: 1px solid rgba(203, 213, 225, 0.78) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10) !important;
 }
 
 html[data-reduced-effects="true"].dark .segmented-glass-indicator,
 html[data-reduced-effects="true"].dark .nav-sliding-indicator,
 html[data-reduced-effects="true"].dark .chip-glass-indicator {
-    background: #334155 !important;
-    border: 1px solid #475569 !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+    z-index: 1 !important;
+    background: rgba(71, 85, 105, 0.56) !important;
+    border: 1px solid rgba(148, 163, 184, 0.34) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
 }
 
 html[data-reduced-effects="true"] .note-filter-chip {
@@ -1052,4 +1067,95 @@ html[data-reduced-effects="true"] #vault-card-container::after {
 html[data-reduced-effects="true"] #vault-card-container.vault-aura-burst {
     border-color: #10b981 !important;
     box-shadow: inset 0 0 0 2px rgba(16, 185, 129, 0.55) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   5) Optimización Integral para Tablets (768px - 1280px) y Modo Horizontal
+   ------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1120px) {
+    /* Header compacto en tablets para evitar desbordes o envoltura de la cápsula */
+    header.liquid-glass-nav .liquid-header-inner {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+    }
+    #desktop-nav-pill {
+        gap: 0.15rem;
+        padding: 0.2rem;
+    }
+    #desktop-nav-pill .nav-link-btn {
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+        font-size: 11.5px;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1360px) {
+    /* Mejor aprovechamiento del ancho útil en tablet junto al dock lateral */
+    main {
+        padding-right: max(1.25rem, calc(5.2rem + env(safe-area-inset-right, 0px))) !important;
+    }
+    #tablet-quick-rail {
+        right: calc(0.75rem + env(safe-area-inset-right, 0px));
+        bottom: clamp(1rem, 6vh, 3rem);
+    }
+}
+
+@media (min-width: 768px) {
+    /* Contención GPU en grillas de tablet/escritorio */
+    #subjects-grid,
+    #tasks-container,
+    #notes-grid,
+    #archive-items-grid {
+        contain: layout style;
+    }
+    #view-settings {
+        max-width: 56rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (min-width: 960px) {
+    /* Tareas en 2 columnas equilibradas en tablet horizontal / escritorio */
+    #tasks-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+        align-items: start;
+    }
+    #tasks-container > #tasks-empty-state,
+    #tasks-container > .col-span-full {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+    /* Modo horizontal compacto: cabecera más baja y modales siempre accesibles */
+    header.liquid-glass-nav {
+        top: 0.35rem;
+    }
+    header.liquid-glass-nav .liquid-header-inner > div {
+        min-height: 3.1rem;
+        padding-top: 0.2rem;
+        padding-bottom: 0.2rem;
+    }
+    main {
+        padding-top: calc(1rem + env(safe-area-inset-top, 0px)) !important;
+        padding-bottom: 4.5rem !important;
+    }
+    .modal-overlay .modal-dialog {
+        max-height: 94dvh !important;
+    }
+    .modal-overlay .mobile-sheet-body {
+        max-height: calc(92dvh - 3.75rem) !important;
+    }
+    #tablet-quick-rail {
+        bottom: 0.75rem;
+        gap: 0.35rem;
+    }
+    #tablet-main-circle {
+        width: 3rem !important;
+        height: 3rem !important;
+    }
 }

@@ -5,9 +5,8 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_card_background"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="14dp">
 
-    <!-- Cabecera del Horario Semanal y Calendario -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -36,7 +35,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="Materias por día"
+                android:text="Toca un día para ver tu detalle"
                 android:textColor="@color/widget_text_secondary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -47,14 +46,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/widget_badge_background"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp"
+            android:paddingLeft="9dp"
+            android:paddingRight="9dp"
             android:paddingTop="4dp"
             android:paddingBottom="4dp"
             android:text="Organizador"
             android:textColor="@color/widget_text_white"
             android:textSize="10sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
 
         <TextView
             android:id="@+id/widget_week_cal_btn_open"
@@ -62,8 +63,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:background="@drawable/widget_button_add"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
+            android:paddingLeft="11dp"
+            android:paddingRight="11dp"
             android:paddingTop="5dp"
             android:paddingBottom="5dp"
             android:text="Ver Mes"
@@ -74,14 +75,12 @@
             android:focusable="true" />
     </LinearLayout>
 
-    <!-- Separador sutil -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/widget_card_border"
         android:contentDescription="@null" />
 
-    <!-- Cuadrícula de 7 Días (L-D) con hasta 4 materias visibles por día (+N si hay más) -->
     <LinearLayout
         android:id="@+id/widget_week_1_container"
         android:layout_width="match_parent"
@@ -90,104 +89,183 @@
         android:layout_marginTop="8dp"
         android:orientation="horizontal"
         android:gravity="top">
-
-        <!-- Día 0: Lunes -->
-        <LinearLayout android:id="@+id/day_col_0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="5dp" android:paddingBottom="4dp">
+        <LinearLayout android:id="@+id/day_col_0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="3dp" android:paddingRight="3dp" android:paddingTop="5dp" android:paddingBottom="4dp">
             <TextView android:id="@+id/day_name_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="L" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
             <TextView android:id="@+id/day_num_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_0_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_0_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_0_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_0_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
+            <TextView android:id="@+id/day_empty_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
+            <FrameLayout android:id="@+id/day_sub_wrap_0_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
+                <ImageView android:id="@+id/day_sub_bg_0_0" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_0_0" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_0_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_0_1" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_0_1" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_0_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_0_2" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_0_2" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_0_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_0_3" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_0_3" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
             <TextView android:id="@+id/day_more_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:textColor="@color/widget_text_secondary" android:textSize="8sp" android:textStyle="bold" android:visibility="gone" />
             <TextView android:id="@+id/day_dots_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:textColor="@color/dot_task" android:textSize="9sp" android:textStyle="bold" />
         </LinearLayout>
-
-        <!-- Día 1: Martes -->
-        <LinearLayout android:id="@+id/day_col_1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="5dp" android:paddingBottom="4dp">
+        <LinearLayout android:id="@+id/day_col_1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="3dp" android:paddingRight="3dp" android:paddingTop="5dp" android:paddingBottom="4dp">
             <TextView android:id="@+id/day_name_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="M" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
             <TextView android:id="@+id/day_num_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2" android:textColor="@color/widget_text_primary" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_1_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_1_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_1_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_1_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
+            <TextView android:id="@+id/day_empty_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
+            <FrameLayout android:id="@+id/day_sub_wrap_1_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
+                <ImageView android:id="@+id/day_sub_bg_1_0" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_1_0" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_1_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_1_1" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_1_1" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_1_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_1_2" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_1_2" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_1_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_1_3" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_1_3" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
             <TextView android:id="@+id/day_more_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:textColor="@color/widget_text_secondary" android:textSize="8sp" android:textStyle="bold" android:visibility="gone" />
             <TextView android:id="@+id/day_dots_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:textColor="@color/dot_task" android:textSize="9sp" android:textStyle="bold" />
         </LinearLayout>
-
-        <!-- Día 2: Miércoles -->
-        <LinearLayout android:id="@+id/day_col_2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="5dp" android:paddingBottom="4dp">
+        <LinearLayout android:id="@+id/day_col_2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="3dp" android:paddingRight="3dp" android:paddingTop="5dp" android:paddingBottom="4dp">
             <TextView android:id="@+id/day_name_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="M" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
             <TextView android:id="@+id/day_num_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3" android:textColor="@color/widget_text_primary" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_2_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_2_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_2_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_2_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
+            <TextView android:id="@+id/day_empty_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
+            <FrameLayout android:id="@+id/day_sub_wrap_2_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
+                <ImageView android:id="@+id/day_sub_bg_2_0" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_2_0" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_2_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_2_1" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_2_1" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_2_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_2_2" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_2_2" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_2_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_2_3" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_2_3" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
             <TextView android:id="@+id/day_more_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:textColor="@color/widget_text_secondary" android:textSize="8sp" android:textStyle="bold" android:visibility="gone" />
             <TextView android:id="@+id/day_dots_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:textColor="@color/dot_task" android:textSize="9sp" android:textStyle="bold" />
         </LinearLayout>
-
-        <!-- Día 3: Jueves -->
-        <LinearLayout android:id="@+id/day_col_3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="5dp" android:paddingBottom="4dp">
+        <LinearLayout android:id="@+id/day_col_3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="3dp" android:paddingRight="3dp" android:paddingTop="5dp" android:paddingBottom="4dp">
             <TextView android:id="@+id/day_name_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="J" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
             <TextView android:id="@+id/day_num_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4" android:textColor="@color/widget_text_primary" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_3_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_3_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_3_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_3_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
+            <TextView android:id="@+id/day_empty_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
+            <FrameLayout android:id="@+id/day_sub_wrap_3_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
+                <ImageView android:id="@+id/day_sub_bg_3_0" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_3_0" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_3_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_3_1" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_3_1" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_3_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_3_2" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_3_2" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_3_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_3_3" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_3_3" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
             <TextView android:id="@+id/day_more_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:textColor="@color/widget_text_secondary" android:textSize="8sp" android:textStyle="bold" android:visibility="gone" />
             <TextView android:id="@+id/day_dots_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:textColor="@color/dot_task" android:textSize="9sp" android:textStyle="bold" />
         </LinearLayout>
-
-        <!-- Día 4: Viernes -->
-        <LinearLayout android:id="@+id/day_col_4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="5dp" android:paddingBottom="4dp">
+        <LinearLayout android:id="@+id/day_col_4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="3dp" android:paddingRight="3dp" android:paddingTop="5dp" android:paddingBottom="4dp">
             <TextView android:id="@+id/day_name_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="V" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
             <TextView android:id="@+id/day_num_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5" android:textColor="@color/widget_text_primary" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_4_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_4_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_4_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_4_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
+            <TextView android:id="@+id/day_empty_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
+            <FrameLayout android:id="@+id/day_sub_wrap_4_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
+                <ImageView android:id="@+id/day_sub_bg_4_0" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_4_0" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_4_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_4_1" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_4_1" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_4_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_4_2" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_4_2" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_4_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_4_3" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_4_3" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
             <TextView android:id="@+id/day_more_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:textColor="@color/widget_text_secondary" android:textSize="8sp" android:textStyle="bold" android:visibility="gone" />
             <TextView android:id="@+id/day_dots_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:textColor="@color/dot_task" android:textSize="9sp" android:textStyle="bold" />
         </LinearLayout>
-
-        <!-- Día 5: Sábado -->
-        <LinearLayout android:id="@+id/day_col_5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="5dp" android:paddingBottom="4dp">
+        <LinearLayout android:id="@+id/day_col_5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="3dp" android:paddingRight="3dp" android:paddingTop="5dp" android:paddingBottom="4dp">
             <TextView android:id="@+id/day_name_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="S" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
             <TextView android:id="@+id/day_num_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="6" android:textColor="@color/widget_text_primary" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_5_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_5_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_5_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_5_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
+            <TextView android:id="@+id/day_empty_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
+            <FrameLayout android:id="@+id/day_sub_wrap_5_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
+                <ImageView android:id="@+id/day_sub_bg_5_0" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_5_0" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_5_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_5_1" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_5_1" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_5_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_5_2" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_5_2" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_5_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_5_3" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_5_3" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
             <TextView android:id="@+id/day_more_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:textColor="@color/widget_text_secondary" android:textSize="8sp" android:textStyle="bold" android:visibility="gone" />
             <TextView android:id="@+id/day_dots_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:textColor="@color/dot_task" android:textSize="9sp" android:textStyle="bold" />
         </LinearLayout>
-
-        <!-- Día 6: Domingo -->
-        <LinearLayout android:id="@+id/day_col_6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="5dp" android:paddingBottom="4dp">
+        <LinearLayout android:id="@+id/day_col_6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_day_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:paddingLeft="3dp" android:paddingRight="3dp" android:paddingTop="5dp" android:paddingBottom="4dp">
             <TextView android:id="@+id/day_name_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="D" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
             <TextView android:id="@+id/day_num_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="7" android:textColor="@color/widget_text_primary" android:textSize="13sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_6_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
-            <TextView android:id="@+id/day_sub_6_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_6_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-            <TextView android:id="@+id/day_sub_6_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/widget_subject_pill" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:paddingTop="1dp" android:paddingBottom="1dp" android:textColor="@color/widget_text_primary" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
+            <TextView android:id="@+id/day_empty_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textColor="@color/widget_text_muted" android:textSize="9sp" android:textStyle="bold" />
+            <FrameLayout android:id="@+id/day_sub_wrap_6_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp">
+                <ImageView android:id="@+id/day_sub_bg_6_0" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_6_0" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_6_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_6_1" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_6_1" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_6_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_6_2" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_6_2" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
+            <FrameLayout android:id="@+id/day_sub_wrap_6_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone">
+                <ImageView android:id="@+id/day_sub_bg_6_3" android:layout_width="match_parent" android:layout_height="14dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                <TextView android:id="@+id/day_sub_6_3" android:layout_width="match_parent" android:layout_height="14dp" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:textColor="@color/widget_text_white" android:textSize="8.5sp" android:textStyle="bold" />
+            </FrameLayout>
             <TextView android:id="@+id/day_more_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:textColor="@color/widget_text_secondary" android:textSize="8sp" android:textStyle="bold" android:visibility="gone" />
             <TextView android:id="@+id/day_dots_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:textColor="@color/dot_task" android:textSize="9sp" android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Franja de resumen útil con materias de hoy o próxima entrega -->
     <LinearLayout
+        android:id="@+id/widget_week_cal_summary_strip"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:background="@drawable/widget_summary_strip"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp"
+        android:paddingLeft="11dp"
+        android:paddingRight="11dp"
         android:paddingTop="6dp"
-        android:paddingBottom="6dp">
+        android:paddingBottom="6dp"
+        android:clickable="true"
+        android:focusable="true">
 
         <TextView
             android:id="@+id/widget_week_cal_summary"
@@ -198,39 +276,6 @@
             android:text="Agrega tus materias con días para ver tu horario aquí"
             android:textColor="@color/widget_summary_text"
             android:textSize="11sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <!-- Leyenda Inferior -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingTop="5dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="■ Materias (hasta 4/día)   "
-            android:textColor="@color/dot_class"
-            android:textSize="10sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="● Entregas   "
-            android:textColor="@color/dot_task"
-            android:textSize="10sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="● Notas"
-            android:textColor="@color/dot_reminder"
-            android:textSize="10sp"
             android:textStyle="bold" />
     </LinearLayout>
 

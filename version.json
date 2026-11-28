@@ -1,18 +1,20 @@
 {
-  "versionCode": 171,
-  "versionName": "1.7.1",
-  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.1.apk",
-  "sha256": "26eb7a9e0a0e28a21bd6f17e143ef9a40684b00eaa489882650be95cf4adce58",
-  "sizeBytes": 4683734,
-  "releaseDate": "2026-11-27",
+  "versionCode": 172,
+  "versionName": "1.7.2",
+  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.2.apk",
+  "sha256": "e2f8d3252c8358f9b7283bdaa241237ebc92b971918e1a1aa1c92681891f3ced",
+  "sizeBytes": 4792050,
+  "releaseDate": "2026-11-28",
   "forceUpdate": false,
   "changelog": [
-    "Controles segmentados: al soltar sobre otra opción se selecciona automáticamente y la lente aplica su efecto líquido sobre la opción activa durante el movimiento",
-    "Barra inferior (#bottom-nav) solo por toque con animación deslizante fluida (sin arrastre manual accidental)",
-    "Modo claro corregido y nítido en Notas, Galería, temas de Bóveda y opciones segmentadas con contraste limpio",
-    "Cajón lateral sin botones duplicados: acceso único a Configuración al pie del menú",
-    "Encuadre automático en Configuración al abrir un nuevo acordeón para mantenerlo siempre visible bajo la barra superior",
-    "Tutorial de 9 pasos con tono de fondo uniforme sin parpadeos y transición Claro/Oscuro optimizada con onda difuminada (blur) en GPU",
-    "Optimización integral para móviles y WebView Android (especialmente en perfil Alto / 60 FPS)"
+    "Nuevo recorrido guiado de bienvenida con efecto Spotlight (máscara inversa, bottom sheet en móvil/tablet vertical, seguimiento dinámico, diálogos escalonados y modo automático)",
+    "Transición Claro ↔ Oscuro renovada: cambio progresivo y rápido bloque por bloque de arriba hacia abajo con barrido limpio del fondo",
+    "Corrección de Liquid Glass en calidad suave y modo rendimiento para que los controles deslizables nunca se vuelvan opacos ni oculten sus etiquetas",
+    "Mayor desenfoque y difuminado en el menú lateral (#sidebar-drawer y #drawer-backdrop)",
+    "Ajustes de Mi foto simplificados: se quitaron Horizontal/Vertical y quedaron únicamente Desenfoque y Oscurecer/Aclarar",
+    "Sonidos de notificación más cálidos y acústicos (menos robóticos) con nuevos canales Android v3",
+    "Calendario mensual y botón de calendario reconstruidos sin lag (sin blurs anidados, selección instantánea en el mismo mes y vista en 2 columnas en tablet/horizontal)",
+    "Optimización integral para tablets y orientación horizontal en cabecera, tareas, ajustes y modales",
+    "Widgets Android más redondeados e interactivos con acciones táctiles específicas y nuevo widget de Calendario Mensual Completo con materias y navegación por mes"
   ]
 }

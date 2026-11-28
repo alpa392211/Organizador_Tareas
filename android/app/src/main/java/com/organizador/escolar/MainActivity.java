@@ -75,6 +75,7 @@ public class MainActivity extends AppCompatActivity {
     private byte[] pendingSaveBytes = null;
     private boolean pageLoaded = false;
     private String pendingAction = null;
+    private String pendingDate = null;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -280,8 +281,9 @@ public class MainActivity extends AppCompatActivity {
                 super.onPageFinished(view, url);
                 pageLoaded = true;
                 if (pendingAction != null && !pendingAction.isEmpty()) {
-                    dispatchActionToWeb(pendingAction);
+                    dispatchActionToWeb(pendingAction, pendingDate);
                     pendingAction = null;
+                    pendingDate = null;
                 }
             }
         });
@@ -379,9 +381,13 @@ public class MainActivity extends AppCompatActivity {
         });
 
         pendingAction = extractWidgetAction(getIntent());
+        pendingDate = extractWidgetDate(getIntent());
         String initialUrl = BASE_ORIGIN;
         if (pendingAction != null && !pendingAction.isEmpty()) {
             initialUrl += "?action=" + Uri.encode(pendingAction);
+            if (pendingDate != null && !pendingDate.isEmpty()) {
+                initialUrl += "&date=" + Uri.encode(pendingDate);
+            }
         }
         webView.loadUrl(initialUrl);
 
@@ -458,11 +464,13 @@ public class MainActivity extends AppCompatActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         String action = extractWidgetAction(intent);
+        String date = extractWidgetDate(intent);
         if (action != null && !action.isEmpty()) {
             if (pageLoaded && webView != null) {
-                dispatchActionToWeb(action);
+                dispatchActionToWeb(action, date);
             } else {
                 pendingAction = action;
+                pendingDate = date;
             }
         }
     }
@@ -478,11 +486,17 @@ public class MainActivity extends AppCompatActivity {
         return intent.getData().getQueryParameter("action");
     }
 
-    private void dispatchActionToWeb(String action) {
+    private String extractWidgetDate(Intent intent) {
+        if (intent == null || intent.getData() == null) return null;
+        return intent.getData().getQueryParameter("date");
+    }
+
+    private void dispatchActionToWeb(String action, String date) {
         if (webView == null || action == null || action.isEmpty()) return;
         String safeAction = JSONObject.quote(action);
+        String safeDate = JSONObject.quote(date != null ? date : "");
         webView.evaluateJavascript(
-                "window.WidgetSyncModule && window.WidgetSyncModule.executeAction(" + safeAction + ");",
+                "window.WidgetSyncModule && window.WidgetSyncModule.executeAction(" + safeAction + ", { date: " + safeDate + " });",
                 null
         );
     }

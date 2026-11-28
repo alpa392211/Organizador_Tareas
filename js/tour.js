@@ -1,218 +1,175 @@
 /**
- * tour.js - Tutorial Interactivo Animado en 9 Pasos (v1.7.0)
- * 3 capítulos: Materias (1-3), Tareas (4-6), Notas y Personalización (7-9).
- * Solo anima transform y opacity; se adapta a Reducir efectos y prefers-reduced-motion.
+ * tour.js - Recorrido Guiado de Bienvenida con Efecto Spotlight (v1.7.2)
+ * Arquitectura de máscara inversa (box-shadow: 0 0 0 9999px) sobre el elemento real:
+ * - .wt-overlay (z-index: 4200) -> .wt-backdrop-dim (solo en intro/outro) -> .wt-spotlight (z-index: 4201) -> .wt-dialog-card (z-index: 4205)
+ * - Navegación automática por vistas y apertura/cierre de paneles temporales (menú lateral)
+ * - Encuadre instantáneo, copia de border-radius y seguimiento ResizeObserver + rAF (.is-tracking)
+ * - Bottom sheet en móvil/tablet vertical (<= 900px) con recorte de spotlight sin solapamiento
+ * - Posicionamiento dinámico en escritorio/tablet horizontal (> 900px)
+ * - Aparición escalonada de diálogos y chips, modo Auto con barra scaleX, bloqueo de scroll y accesibilidad
  */
 (() => {
     'use strict';
 
-    const AUTO_ADVANCE_MS = 5000;
+    const AUTO_STEP_DURATION_MS = 5800;
+    const DIALOGUE_BEAT_MS = 780;
+    const PILL_BEAT_MS = 70;
+    const SETTLE_MONITOR_MS = 520;
+    const MOBILE_BREAKPOINT = 900;
 
     const STEPS = [
-        // Capítulo 1: Materias (1-3)
         {
-            id: 'subjects-add',
-            chapter: 'Capítulo 1 · Materias',
-            view: 'subjects',
-            spotlightSelector: '#bottom-nav [data-view-target="subjects"], #desktop-nav-pill [data-view-target="subjects"]',
-            badge: '1 / 9 · Materias',
-            title: 'Organiza tus materias y horarios',
-            desc: 'Registra cada asignatura con su color propio, días de clase y hora de inicio para ver tu agenda de un vistazo.',
-            svg: `
-                <svg viewBox="0 0 220 110" class="w-full h-full" aria-hidden="true">
-                    <rect x="20" y="18" width="180" height="74" rx="14" class="fill-white/80 dark:fill-slate-800/90 stroke-indigo-300 dark:stroke-indigo-700" stroke-width="1.5"/>
-                    <rect x="20" y="28" width="5" height="54" rx="2.5" fill="#6366f1"/>
-                    <rect x="36" y="30" width="94" height="10" rx="5" class="fill-slate-800/80 dark:fill-slate-100/85"/>
-                    <rect x="36" y="48" width="66" height="7" rx="3.5" class="fill-indigo-500/45"/>
-                    <g class="tour-anim-float">
-                        <rect x="138" y="28" width="48" height="18" rx="9" fill="#4f46e5"/>
-                        <text x="162" y="40" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="bold">Lun · Mié</text>
-                    </g>
-                    <g class="tour-anim-pulse">
-                        <circle cx="172" cy="70" r="11" fill="#10b981"/>
-                        <path d="M167 70l3 3 7-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
-                    </g>
-                </svg>`
+            id: 'intro',
+            kind: 'intro',
+            chapter: 'Bienvenida',
+            badge: '1 / 9 · Bienvenida',
+            emblem: '🎓',
+            title: 'Bienvenido a Organizador Escolar Pro',
+            lines: [
+                'Este recorrido interactivo te mostrará las zonas clave de tu espacio académico paso a paso.',
+                'Todo funciona 100% sin conexión y se guarda de forma segura directamente en tu dispositivo.'
+            ],
+            highlights: ['100% Offline', 'Materias y Tareas', 'Calendario', 'Personalizable']
         },
         {
-            id: 'subjects-alarms',
-            chapter: 'Capítulo 1 · Materias',
-            view: 'subjects',
-            spotlightSelector: '#bottom-nav [data-view-target="subjects"], #desktop-nav-pill [data-view-target="subjects"]',
-            badge: '2 / 9 · Materias',
-            title: 'Recordatorios antes de entrar a clase',
-            desc: 'Elige avisos automáticos 5, 10 o 15 minutos antes de tu clase con sonidos propios integrados en la app.',
-            svg: `
-                <svg viewBox="0 0 220 110" class="w-full h-full" aria-hidden="true">
-                    <circle cx="110" cy="55" r="34" class="fill-indigo-500/15 stroke-indigo-400/50" stroke-width="1.5"/>
-                    <g class="tour-anim-swing">
-                        <path d="M110 28c-10 0-17 7-17 17v11l-5 6v3h44v-3l-5-6V45c0-10-7-17-17-17z" fill="#6366f1"/>
-                        <circle cx="110" cy="72" r="5" fill="#4338ca"/>
-                    </g>
-                    <g class="tour-anim-float">
-                        <rect x="134" y="20" width="60" height="20" rx="10" fill="#0ea5e9"/>
-                        <text x="164" y="33" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">10 min antes</text>
-                    </g>
-                </svg>`
+            id: 'header',
+            kind: 'spotlight',
+            chapter: 'Barra Superior',
+            badge: '2 / 9 · Cabecera',
+            targetSelector: 'header.liquid-glass-nav, header',
+            fixedTarget: true,
+            title: 'Tu perfil y cambio rápido de tema',
+            lines: [
+                'En la parte superior ves tu perfil, el periodo actual y los accesos directos de navegación.',
+                'Usa el botón de sol/luna para alternar entre modo claro y oscuro al instante.'
+            ],
+            highlights: ['Perfil y periodo', 'Claro ↔ Oscuro', 'Navegación rápida']
         },
         {
-            id: 'subjects-placement',
-            chapter: 'Capítulo 1 · Materias',
-            view: 'subjects',
-            spotlightSelector: '#bottom-nav [data-view-target="subjects"], #desktop-nav-pill [data-view-target="subjects"]',
-            badge: '3 / 9 · Materias',
-            title: 'Botón adaptable Arriba o Abajo',
-            desc: 'Cuando tengas 8 o más materias, «+ Nueva materia» baja automáticamente para que siempre esté al alcance de tu pulgar.',
-            svg: `
-                <svg viewBox="0 0 220 110" class="w-full h-full" aria-hidden="true">
-                    <rect x="50" y="14" width="120" height="82" rx="14" class="fill-white/75 dark:fill-slate-800/85 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.5"/>
-                    <rect x="64" y="24" width="92" height="14" rx="7" class="fill-slate-200 dark:fill-slate-700"/>
-                    <rect x="64" y="44" width="92" height="14" rx="7" class="fill-slate-200 dark:fill-slate-700"/>
-                    <g class="tour-anim-swap">
-                        <rect x="64" y="68" width="92" height="18" rx="9" fill="#4f46e5"/>
-                        <text x="110" y="80" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">+ Nueva materia</text>
-                    </g>
-                </svg>`
-        },
-        // Capítulo 2: Tareas (4-6)
-        {
-            id: 'tasks-color-bar',
-            chapter: 'Capítulo 2 · Tareas',
-            view: 'tasks',
-            spotlightSelector: '#bottom-nav [data-view-target="tasks"], #desktop-nav-pill [data-view-target="tasks"]',
-            badge: '4 / 9 · Tareas',
-            title: 'Barra lateral de color por materia',
-            desc: 'Cada tarea muestra una franja izquierda con el color de su asignatura para identificar prioridades al instante.',
-            svg: `
-                <svg viewBox="0 0 220 110" class="w-full h-full" aria-hidden="true">
-                    <g class="tour-anim-float">
-                        <rect x="24" y="16" width="172" height="34" rx="11" class="fill-white/85 dark:fill-slate-800/90 stroke-slate-200 dark:stroke-slate-700" stroke-width="1.2"/>
-                        <rect x="24" y="19" width="5" height="28" rx="2.5" fill="#ec4899"/>
-                        <rect x="38" y="26" width="84" height="7" rx="3.5" class="fill-slate-800/80 dark:fill-slate-100/85"/>
-                        <rect x="38" y="37" width="52" height="5" rx="2.5" fill="#f43f5e"/>
-                    </g>
-                    <g>
-                        <rect x="24" y="58" width="172" height="34" rx="11" class="fill-white/85 dark:fill-slate-800/90 stroke-slate-200 dark:stroke-slate-700" stroke-width="1.2"/>
-                        <rect x="24" y="61" width="5" height="28" rx="2.5" fill="#06b6d4"/>
-                        <rect x="38" y="68" width="96" height="7" rx="3.5" class="fill-slate-800/80 dark:fill-slate-100/85"/>
-                        <rect x="38" y="79" width="60" height="5" rx="2.5" fill="#0ea5e9"/>
-                    </g>
-                </svg>`
+            id: 'sidebar',
+            kind: 'spotlight',
+            chapter: 'Menú Lateral',
+            badge: '3 / 9 · Menú Lateral',
+            targetSelector: '#sidebar-drawer',
+            fixedTarget: true,
+            openSidebarMobile: true,
+            openSidebarAlways: true,
+            title: 'Menú lateral de cristal',
+            lines: [
+                'Abre el menú lateral desde cualquier vista para consultar tus contadores y tu ciclo escolar activo.',
+                'Desde el pie del menú entras directo a Configuración para ajustar cada detalle de la app.'
+            ],
+            highlights: ['Contadores en vivo', 'Ciclo escolar', 'Acceso a Configuración']
         },
         {
-            id: 'tasks-due-dates',
-            chapter: 'Capítulo 2 · Tareas',
-            view: 'tasks',
-            spotlightSelector: '#bottom-nav [data-view-target="tasks"], #desktop-nav-pill [data-view-target="tasks"]',
+            id: 'subjects',
+            kind: 'spotlight',
+            chapter: 'Materias',
+            badge: '4 / 9 · Materias',
+            previewAction: 'subjects',
+            targetSelector: '#view-subjects .glass-panel, #add-subject-btn, #view-subjects',
+            title: 'Organiza tus materias y avisos de clase',
+            lines: [
+                'Registra cada asignatura con color propio, salón, días de clase y horario.',
+                'Activa recordatorios automáticos 15, 30, 45 o 60 minutos antes de entrar a clase.'
+            ],
+            highlights: ['Colores propios', 'Recordatorios previos', 'Botón adaptable']
+        },
+        {
+            id: 'tasks',
+            kind: 'spotlight',
+            chapter: 'Tareas',
             badge: '5 / 9 · Tareas',
-            title: 'Fechas límite, prioridad y calendario',
-            desc: 'Define fecha y hora de entrega, ordena por urgencia y visualiza toda tu carga semanal desde el calendario integrado.',
-            svg: `
-                <svg viewBox="0 0 220 110" class="w-full h-full" aria-hidden="true">
-                    <rect x="40" y="14" width="140" height="82" rx="14" class="fill-white/85 dark:fill-slate-800/90 stroke-indigo-300 dark:stroke-indigo-700" stroke-width="1.5"/>
-                    <rect x="40" y="14" width="140" height="22" rx="14" fill="#4f46e5"/>
-                    <text x="110" y="29" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">CALENDARIO DE ENTREGAS</text>
-                    <circle cx="72" cy="54" r="9" class="fill-slate-200 dark:fill-slate-700"/>
-                    <circle cx="110" cy="54" r="9" class="fill-amber-400"/>
-                    <g class="tour-anim-pulse">
-                        <circle cx="148" cy="54" r="10" fill="#ef4444"/>
-                    </g>
-                    <rect x="62" y="74" width="96" height="8" rx="4" class="fill-indigo-500/40"/>
-                </svg>`
+            previewAction: 'tasks',
+            targetSelector: '#view-tasks .segmented-control-track, #view-tasks .glass-panel, #view-tasks',
+            title: 'Controla entregas y desbloquea la Bóveda',
+            lines: [
+                'Filtra tus tareas deslizando la cápsula de cristal y reconoce cada materia por su barra lateral de color.',
+                'Cada 5 tareas completadas desbloqueas temas y tipografías secretas en la Bóveda.'
+            ],
+            highlights: ['Filtros deslizables', 'Prioridades', 'Premios cada 5 tareas']
         },
         {
-            id: 'tasks-rewards',
-            chapter: 'Capítulo 2 · Tareas',
-            view: 'tasks',
-            spotlightSelector: '#bottom-nav [data-view-target="tasks"], #desktop-nav-pill [data-view-target="tasks"]',
-            badge: '6 / 9 · Tareas',
-            title: 'Completa tareas y desbloquea sorpresas',
-            desc: 'Cada 5 tareas completadas se abre un premio aleatorio en la Bóveda: nuevos temas visuales (claros y oscuros) y tipografías.',
-            svg: `
-                <svg viewBox="0 0 220 110" class="w-full h-full" aria-hidden="true">
-                    <g class="tour-anim-float">
-                        <rect x="74" y="24" width="72" height="58" rx="14" fill="#7c3aed"/>
-                        <rect x="82" y="34" width="56" height="38" rx="8" fill="#5b21b6"/>
-                        <circle cx="110" cy="53" r="9" fill="#fbbf24"/>
-                    </g>
-                    <g class="tour-anim-pulse">
-                        <circle cx="54" cy="36" r="5" fill="#f59e0b"/>
-                        <circle cx="166" cy="34" r="6" fill="#ec4899"/>
-                        <circle cx="162" cy="76" r="4" fill="#10b981"/>
-                    </g>
-                </svg>`
-        },
-        // Capítulo 3: Notas y Personalización (7-9)
-        {
-            id: 'notes-quick',
-            chapter: 'Capítulo 3 · Notas y Personalización',
-            view: 'notes',
-            spotlightSelector: '#bottom-main-action-btn, #desktop-nav-pill [data-view-target="notes"]',
-            badge: '7 / 9 · Notas',
-            title: 'Notas rápidas y filtros inteligentes',
-            desc: 'Guarda ideas al instante, desliza sobre los filtros de categoría o protege apuntes privados con contraseña.',
-            svg: `
-                <svg viewBox="0 0 220 110" class="w-full h-full" aria-hidden="true">
-                    <g class="tour-anim-float">
-                        <rect x="32" y="16" width="156" height="22" rx="11" class="fill-indigo-500/20 stroke-indigo-400/50" stroke-width="1"/>
-                        <rect x="38" y="20" width="46" height="14" rx="7" fill="#4f46e5"/>
-                        <rect x="92" y="23" width="38" height="8" rx="4" class="fill-slate-400/50"/>
-                        <rect x="138" y="23" width="38" height="8" rx="4" class="fill-slate-400/50"/>
-                    </g>
-                    <rect x="32" y="46" width="156" height="48" rx="12" class="fill-white/85 dark:fill-slate-800/90 stroke-amber-300 dark:stroke-amber-600" stroke-width="1.3"/>
-                    <rect x="44" y="58" width="90" height="7" rx="3.5" class="fill-slate-800/80 dark:fill-slate-100/85"/>
-                    <rect x="44" y="72" width="120" height="6" rx="3" class="fill-slate-400/60"/>
-                </svg>`
+            id: 'notes',
+            kind: 'spotlight',
+            chapter: 'Notas y Galería',
+            badge: '6 / 9 · Notas',
+            previewAction: 'notes',
+            targetSelector: '#view-notes .notes-segmented-control, #view-notes .glass-panel, #view-notes',
+            title: 'Notas rápidas, fotos y privacidad',
+            lines: [
+                'Guarda apuntes, ideas o recordatorios y adjunta fotos de pizarrón en tu galería local.',
+                'También puedes proteger notas personales con contraseña.'
+            ],
+            highlights: ['Galería offline', 'Recordatorios', 'Notas con clave']
         },
         {
-            id: 'notes-photos',
-            chapter: 'Capítulo 3 · Notas y Personalización',
-            view: 'notes',
-            spotlightSelector: '#bottom-main-action-btn, #desktop-nav-pill [data-view-target="notes"]',
-            badge: '8 / 9 · Notas',
-            title: 'Fotos de pizarrón y galería sin conexión',
-            desc: 'Adjunta fotos a tus notas y consúltalas en la galería local (guardadas únicamente en tu dispositivo).',
-            svg: `
-                <svg viewBox="0 0 220 110" class="w-full h-full" aria-hidden="true">
-                    <rect x="36" y="22" width="66" height="66" rx="12" fill="#0ea5e9" class="tour-anim-float"/>
-                    <circle cx="56" cy="44" r="7" fill="#fde047"/>
-                    <path d="M40 80l18-20 14 14 12-10 14 16H40z" fill="#0284c7"/>
-                    <rect x="116" y="22" width="68" height="66" rx="12" class="fill-white/85 dark:fill-slate-800/90 stroke-purple-400" stroke-width="1.5"/>
-                    <circle cx="150" cy="50" r="14" class="fill-purple-500/20 stroke-purple-500" stroke-width="2"/>
-                    <circle cx="150" cy="50" r="6" fill="#a855f7" class="tour-anim-pulse"/>
-                </svg>`
+            id: 'calendar',
+            kind: 'spotlight',
+            chapter: 'Calendario',
+            badge: '7 / 9 · Calendario',
+            previewAction: 'calendar',
+            targetSelector: '#view-calendar .cal-grid-card, #cal-view-days-grid, #view-calendar .glass-panel, #view-calendar',
+            title: 'Calendario mensual integrado',
+            lines: [
+                'Visualiza todo tu mes con tus clases vigentes del ciclo escolar y entregas marcadas por día.',
+                'Toca cualquier fecha para ver su desglose inmediato de clases y tareas.'
+            ],
+            highlights: ['Ciclo escolar', 'Clases por día', 'Detalle interactivo']
         },
         {
-            id: 'personalization',
-            chapter: 'Capítulo 3 · Notas y Personalización',
-            view: 'settings',
-            spotlightSelector: '#drawer-toggle-btn, #desktop-nav-pill [data-view-target="settings"]',
-            badge: '9 / 9 · Tu Estilo',
-            title: 'Ajusta temas, blur y rendimiento',
-            desc: 'Usa modo claro u oscuro con cualquier tema, desenfoca tu foto de fondo, elige calidad visual y repite este tutorial cuando quieras.',
-            svg: `
-                <svg viewBox="0 0 220 110" class="w-full h-full" aria-hidden="true">
-                    <rect x="26" y="20" width="78" height="70" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                    <rect x="116" y="20" width="78" height="70" rx="14" fill="#0f172a" stroke="#6366f1" stroke-width="1.5"/>
-                    <circle cx="65" cy="48" r="14" fill="#fbbf24" class="tour-anim-pulse"/>
-                    <circle cx="155" cy="48" r="14" fill="#818cf8" class="tour-anim-float"/>
-                    <rect x="42" y="70" width="46" height="7" rx="3.5" fill="#94a3b8"/>
-                    <rect x="132" y="70" width="46" height="7" rx="3.5" fill="#4f46e5"/>
-                </svg>`
+            id: 'settings',
+            kind: 'spotlight',
+            chapter: 'Personalización',
+            badge: '8 / 9 · Ajustes',
+            previewAction: 'settings',
+            targetSelector: '#view-settings .settings-accordion-card, #view-settings',
+            title: 'Tu estilo, fondos y rendimiento',
+            lines: [
+                'Personaliza colores, tu propia foto de fondo con desenfoque y oscurecimiento, sonidos cálidos y calidad de cristal.',
+                'Activa el modo rendimiento cuando quieras máxima fluidez y ahorro de batería.'
+            ],
+            highlights: ['Mi foto de fondo', 'Cristal líquido', 'Sonidos cálidos']
+        },
+        {
+            id: 'outro',
+            kind: 'outro',
+            chapter: '¡Listo!',
+            badge: '9 / 9 · Listo',
+            emblem: '✨',
+            title: '¡Todo listo para tu semestre!',
+            lines: [
+                'Ya conoces las herramientas principales de tu organizador escolar.',
+                'Cuando quieras volver a ver este recorrido guiado, lo encontrarás en Configuración → Ver tutorial.'
+            ],
+            highlights: ['Empieza agregando materias', 'Configuración → Ver tutorial']
         }
     ];
 
-    let overlayEl = null;
+    let rootEl = null;
+    let backdropEl = null;
+    let spotlightEl = null;
+    let cardEl = null;
+
     let currentIdx = 0;
     let isTourVisible = false;
-    let timerId = null;
-    let stepStartedAt = 0;
-    let remainingMs = AUTO_ADVANCE_MS;
-    let isPaused = false;
+    let isAutoPlaying = false;
+    let autoTimerId = null;
+    let revealTimers = [];
+    let allRevealed = false;
+    let monitorRafId = null;
+    let monitorResizeObs = null;
+    let monitorEndTime = 0;
+    let activeTargetEl = null;
+    let prevViewBeforeTour = null;
+    let openedTempSidebar = false;
+
+    let boundKeyHandler = null;
+    let boundResizeHandler = null;
+    let boundWheelHandler = null;
+    let boundTouchMoveHandler = null;
     let touchStartX = 0;
     let touchStartY = 0;
-    let boundEscHandler = null;
-    let boundResizeHandler = null;
 
     function isMotionReduced() {
         const root = document.documentElement;
@@ -224,169 +181,463 @@
         }
     }
 
-    function clearStepTimer() {
-        if (timerId !== null) {
-            clearTimeout(timerId);
-            timerId = null;
+    function isMobileSheetLayout() {
+        return (window.innerWidth || 1024) <= MOBILE_BREAKPOINT;
+    }
+
+    function clearAutoTimer() {
+        if (autoTimerId !== null) {
+            clearTimeout(autoTimerId);
+            autoTimerId = null;
+        }
+        const bar = rootEl?.querySelector('#wt-auto-progress-fill');
+        if (bar) {
+            bar.style.transition = 'none';
+            bar.style.transform = 'scaleX(0)';
+        }
+    }
+
+    function clearRevealTimers() {
+        revealTimers.forEach(id => clearTimeout(id));
+        revealTimers = [];
+    }
+
+    function stopAlignmentMonitor() {
+        if (monitorRafId !== null) {
+            cancelAnimationFrame(monitorRafId);
+            monitorRafId = null;
+        }
+        if (monitorResizeObs) {
+            try { monitorResizeObs.disconnect(); } catch (_) {}
+            monitorResizeObs = null;
+        }
+        if (spotlightEl) {
+            spotlightEl.classList.remove('is-tracking');
+        }
+    }
+
+    function closeTempSidebarIfNeeded() {
+        if (!openedTempSidebar) return;
+        openedTempSidebar = false;
+        try {
+            window.OrganizadorApp?.closeSidebarDrawer?.(false);
+        } catch (_) {
+            const drawer = document.getElementById('sidebar-drawer');
+            const bd = document.getElementById('drawer-backdrop');
+            drawer?.classList.add('-translate-x-full');
+            drawer?.setAttribute('aria-hidden', 'true');
+            bd?.classList.add('opacity-0', 'pointer-events-none');
+            bd?.classList.remove('opacity-100');
+        }
+    }
+
+    function openSidebarForTour() {
+        const drawer = document.getElementById('sidebar-drawer');
+        if (!drawer) return;
+        if (drawer.classList.contains('-translate-x-full')) {
+            openedTempSidebar = true;
+            const toggleBtn = document.getElementById('drawer-toggle-btn');
+            if (toggleBtn && typeof toggleBtn.onclick === 'function') {
+                toggleBtn.onclick();
+            } else {
+                drawer.classList.remove('-translate-x-full');
+                drawer.setAttribute('aria-hidden', 'false');
+            }
         }
     }
 
     function ensureOverlayDOM() {
-        if (overlayEl && document.body.contains(overlayEl)) return overlayEl;
+        if (rootEl && document.body.contains(rootEl)) return rootEl;
+
         const wrap = document.createElement('div');
-        wrap.id = 'app-tour-overlay';
-        wrap.className = 'tour-overlay hidden fixed inset-0 z-[92] flex items-center justify-center p-4';
+        wrap.id = 'welcome-tour-root';
+        wrap.className = 'wt-overlay no-print hidden is-centered-step';
         wrap.setAttribute('role', 'dialog');
         wrap.setAttribute('aria-modal', 'true');
-        wrap.setAttribute('aria-label', 'Tutorial interactivo de Organizador');
+        wrap.setAttribute('aria-label', 'Recorrido guiado de bienvenida');
+
         wrap.innerHTML = `
-            <div class="tour-backdrop fixed inset-0"></div>
-            <div id="tour-spotlight-ring" class="tour-spotlight hidden" aria-hidden="true"></div>
-            <div id="tour-card" class="tour-card relative w-full max-w-md rounded-3xl border border-white/30 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/95 shadow-2xl overflow-hidden text-slate-900 dark:text-white">
-                <div class="tour-progress-track w-full h-1.5 bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
-                    <div id="tour-progress-fill" class="tour-progress-fill h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 origin-left"></div>
+            <div class="wt-backdrop-dim tour-backdrop" aria-hidden="true"></div>
+            <div id="tour-spotlight-ring" class="wt-spotlight" aria-hidden="true"></div>
+            <div class="wt-dialog-card" id="wt-dialog-card">
+                <div class="wt-auto-progress-track" aria-hidden="true">
+                    <div id="wt-auto-progress-fill" class="wt-auto-progress-fill"></div>
                 </div>
-                <div class="p-5 sm:p-6 space-y-4">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span id="tour-chapter-pill" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 truncate"></span>
-                            <span id="tour-step-badge" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums shrink-0"></span>
+                <div class="wt-card-body">
+                    <div class="wt-card-top">
+                        <div class="wt-badges-row">
+                            <span id="wt-chapter-pill" class="wt-chapter-pill"></span>
+                            <span id="tour-step-badge" class="wt-step-badge"></span>
                         </div>
-                        <button type="button" id="tour-skip-btn" class="touch-target-44 min-h-[44px] px-3 rounded-full text-xs font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">Saltar</button>
+                        <button type="button" id="wt-skip-btn" class="wt-btn-ghost">Saltar</button>
                     </div>
 
-                    <div id="tour-stage" class="w-full h-32 rounded-2xl bg-gradient-to-br from-indigo-50/90 via-sky-50/80 to-slate-100/90 dark:from-slate-800/90 dark:via-indigo-950/60 dark:to-slate-900 border border-slate-200/70 dark:border-slate-700/70 p-2 flex items-center justify-center overflow-hidden"></div>
-
-                    <div class="space-y-1.5 min-h-[76px]">
-                        <h3 id="tour-title" class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"></h3>
-                        <p id="tour-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    <div id="wt-emblem-wrap" class="wt-emblem-wrap hidden" aria-hidden="true">
+                        <span id="wt-emblem-icon" class="wt-emblem-icon"></span>
                     </div>
 
-                    <div id="tour-dots" class="flex items-center justify-center gap-1.5 py-1" role="tablist" aria-label="Pasos del tutorial"></div>
+                    <h3 id="wt-title" class="wt-title"></h3>
 
-                    <div class="flex items-center justify-between gap-2 pt-1">
-                        <button type="button" id="tour-prev-btn" class="touch-target-44 min-h-[44px] tap-effect px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">Anterior</button>
-                        <span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 hidden sm:inline">Mantén presionado para pausar</span>
-                        <button type="button" id="tour-next-btn" class="touch-target-44 min-h-[44px] tap-effect px-5 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/25 transition-colors">Siguiente</button>
+                    <div id="wt-dialogue-box" class="wt-dialogue-box" title="Toca para mostrar todo el texto"></div>
+
+                    <div id="wt-highlights" class="wt-highlights"></div>
+
+                    <div id="wt-dots" class="wt-dots" role="tablist" aria-label="Pasos del recorrido"></div>
+
+                    <div class="wt-actions-row">
+                        <button type="button" id="wt-prev-btn" class="wt-btn-secondary">Anterior</button>
+                        <button type="button" id="wt-auto-btn" class="wt-btn-auto" aria-pressed="false">▶ Auto</button>
+                        <button type="button" id="wt-next-btn" class="wt-btn-primary">Siguiente</button>
                     </div>
                 </div>
             </div>
         `;
-        document.body.appendChild(wrap);
-        overlayEl = wrap;
 
-        wrap.querySelector('#tour-skip-btn').onclick = () => Tour.close(true);
-        wrap.querySelector('.tour-backdrop').onclick = () => Tour.close(true);
-        wrap.querySelector('#tour-prev-btn').onclick = () => Tour.prev();
-        wrap.querySelector('#tour-next-btn').onclick = () => {
+        document.body.appendChild(wrap);
+        rootEl = wrap;
+        backdropEl = wrap.querySelector('.wt-backdrop-dim');
+        spotlightEl = wrap.querySelector('.wt-spotlight');
+        cardEl = wrap.querySelector('#wt-dialog-card');
+
+        wrap.querySelector('#wt-skip-btn').onclick = () => Tour.close(true);
+        wrap.querySelector('#wt-prev-btn').onclick = () => Tour.prev();
+        wrap.querySelector('#wt-next-btn').onclick = () => {
             if (currentIdx >= STEPS.length - 1) {
                 Tour.close(true);
             } else {
                 Tour.next();
             }
         };
+        wrap.querySelector('#wt-auto-btn').onclick = () => toggleAutoMode();
 
-        const card = wrap.querySelector('#tour-card');
-        card.addEventListener('pointerdown', (e) => {
+        // Tocar el cuadro de diálogo revela inmediatamente todas las líneas y chips
+        const dialogueBox = wrap.querySelector('#wt-dialogue-box');
+        if (dialogueBox) {
+            dialogueBox.addEventListener('click', () => revealAllDialogueInstantly());
+        }
+
+        // Gestos swipe izquierda/derecha sobre la tarjeta
+        cardEl.addEventListener('pointerdown', (e) => {
             touchStartX = e.clientX;
             touchStartY = e.clientY;
-            if (!e.target.closest('button')) {
-                pauseProgress();
-            }
-        });
-        card.addEventListener('pointerup', (e) => {
+        }, { passive: true });
+        cardEl.addEventListener('pointerup', (e) => {
+            if (e.target.closest('button')) return;
             const dx = e.clientX - touchStartX;
             const dy = e.clientY - touchStartY;
-            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4 && !e.target.closest('button')) {
+            if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.45) {
                 if (dx < 0) {
                     if (currentIdx < STEPS.length - 1) Tour.next();
                 } else {
                     Tour.prev();
                 }
-                return;
             }
-            resumeProgress();
-        });
-        card.addEventListener('pointercancel', () => resumeProgress());
+        }, { passive: true });
 
         return wrap;
     }
 
-    function positionSpotlight(selector) {
-        const ring = overlayEl?.querySelector('#tour-spotlight-ring');
-        if (!ring) return;
-        if (!selector) {
-            ring.classList.add('hidden');
-            return;
-        }
-        const candidates = Array.from(document.querySelectorAll(selector));
-        const target = candidates.find(el => {
-            const rect = el.getBoundingClientRect();
-            return rect.width > 0 && rect.height > 0 &&
-                rect.right > 0 && rect.left < window.innerWidth &&
-                rect.bottom > 0 && rect.top < window.innerHeight;
-        });
-        if (!target) {
-            ring.classList.add('hidden');
-            return;
-        }
-        const rect = target.getBoundingClientRect();
-        ring.style.width = `${Math.round(rect.width + 12)}px`;
-        ring.style.height = `${Math.round(rect.height + 12)}px`;
-        ring.style.transform = `translate3d(${Math.round(rect.left - 6)}px, ${Math.round(rect.top - 6)}px, 0)`;
-        ring.classList.remove('hidden');
+    function updateAutoButtonUI() {
+        const btn = rootEl?.querySelector('#wt-auto-btn');
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', isAutoPlaying ? 'true' : 'false');
+        btn.classList.toggle('is-active', isAutoPlaying);
+        btn.textContent = isAutoPlaying ? '⏸ Pausar' : '▶ Auto';
     }
 
-    function startProgressTimer(durationMs = AUTO_ADVANCE_MS) {
-        clearStepTimer();
-        const fill = overlayEl?.querySelector('#tour-progress-fill');
-        if (!fill) return;
+    function startAutoStepTimer() {
+        clearAutoTimer();
+        if (!isAutoPlaying || !isTourVisible) return;
 
-        if (isMotionReduced()) {
-            fill.style.transition = 'none';
-            fill.style.transform = `scaleX(${((currentIdx + 1) / STEPS.length).toFixed(3)})`;
-            return;
+        const bar = rootEl?.querySelector('#wt-auto-progress-fill');
+        const duration = AUTO_STEP_DURATION_MS;
+        if (bar) {
+            bar.style.transition = 'none';
+            bar.style.transform = 'scaleX(0)';
+            if (!isMotionReduced()) {
+                void bar.offsetWidth;
+                bar.style.transition = `transform ${duration}ms linear`;
+                bar.style.transform = 'scaleX(1)';
+            } else {
+                bar.style.transform = 'scaleX(1)';
+            }
         }
 
-        remainingMs = durationMs;
-        isPaused = false;
-        stepStartedAt = performance.now();
-
-        fill.style.transition = 'none';
-        fill.style.transform = 'scaleX(0)';
-        void fill.offsetWidth;
-        fill.style.transition = `transform ${durationMs}ms linear`;
-        fill.style.transform = 'scaleX(1)';
-
-        timerId = setTimeout(() => {
-            timerId = null;
-            if (!isTourVisible) return;
+        autoTimerId = setTimeout(() => {
+            autoTimerId = null;
+            if (!isTourVisible || !isAutoPlaying) return;
             if (currentIdx < STEPS.length - 1) {
                 renderStep(currentIdx + 1);
             } else {
+                isAutoPlaying = false;
+                updateAutoButtonUI();
                 Tour.close(true);
             }
-        }, durationMs);
+        }, duration);
     }
 
-    function pauseProgress() {
-        if (isPaused || !isTourVisible || isMotionReduced()) return;
-        isPaused = true;
-        clearStepTimer();
-        const elapsed = performance.now() - stepStartedAt;
-        remainingMs = Math.max(400, remainingMs - elapsed);
-        const fill = overlayEl?.querySelector('#tour-progress-fill');
-        if (fill) {
-            const ratio = Math.min(1, Math.max(0, 1 - remainingMs / AUTO_ADVANCE_MS));
-            fill.style.transition = 'none';
-            fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    function toggleAutoMode() {
+        window.HapticsModule?.light?.();
+        isAutoPlaying = !isAutoPlaying;
+        updateAutoButtonUI();
+        if (isAutoPlaying) {
+            startAutoStepTimer();
+        } else {
+            clearAutoTimer();
         }
     }
 
-    function resumeProgress() {
-        if (!isPaused || !isTourVisible || isMotionReduced()) return;
-        isPaused = false;
-        startProgressTimer(remainingMs);
+    function findVisibleTarget(selectorList) {
+        if (!selectorList) return null;
+        const selectors = selectorList.split(',').map(s => s.trim()).filter(Boolean);
+        for (const sel of selectors) {
+            let candidates = [];
+            try {
+                candidates = Array.from(document.querySelectorAll(sel));
+            } catch (_) {
+                continue;
+            }
+            for (const el of candidates) {
+                const cs = window.getComputedStyle(el);
+                if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
+                    continue;
+                }
+                const rect = el.getBoundingClientRect();
+                if (rect.width > 12 && rect.height > 12) {
+                    return el;
+                }
+            }
+        }
+        return null;
+    }
+
+    function resolveSpotlightRadius(target, rect) {
+        if (!target) return 16;
+        try {
+            const cs = window.getComputedStyle(target);
+            const raw = parseFloat(cs.borderTopLeftRadius) || 0;
+            if (raw <= 1 && rect.left <= 4 && rect.top <= 4) {
+                return 4;
+            }
+            return Math.max(8, Math.min(28, Math.round(raw + 4)));
+        } catch (_) {
+            return 16;
+        }
+    }
+
+    function frameTargetInstantly(target, step) {
+        if (!target || step.fixedTarget) return;
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 844;
+        const headerEl = document.querySelector('header');
+        const safeTop = (headerEl ? headerEl.getBoundingClientRect().bottom : 68) + 12;
+        const mobile = vw <= MOBILE_BREAKPOINT;
+        const cardHeight = mobile && cardEl ? Math.min(vh * 0.48, cardEl.offsetHeight || 240) : 0;
+        const safeBottom = mobile ? (vh - cardHeight - 24) : (vh - 24);
+
+        const rect = target.getBoundingClientRect();
+        if (rect.top < safeTop || rect.bottom > safeBottom) {
+            const targetScrollTop = Math.max(0, window.scrollY + rect.top - safeTop - 8);
+            const html = document.documentElement;
+            const prevBehavior = html.style.scrollBehavior;
+            html.style.scrollBehavior = 'auto';
+            try {
+                window.scrollTo({ top: targetScrollTop, left: 0, behavior: 'instant' });
+            } catch (_) {
+                window.scrollTo(0, targetScrollTop);
+            }
+            html.style.scrollBehavior = prevBehavior;
+        }
+    }
+
+    function positionSpotlightAndCard(step, target) {
+        if (!rootEl || !spotlightEl || !cardEl) return;
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 844;
+        const mobile = isMobileSheetLayout();
+
+        if (step.kind === 'intro' || step.kind === 'outro' || !target) {
+            rootEl.classList.add('is-centered-step');
+            spotlightEl.classList.remove('is-active');
+            cardEl.classList.remove('is-mobile-sheet', 'is-floating-card');
+            cardEl.style.left = '';
+            cardEl.style.top = '';
+            cardEl.style.right = '';
+            cardEl.style.bottom = '';
+            return;
+        }
+
+        rootEl.classList.remove('is-centered-step');
+
+        const rawRect = target.getBoundingClientRect();
+        const pad = mobile ? 4 : 6;
+        const edge = 2;
+
+        let left = Math.max(edge, rawRect.left - pad);
+        let top = Math.max(edge, rawRect.top - pad);
+        let right = Math.min(vw - edge, rawRect.right + pad);
+        let bottom = Math.min(vh - edge, rawRect.bottom + pad);
+
+        if (mobile) {
+            cardEl.classList.add('is-mobile-sheet');
+            cardEl.classList.remove('is-floating-card');
+            cardEl.style.left = '';
+            cardEl.style.top = '';
+            cardEl.style.right = '';
+            cardEl.style.bottom = '';
+
+            // Medir la tarjeta bottom-sheet y recortar el límite inferior del spotlight
+            const cardRect = cardEl.getBoundingClientRect();
+            if (cardRect.top > 40) {
+                const maxSpotBottom = Math.max(top + 28, cardRect.top - 10);
+                bottom = Math.min(bottom, maxSpotBottom);
+            }
+        }
+
+        const width = Math.max(24, right - left);
+        const height = Math.max(24, bottom - top);
+        const radius = resolveSpotlightRadius(target, rawRect);
+
+        spotlightEl.style.left = `${Math.round(left)}px`;
+        spotlightEl.style.top = `${Math.round(top)}px`;
+        spotlightEl.style.width = `${Math.round(width)}px`;
+        spotlightEl.style.height = `${Math.round(height)}px`;
+        spotlightEl.style.borderRadius = `${radius}px`;
+        spotlightEl.classList.add('is-active');
+
+        if (!mobile) {
+            cardEl.classList.remove('is-mobile-sheet');
+            cardEl.classList.add('is-floating-card');
+            cardEl.style.right = 'auto';
+            cardEl.style.bottom = 'auto';
+
+            const margin = 14;
+            const cw = cardEl.offsetWidth || 380;
+            const ch = cardEl.offsetHeight || 260;
+
+            const clampX = (x) => Math.max(margin, Math.min(vw - cw - margin, x));
+            const clampY = (y) => Math.max(margin, Math.min(vh - ch - margin, y));
+
+            const spotCenterX = left + width / 2;
+            const fitsRight = (right + margin + cw) <= (vw - margin);
+            const fitsBelow = (bottom + margin + ch) <= (vh - margin);
+            const fitsAbove = (top - margin - ch) >= margin;
+            const fitsLeft = (left - margin - cw) >= margin;
+
+            let cardX, cardY;
+            if (step.id === 'sidebar' && fitsRight) {
+                cardX = right + margin;
+                cardY = clampY(top + 18);
+            } else if (fitsBelow) {
+                cardX = clampX(spotCenterX - cw / 2);
+                cardY = bottom + margin;
+            } else if (fitsAbove) {
+                cardX = clampX(spotCenterX - cw / 2);
+                cardY = top - ch - margin;
+            } else if (fitsRight) {
+                cardX = right + margin;
+                cardY = clampY(top);
+            } else if (fitsLeft) {
+                cardX = left - cw - margin;
+                cardY = clampY(top);
+            } else {
+                cardX = clampX(vw - cw - margin);
+                cardY = clampY(vh - ch - margin);
+            }
+
+            cardEl.style.left = `${Math.round(cardX)}px`;
+            cardEl.style.top = `${Math.round(cardY)}px`;
+        }
+    }
+
+    function startAlignmentMonitor(step, target) {
+        stopAlignmentMonitor();
+        if (!target || step.kind !== 'spotlight') return;
+
+        spotlightEl?.classList.add('is-tracking');
+        monitorEndTime = performance.now() + SETTLE_MONITOR_MS;
+
+        if (typeof ResizeObserver !== 'undefined') {
+            try {
+                monitorResizeObs = new ResizeObserver(() => {
+                    if (isTourVisible && activeTargetEl) {
+                        positionSpotlightAndCard(STEPS[currentIdx], activeTargetEl);
+                    }
+                });
+                monitorResizeObs.observe(target);
+            } catch (_) {}
+        }
+
+        const tick = () => {
+            if (!isTourVisible || !activeTargetEl) {
+                stopAlignmentMonitor();
+                return;
+            }
+            positionSpotlightAndCard(STEPS[currentIdx], activeTargetEl);
+            if (performance.now() < monitorEndTime) {
+                monitorRafId = requestAnimationFrame(tick);
+            } else {
+                monitorRafId = null;
+                spotlightEl?.classList.remove('is-tracking');
+            }
+        };
+        monitorRafId = requestAnimationFrame(tick);
+    }
+
+    function revealAllDialogueInstantly() {
+        if (allRevealed || !rootEl) return;
+        allRevealed = true;
+        clearRevealTimers();
+        rootEl.querySelectorAll('.wt-dialogue-line, .wt-highlight-pill').forEach(el => {
+            el.classList.add('is-shown');
+        });
+    }
+
+    function renderDialogueAndPills(step) {
+        clearRevealTimers();
+        allRevealed = false;
+        const dialogueBox = rootEl.querySelector('#wt-dialogue-box');
+        const highlightsBox = rootEl.querySelector('#wt-highlights');
+        const reduced = isMotionReduced();
+
+        const lines = Array.isArray(step.lines) ? step.lines : [];
+        const pills = Array.isArray(step.highlights) ? step.highlights : [];
+
+        if (dialogueBox) {
+            dialogueBox.innerHTML = lines.map((line, i) =>
+                `<p class="wt-dialogue-line${(i === 0 || reduced) ? ' is-shown' : ''}">${line}</p>`
+            ).join('');
+        }
+
+        if (highlightsBox) {
+            highlightsBox.innerHTML = pills.map(label =>
+                `<span class="wt-highlight-pill${reduced ? ' is-shown' : ''}">${label}</span>`
+            ).join('');
+        }
+
+        if (reduced) {
+            allRevealed = true;
+            return;
+        }
+
+        const lineNodes = dialogueBox ? Array.from(dialogueBox.querySelectorAll('.wt-dialogue-line')) : [];
+        const pillNodes = highlightsBox ? Array.from(highlightsBox.querySelectorAll('.wt-highlight-pill')) : [];
+
+        for (let i = 1; i < lineNodes.length; i++) {
+            const t = setTimeout(() => {
+                lineNodes[i].classList.add('is-shown');
+            }, i * DIALOGUE_BEAT_MS);
+            revealTimers.push(t);
+        }
+
+        const pillsStartDelay = Math.max(260, lineNodes.length * DIALOGUE_BEAT_MS - 300);
+        pillNodes.forEach((pill, i) => {
+            const t = setTimeout(() => {
+                pill.classList.add('is-shown');
+                if (i === pillNodes.length - 1) allRevealed = true;
+            }, pillsStartDelay + i * PILL_BEAT_MS);
+            revealTimers.push(t);
+        });
     }
 
     function renderStep(idx) {
@@ -394,23 +645,62 @@
         const step = STEPS[currentIdx];
         const wrap = ensureOverlayDOM();
 
-        wrap.querySelector('#tour-chapter-pill').textContent = step.chapter;
-        wrap.querySelector('#tour-step-badge').textContent = step.badge;
-        wrap.querySelector('#tour-stage').innerHTML = step.svg;
-        wrap.querySelector('#tour-title').textContent = step.title;
-        wrap.querySelector('#tour-desc').textContent = step.desc;
+        stopAlignmentMonitor();
+        clearAutoTimer();
 
-        const prevBtn = wrap.querySelector('#tour-prev-btn');
-        const nextBtn = wrap.querySelector('#tour-next-btn');
+        // Cerrar paneles temporales del paso previo si no corresponden al nuevo paso
+        if (!step.openSidebarAlways && !(step.openSidebarMobile && isMobileSheetLayout())) {
+            closeTempSidebarIfNeeded();
+        }
+
+        // Navegación automática a la vista correspondiente antes de medir
+        if (step.previewAction && window.OrganizadorApp?.switchView) {
+            if (window.OrganizadorApp.currentView !== step.previewAction) {
+                window.OrganizadorApp.switchView(step.previewAction);
+            }
+        }
+        if (step.openSidebarAlways || (step.openSidebarMobile && isMobileSheetLayout())) {
+            openSidebarForTour();
+        }
+
+        // Actualizar contenido de tarjeta
+        wrap.querySelector('#wt-chapter-pill').textContent = step.chapter;
+        wrap.querySelector('#tour-step-badge').textContent = step.badge;
+        wrap.querySelector('#wt-title').textContent = step.title;
+
+        const emblemWrap = wrap.querySelector('#wt-emblem-wrap');
+        const emblemIcon = wrap.querySelector('#wt-emblem-icon');
+        if (emblemWrap && emblemIcon) {
+            if (step.emblem && (step.kind === 'intro' || step.kind === 'outro')) {
+                emblemIcon.textContent = step.emblem;
+                emblemWrap.classList.remove('hidden');
+            } else {
+                emblemWrap.classList.add('hidden');
+            }
+        }
+
+        renderDialogueAndPills(step);
+
+        // Animación de entrada de tarjeta (@keyframes wtCardIn)
+        if (!isMotionReduced() && cardEl) {
+            cardEl.classList.remove('is-entering');
+            void cardEl.offsetWidth;
+            cardEl.classList.add('is-entering');
+        }
+
+        // Botones
+        const prevBtn = wrap.querySelector('#wt-prev-btn');
+        const nextBtn = wrap.querySelector('#wt-next-btn');
         if (prevBtn) {
             prevBtn.disabled = currentIdx === 0;
-            prevBtn.classList.toggle('opacity-40', currentIdx === 0);
+            prevBtn.classList.toggle('is-disabled', currentIdx === 0);
         }
         if (nextBtn) {
             nextBtn.textContent = currentIdx === STEPS.length - 1 ? '¡Empezar!' : 'Siguiente';
         }
 
-        const dotsWrap = wrap.querySelector('#tour-dots');
+        // Indicadores de puntos
+        const dotsWrap = wrap.querySelector('#wt-dots');
         if (dotsWrap) {
             dotsWrap.innerHTML = '';
             STEPS.forEach((s, i) => {
@@ -419,9 +709,7 @@
                 dot.setAttribute('role', 'tab');
                 dot.setAttribute('aria-selected', i === currentIdx ? 'true' : 'false');
                 dot.setAttribute('aria-label', `Paso ${i + 1}: ${s.title}`);
-                dot.className = i === currentIdx
-                    ? 'w-6 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 transition-all'
-                    : 'w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-700 hover:bg-indigo-400 transition-all';
+                dot.className = i === currentIdx ? 'wt-dot is-active' : 'wt-dot';
                 dot.onclick = () => {
                     window.HapticsModule?.light?.();
                     renderStep(i);
@@ -430,16 +718,109 @@
             });
         }
 
-        positionSpotlight(step.spotlightSelector);
-        requestAnimationFrame(() => positionSpotlight(step.spotlightSelector));
-        startProgressTimer(AUTO_ADVANCE_MS);
+        // Encuadre y medición del spotlight
+        if (step.kind === 'spotlight') {
+            const target = findVisibleTarget(step.targetSelector);
+            activeTargetEl = target;
+            if (target) {
+                frameTargetInstantly(target, step);
+                positionSpotlightAndCard(step, target);
+                startAlignmentMonitor(step, target);
+            } else {
+                positionSpotlightAndCard(step, null);
+            }
+        } else {
+            activeTargetEl = null;
+            positionSpotlightAndCard(step, null);
+        }
+
+        updateAutoButtonUI();
+        if (isAutoPlaying) {
+            startAutoStepTimer();
+        }
+    }
+
+    function bindInputLocks() {
+        if (!boundKeyHandler) {
+            boundKeyHandler = (e) => {
+                if (!Tour.isOpen()) return;
+                const blockedScrollKeys = [' ', 'Spacebar', 'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+                if (blockedScrollKeys.includes(e.key)) {
+                    e.preventDefault();
+                    return;
+                }
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    Tour.close(true);
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    Tour.next();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    Tour.prev();
+                }
+            };
+            window.addEventListener('keydown', boundKeyHandler, true);
+        }
+
+        const allowCardScrollOnly = (e) => {
+            if (!Tour.isOpen()) return;
+            const insideCard = cardEl && cardEl.contains(e.target);
+            if (insideCard && cardEl.scrollHeight > cardEl.clientHeight + 2) {
+                return;
+            }
+            if (e.cancelable) e.preventDefault();
+        };
+
+        if (!boundWheelHandler) {
+            boundWheelHandler = allowCardScrollOnly;
+            window.addEventListener('wheel', boundWheelHandler, { capture: true, passive: false });
+        }
+        if (!boundTouchMoveHandler) {
+            boundTouchMoveHandler = allowCardScrollOnly;
+            window.addEventListener('touchmove', boundTouchMoveHandler, { capture: true, passive: false });
+        }
+
+        if (!boundResizeHandler) {
+            boundResizeHandler = () => {
+                if (!Tour.isOpen()) return;
+                const step = STEPS[currentIdx];
+                if (step?.kind === 'spotlight') {
+                    const target = findVisibleTarget(step.targetSelector);
+                    activeTargetEl = target;
+                    positionSpotlightAndCard(step, target);
+                } else {
+                    positionSpotlightAndCard(step, null);
+                }
+            };
+            window.addEventListener('resize', boundResizeHandler);
+        }
+    }
+
+    function unbindInputLocks() {
+        if (boundKeyHandler) {
+            window.removeEventListener('keydown', boundKeyHandler, true);
+            boundKeyHandler = null;
+        }
+        if (boundWheelHandler) {
+            window.removeEventListener('wheel', boundWheelHandler, true);
+            boundWheelHandler = null;
+        }
+        if (boundTouchMoveHandler) {
+            window.removeEventListener('touchmove', boundTouchMoveHandler, true);
+            boundTouchMoveHandler = null;
+        }
+        if (boundResizeHandler) {
+            window.removeEventListener('resize', boundResizeHandler);
+            boundResizeHandler = null;
+        }
     }
 
     const Tour = {
         STEPS,
 
         isOpen() {
-            return Boolean(isTourVisible && overlayEl && !overlayEl.classList.contains('hidden'));
+            return Boolean(isTourVisible && rootEl && !rootEl.classList.contains('hidden'));
         },
 
         start(opts = {}) {
@@ -448,29 +829,18 @@
                 return false;
             }
             const wrap = ensureOverlayDOM();
+            prevViewBeforeTour = window.OrganizadorApp?.currentView || 'subjects';
             isTourVisible = true;
+            isAutoPlaying = Boolean(opts.auto);
+
+            document.documentElement.classList.add('has-welcome-tour');
+            document.body.classList.add('has-welcome-tour', 'overflow-hidden');
+
             wrap.classList.remove('hidden');
             wrap.classList.add('active');
-            document.body.classList.add('overflow-hidden');
 
+            bindInputLocks();
             renderStep(typeof opts.startIndex === 'number' ? opts.startIndex : 0);
-
-            if (!boundEscHandler) {
-                boundEscHandler = (e) => {
-                    if (e.key === 'Escape' && Tour.isOpen()) {
-                        Tour.close(true);
-                    }
-                };
-                window.addEventListener('keydown', boundEscHandler);
-            }
-            if (!boundResizeHandler) {
-                boundResizeHandler = () => {
-                    if (Tour.isOpen()) {
-                        positionSpotlight(STEPS[currentIdx]?.spotlightSelector);
-                    }
-                };
-                window.addEventListener('resize', boundResizeHandler);
-            }
             return true;
         },
 
@@ -495,22 +865,44 @@
             renderStep(index);
         },
 
+        toggleAuto() {
+            if (!Tour.isOpen()) return;
+            toggleAutoMode();
+        },
+
         close(markCompleted = true) {
-            clearStepTimer();
+            clearAutoTimer();
+            clearRevealTimers();
+            stopAlignmentMonitor();
+            unbindInputLocks();
+            closeTempSidebarIfNeeded();
+
             isTourVisible = false;
-            isPaused = false;
+            isAutoPlaying = false;
+            activeTargetEl = null;
+
             if (markCompleted) {
                 window.StorageModule?.setTourCompleted?.(true);
             }
-            if (overlayEl) {
-                overlayEl.classList.remove('active');
-                overlayEl.classList.add('hidden');
+
+            if (rootEl) {
+                rootEl.classList.remove('active');
+                rootEl.classList.add('hidden');
             }
-            const ring = overlayEl?.querySelector('#tour-spotlight-ring');
-            if (ring) ring.classList.add('hidden');
+            if (spotlightEl) {
+                spotlightEl.classList.remove('is-active', 'is-tracking');
+            }
+
+            document.documentElement.classList.remove('has-welcome-tour');
+            document.body.classList.remove('has-welcome-tour');
             if (!document.querySelector('.modal-overlay.active:not(.hidden)')) {
                 document.body.classList.remove('overflow-hidden');
             }
+
+            if (prevViewBeforeTour && window.OrganizadorApp?.switchView && window.OrganizadorApp.currentView !== prevViewBeforeTour) {
+                window.OrganizadorApp.switchView(prevViewBeforeTour);
+            }
+            prevViewBeforeTour = null;
         }
     };
 

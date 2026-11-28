@@ -27,9 +27,12 @@ import java.util.Set;
 public class NotificationHelper {
 
     public static final String LEGACY_CHANNEL_ID = "organizador_reminders";
-    public static final String CHANNEL_CLASS_ID  = "organizador_reminders_class_v2";
-    public static final String CHANNEL_TASK_ID   = "organizador_reminders_task_v2";
-    public static final String CHANNEL_ALERT_ID  = "organizador_reminders_alert_v2";
+    public static final String LEGACY_CLASS_V2   = "organizador_reminders_class_v2";
+    public static final String LEGACY_TASK_V2    = "organizador_reminders_task_v2";
+    public static final String LEGACY_ALERT_V2   = "organizador_reminders_alert_v2";
+    public static final String CHANNEL_CLASS_ID  = "organizador_reminders_class_v3";
+    public static final String CHANNEL_TASK_ID   = "organizador_reminders_task_v3";
+    public static final String CHANNEL_ALERT_ID  = "organizador_reminders_alert_v3";
     public static final String CHANNEL_SYSTEM_ID = "organizador_reminders_system_v2";
     public static final String CHANNEL_SILENT_ID = "organizador_reminders_silent_v2";
 
@@ -99,9 +102,11 @@ public class NotificationHelper {
         NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
 
-        // Eliminar canal v1 legado para evitar usar su sonido bloqueado
-        if (nm.getNotificationChannel(LEGACY_CHANNEL_ID) != null) {
-            nm.deleteNotificationChannel(LEGACY_CHANNEL_ID);
+        // Eliminar canales legados v1/v2 para aplicar inmediatamente los nuevos tonos cálidos v3
+        for (String legacyId : new String[]{ LEGACY_CHANNEL_ID, LEGACY_CLASS_V2, LEGACY_TASK_V2, LEGACY_ALERT_V2 }) {
+            if (nm.getNotificationChannel(legacyId) != null) {
+                nm.deleteNotificationChannel(legacyId);
+            }
         }
 
         AudioAttributes audioAttrs = new AudioAttributes.Builder()

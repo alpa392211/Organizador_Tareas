@@ -16,13 +16,21 @@ import org.json.JSONObject;
 
 /**
  * Widget 1: Acción Rápida de Tareas (QuickTaskWidget)
- * Muestra contador de tareas pendientes, próxima entrega y botón directo "+ Tarea".
+ * Diseño redondeado con acciones táctiles directas: + Tarea, + Nota, Calendario, Materias y vista de Tareas.
  */
 public class QuickTaskWidget extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         updateWidgets(context, appWidgetManager, appWidgetIds);
+    }
+
+    private static PendingIntent buildActionIntent(Context context, ComponentName comp, int reqCode, String action) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("organizador://app?action=" + Uri.encode(action)));
+        intent.setComponent(comp);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        return PendingIntent.getActivity(
+                context, reqCode, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     public static void updateWidgets(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -70,19 +78,18 @@ public class QuickTaskWidget extends AppWidgetProvider {
                 views.setTextViewText(R.id.widget_quick_task_count, String.valueOf(pendingToday));
                 views.setTextViewText(R.id.widget_quick_task_next, nextTaskTitle);
 
-                Intent addTaskIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("organizador://app?action=new_task"));
-                addTaskIntent.setComponent(mainComp);
-                addTaskIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                PendingIntent addPendingIntent = PendingIntent.getActivity(
-                        context, 101, addTaskIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                views.setOnClickPendingIntent(R.id.widget_quick_task_btn_add, addPendingIntent);
-
-                Intent openAppIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("organizador://app?action=tasks"));
-                openAppIntent.setComponent(mainComp);
-                openAppIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                PendingIntent openPendingIntent = PendingIntent.getActivity(
-                        context, 102, openAppIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                views.setOnClickPendingIntent(R.id.widget_quick_task_root, openPendingIntent);
+                views.setOnClickPendingIntent(R.id.widget_quick_task_root,
+                        buildActionIntent(context, mainComp, 102, "tasks"));
+                views.setOnClickPendingIntent(R.id.widget_quick_task_info_area,
+                        buildActionIntent(context, mainComp, 102, "tasks"));
+                views.setOnClickPendingIntent(R.id.widget_quick_task_btn_add,
+                        buildActionIntent(context, mainComp, 101, "new_task"));
+                views.setOnClickPendingIntent(R.id.widget_quick_task_btn_note,
+                        buildActionIntent(context, mainComp, 103, "new_note"));
+                views.setOnClickPendingIntent(R.id.widget_quick_task_btn_calendar,
+                        buildActionIntent(context, mainComp, 104, "calendar_view"));
+                views.setOnClickPendingIntent(R.id.widget_quick_task_btn_subjects,
+                        buildActionIntent(context, mainComp, 105, "subjects"));
 
                 appWidgetManager.updateAppWidget(appWidgetId, views);
             } catch (Exception e) {

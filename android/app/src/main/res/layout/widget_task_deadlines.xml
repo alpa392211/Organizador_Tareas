@@ -5,9 +5,9 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_card_background"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="14dp">
 
-    <!-- Cabecera del Widget de Entregas -->
+    <!-- Cabecera del Widget de Entregas con acciones táctiles -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -16,36 +16,58 @@
         android:paddingBottom="8dp">
 
         <TextView
+            android:id="@+id/widget_deadlines_header_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Próximas Entregas"
             android:textColor="@color/widget_text_primary"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
 
         <TextView
             android:id="@+id/widget_deadlines_inst_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/widget_badge_background"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp"
-            android:paddingTop="3dp"
-            android:paddingBottom="3dp"
+            android:paddingLeft="9dp"
+            android:paddingRight="9dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
             android:text="Organizador"
             android:textColor="@color/widget_text_white"
             android:textSize="10sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/widget_deadlines_btn_cal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/widget_button_secondary"
+            android:paddingLeft="9dp"
+            android:paddingRight="9dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:text="Mes"
+            android:textColor="@color/widget_summary_text"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
 
         <TextView
             android:id="@+id/widget_deadlines_btn_add"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:background="@drawable/widget_button_add"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
+            android:paddingLeft="11dp"
+            android:paddingRight="11dp"
             android:paddingTop="4dp"
             android:paddingBottom="4dp"
             android:text="+ Tarea"
@@ -67,16 +89,15 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="6dp">
+        android:layout_marginTop="8dp">
 
         <ListView
             android:id="@+id/widget_deadlines_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:divider="@null"
-            android:dividerHeight="6dp" />
+            android:dividerHeight="7dp" />
 
-        <!-- Vista vacía cuando no hay tareas pendientes -->
         <TextView
             android:id="@+id/widget_deadlines_empty"
             android:layout_width="match_parent"
@@ -85,7 +106,9 @@
             android:text="¡Felicidades! No hay entregas pendientes 🎉"
             android:textColor="@color/widget_text_muted"
             android:textSize="12sp"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true" />
     </FrameLayout>
 
 </LinearLayout>

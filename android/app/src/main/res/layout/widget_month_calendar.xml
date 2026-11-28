@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_month_calendar_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_card_background"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- Cabecera interactiva: Título del mes + Navegación ‹ Hoy › + Tarea -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/widget_month_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Noviembre 2026"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/widget_month_btn_prev"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:background="@drawable/widget_button_secondary"
+            android:gravity="center"
+            android:text="‹"
+            android:textColor="@color/widget_summary_text"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/widget_month_btn_today"
+            android:layout_width="wrap_content"
+            android:layout_height="26dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/widget_button_secondary"
+            android:gravity="center"
+            android:paddingLeft="9dp"
+            android:paddingRight="9dp"
+            android:text="Hoy"
+            android:textColor="@color/widget_summary_text"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/widget_month_btn_next"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/widget_button_secondary"
+            android:gravity="center"
+            android:text="›"
+            android:textColor="@color/widget_summary_text"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/widget_month_btn_add"
+            android:layout_width="wrap_content"
+            android:layout_height="26dp"
+            android:layout_marginStart="5dp"
+            android:background="@drawable/widget_button_add"
+            android:gravity="center"
+            android:paddingLeft="9dp"
+            android:paddingRight="9dp"
+            android:text="+ Tarea"
+            android:textColor="@color/widget_text_white"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <!-- Días de la semana -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="3dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Lun" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Mar" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Mié" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Jue" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Vie" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Sáb" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Dom" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Cuadrícula 6x7 del mes completo -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/m_cell_0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_0" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_0" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_0" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_0" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_1" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_1" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_1" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_1" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_2" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_2" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_2" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_2" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_3" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_3" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_3" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_3" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_4" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_4" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_4" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_4" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_5" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_5" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_5" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_5" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_6" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_6" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_6" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_6" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_6" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_6" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/m_cell_7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_7" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_7" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_7" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_7" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_7" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_7" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_8" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_8" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_8" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_8" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_8" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_8" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_8" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_9" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_9" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_9" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_9" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_9" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_9" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_9" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_10" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_10" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_10" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_10" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_10" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_10" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_10" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_11" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_11" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_11" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_11" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_11" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_11" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_11" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_11" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_11" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_12" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_12" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_12" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_12" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_12" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_12" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_12" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_12" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_12" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_13" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_13" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_13" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_13" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_13" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_13" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_13" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_13" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_13" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/m_cell_14" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_14" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_14" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_14" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_14" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_14" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_14" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_14" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_14" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_15" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_15" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_15" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_15" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_15" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_15" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_15" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_15" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_15" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_16" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_16" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_16" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_16" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_16" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_16" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_16" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_16" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_16" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_17" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_17" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_17" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_17" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_17" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_17" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_17" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_17" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_17" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_18" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_18" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_18" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_18" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_18" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_18" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_18" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_18" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_18" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_19" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_19" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_19" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_19" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_19" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_19" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_19" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_19" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_19" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_20" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_20" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_20" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_20" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_20" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_20" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_20" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_20" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_20" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/m_cell_21" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_21" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_21" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_21" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_21" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_21" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_21" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_21" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_21" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_22" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_22" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_22" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_22" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_22" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_22" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_22" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_22" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_22" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_23" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_23" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_23" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_23" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_23" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_23" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_23" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_23" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_23" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_24" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_24" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_24" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_24" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_24" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_24" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_24" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_24" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_24" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_25" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_25" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_25" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_25" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_25" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_25" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_25" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_25" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_25" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_26" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_26" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_26" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_26" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_26" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_26" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_26" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_26" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_26" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_27" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_27" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_27" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_27" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_27" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_27" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_27" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_27" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_27" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/m_cell_28" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_28" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_28" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_28" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_28" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_28" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_28" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_28" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_28" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_29" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_29" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_29" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_29" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_29" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_29" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_29" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_29" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_29" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_30" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_30" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_30" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_30" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_30" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_30" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_30" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_30" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_30" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_31" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_31" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_31" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_31" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_31" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_31" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_31" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_31" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_31" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_32" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_32" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_32" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_32" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_32" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_32" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_32" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_32" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_32" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_33" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_33" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_33" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_33" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_33" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_33" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_33" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_33" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_33" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_34" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_34" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_34" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_34" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_34" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_34" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_34" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_34" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_34" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/m_cell_35" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_35" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_35" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_35" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_35" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_35" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_35" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_35" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_35" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_36" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_36" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_36" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_36" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_36" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_36" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_36" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_36" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_36" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_37" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_37" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_37" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_37" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_37" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_37" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_37" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_37" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_37" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_38" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_38" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_38" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_38" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_38" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_38" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_38" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_38" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_38" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_39" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_39" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_39" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_39" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_39" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_39" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_39" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_39" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_39" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_40" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_40" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_40" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_40" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_40" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_40" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_40" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_40" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_40" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/m_cell_41" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="1.5dp" android:background="@drawable/widget_month_cell" android:clickable="true" android:focusable="true" android:gravity="center_horizontal" android:orientation="vertical" android:padding="2dp">
+                <TextView android:id="@+id/m_num_41" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:textColor="@color/widget_text_primary" android:textSize="10sp" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/m_s1_wrap_41" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s1_bg_41" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s1_txt_41" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <FrameLayout android:id="@+id/m_s2_wrap_41" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:visibility="gone">
+                    <ImageView android:id="@+id/m_s2_bg_41" android:layout_width="match_parent" android:layout_height="10dp" android:scaleType="fitXY" android:src="@drawable/widget_subject_pill" android:contentDescription="@null" />
+                    <TextView android:id="@+id/m_s2_txt_41" android:layout_width="match_parent" android:layout_height="10dp" android:ellipsize="none" android:gravity="center" android:maxLines="1" android:textColor="@color/widget_text_white" android:textSize="7sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/m_meta_41" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/dot_task" android:textSize="7.5sp" android:textStyle="bold" android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Franja inferior de resumen táctil -->
+    <LinearLayout
+        android:id="@+id/widget_month_summary_strip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/widget_summary_strip"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:id="@+id/widget_month_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Toca cualquier día para ver clases y entregas"
+            android:textColor="@color/widget_summary_text"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

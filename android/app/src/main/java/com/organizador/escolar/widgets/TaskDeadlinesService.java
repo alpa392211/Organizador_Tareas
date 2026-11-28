@@ -66,7 +66,7 @@ public class TaskDeadlinesService extends RemoteViewsService {
             String dueText = item.dueDate + (item.dueTime != null && !item.dueTime.isEmpty() ? " " + item.dueTime : "");
             row.setTextViewText(R.id.item_due_badge, dueText);
             row.setTextViewText(R.id.item_urgency_badge, item.urgencyLabel);
-            row.setInt(R.id.item_subject_color_bar, "setBackgroundColor", item.subjectColor);
+            row.setInt(R.id.item_subject_color_bar, "setColorFilter", item.subjectColor);
 
             Intent fillInIntent = new Intent();
             fillInIntent.putExtra("task_id", item.id);

@@ -5,15 +5,16 @@
     android:layout_height="wrap_content"
     android:background="@drawable/widget_item_background"
     android:orientation="horizontal"
-    android:padding="10dp"
+    android:padding="11dp"
     android:gravity="center_vertical">
 
-    <!-- Barra Vertical con Código de Color de la Materia (ImageView compatible con RemoteViews) -->
+    <!-- Barra vertical redondeada con color de la materia -->
     <ImageView
         android:id="@+id/item_subject_color_bar"
-        android:layout_width="4dp"
+        android:layout_width="5dp"
         android:layout_height="36dp"
-        android:background="@color/brand_primary"
+        android:src="@drawable/widget_subject_pill"
+        android:scaleType="fitXY"
         android:contentDescription="@null" />
 
     <!-- Datos de la Tarea y Materia -->
@@ -21,7 +22,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="9dp"
         android:orientation="vertical">
 
         <TextView

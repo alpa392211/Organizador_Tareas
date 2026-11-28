@@ -59,7 +59,7 @@ async function main() {
     const options = parseArgs();
 
     console.log(`${colors.bold}${colors.cyan}========================================================================${colors.reset}`);
-    console.log(`${colors.bold}${colors.cyan}  Organizador_Tareas v1.7.1 - End-to-End Headless Test Suite           ${colors.reset}`);
+    console.log(`${colors.bold}${colors.cyan}  Organizador_Tareas v1.7.2 - End-to-End Headless Test Suite           ${colors.reset}`);
     console.log(`${colors.cyan}========================================================================${colors.reset}`);
     console.log(`${colors.dim}Target:  ${helpers.TARGET_URL}${colors.reset}`);
     console.log(`${colors.dim}Binary:  ${helpers.CHROME_PATH}${colors.reset}`);

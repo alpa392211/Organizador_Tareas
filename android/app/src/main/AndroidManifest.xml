@@ -81,6 +81,22 @@
                 android:resource="@xml/task_deadlines_widget_info" />
         </receiver>
 
+        <!-- WIDGET 4: CALENDARIO MENSUAL COMPLETO CON MATERIAS -->
+        <receiver
+            android:name=".widgets.MonthCalendarWidget"
+            android:exported="true"
+            android:label="@string/widget_month_calendar_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.organizador.escolar.ACTION_MONTH_PREV" />
+                <action android:name="com.organizador.escolar.ACTION_MONTH_NEXT" />
+                <action android:name="com.organizador.escolar.ACTION_MONTH_TODAY" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/month_calendar_widget_info" />
+        </receiver>
+
         <!-- Servicio de RemoteViews para la lista del Widget 3 -->
         <service
             android:name=".widgets.TaskDeadlinesService"
