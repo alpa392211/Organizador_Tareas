@@ -1,17 +1,19 @@
 {
-  "versionCode": 174,
-  "versionName": "1.7.4",
-  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.4.apk",
-  "sha256": "a58b9bba11e6659672e5ba8db39023850e8eca24d4fa65a4c76315fec814d127",
-  "sizeBytes": 4664186,
+  "versionCode": 175,
+  "versionName": "1.7.5",
+  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.5.apk",
+  "sha256": "eb68aa155af1735aa83c9510311ae25d1d3ab2c493b9d5f2663b10fb1aae362d",
+  "sizeBytes": 4665398,
   "releaseDate": "2026-11-28",
   "forceUpdate": false,
   "changelog": [
-    "Optimización extrema para Android y cero congelamientos al reabrir: ciclo de vida WebView completo (onResume/onPause/onDestroy + RendererPriority), puente nativo asíncrono con ExecutorService, canales de notificación cacheados y caché persistente de fondo desenfocado en IndexedDB",
-    "Controles deslizables convertidos a Acrílico Difuminado GPU puro: botones siempre visibles y nítidos encima, indicador más transparente mientras se desliza y textura acrílica al colocarse",
-    "Cambio de tema Claro ↔ Oscuro 100% GPU (translate3d + cascada compositor sin repaints de color/borde ni blurs en barras durante el barrido)",
-    "Menú de Configuración unificado en 5 secciones claras conservando todas las funciones",
-    "Botones de la guía de bienvenida más animados con transiciones direccionales al presionar Siguiente o Anterior",
-    "Vista de Materias y Horarios con límite implícito sin mostrar '/16' al usuario"
+    "Diseños temáticos nítidos (Bóveda y Monocromático en Claro y Oscuro) sin transparencia excesiva incluso en APK Android",
+    "Filtros de Notas Rápidas convertidos a botones simples dentro de un scroll horizontal libre para deslizar hacia las categorías de la derecha",
+    "Borde izquierdo de color completo y alineado en tarjetas de tareas, igual que en materias",
+    "Pulsación larga (Editar/Eliminar) conserva fielmente los colores, bordes y estilo del tema activo",
+    "Acrílico difuminado reforzado con mayor contraste transparente al mover o arrastrar controles",
+    "Cambio de tema Claro ↔ Oscuro estético y fluido por desvanecido GPU sin barrido vertical",
+    "Descarga e instalación de actualizaciones directamente dentro de la misma app con verificación SHA-256",
+    "Los 4 widgets de Android rediseñados con estética minimalista limpia conservando todas sus funciones táctiles"
   ]
 }

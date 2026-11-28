@@ -660,14 +660,32 @@ window.CardContextMenu = {
                 const computed = window.getComputedStyle(targetEl);
                 if (computed) {
                     const bg = computed.backgroundColor || '';
-                    const rgbaMatch = bg.match(/rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*([\d.]+)\s*\)/);
-                    const alpha = rgbaMatch ? parseFloat(rgbaMatch[1]) : (bg === 'transparent' ? 0 : 1);
-                    // Solo copiar fondo si es prácticamente sólido; de lo contrario usar el fondo elevado nítido del clon
-                    if (bg && bg !== 'rgba(0, 0, 0, 0)' && alpha >= 0.94) {
-                        clone.style.backgroundColor = bg;
+                    const rgbaMatch = bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/);
+                    if (rgbaMatch) {
+                        const r = Number(rgbaMatch[1]);
+                        const g = Number(rgbaMatch[2]);
+                        const b = Number(rgbaMatch[3]);
+                        const alpha = rgbaMatch[4] !== undefined ? parseFloat(rgbaMatch[4]) : 1;
+                        if (alpha > 0) {
+                            const solidAlpha = Math.max(alpha, 0.96);
+                            clone.style.setProperty('background-color', `rgba(${r}, ${g}, ${b}, ${solidAlpha})`, 'important');
+                        }
+                    }
+                    if (computed.backgroundImage && computed.backgroundImage !== 'none') {
+                        clone.style.setProperty('background-image', computed.backgroundImage, 'important');
+                    }
+                    if (computed.borderTopColor) {
+                        clone.style.setProperty('border-top-color', computed.borderTopColor, 'important');
+                        clone.style.setProperty('border-right-color', computed.borderRightColor, 'important');
+                        clone.style.setProperty('border-bottom-color', computed.borderBottomColor, 'important');
+                    }
+                    if (computed.borderLeftWidth && parseFloat(computed.borderLeftWidth) > 0) {
+                        clone.style.setProperty('border-left-width', computed.borderLeftWidth, 'important');
+                        clone.style.setProperty('border-left-style', computed.borderLeftStyle || 'solid', 'important');
+                        clone.style.setProperty('border-left-color', computed.borderLeftColor, 'important');
                     }
                     if (computed.color) {
-                        clone.style.color = computed.color;
+                        clone.style.setProperty('color', computed.color, 'important');
                     }
                 }
 

@@ -5,9 +5,9 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_card_background"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:padding="15dp">
 
-    <!-- Cabecera del Widget de Entregas con acciones táctiles -->
+    <!-- Cabecera minimalista -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,10 +20,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Próximas Entregas"
+            android:fontFamily="sans-serif-medium"
+            android:text="Entregas"
             android:textColor="@color/widget_text_primary"
             android:textSize="14sp"
-            android:textStyle="bold"
             android:clickable="true"
             android:focusable="true" />
 
@@ -32,14 +32,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/widget_badge_background"
+            android:fontFamily="sans-serif-medium"
             android:paddingLeft="9dp"
             android:paddingRight="9dp"
             android:paddingTop="4dp"
             android:paddingBottom="4dp"
-            android:text="Organizador"
-            android:textColor="@color/widget_text_white"
+            android:text="Agenda"
+            android:textColor="@color/widget_summary_text"
             android:textSize="10sp"
-            android:textStyle="bold"
             android:clickable="true"
             android:focusable="true" />
 
@@ -49,6 +49,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:background="@drawable/widget_button_secondary"
+            android:fontFamily="sans-serif-medium"
             android:paddingLeft="9dp"
             android:paddingRight="9dp"
             android:paddingTop="4dp"
@@ -56,7 +57,6 @@
             android:text="Mes"
             android:textColor="@color/widget_summary_text"
             android:textSize="10sp"
-            android:textStyle="bold"
             android:clickable="true"
             android:focusable="true" />
 
@@ -66,25 +66,25 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:background="@drawable/widget_button_add"
+            android:fontFamily="sans-serif-medium"
             android:paddingLeft="11dp"
             android:paddingRight="11dp"
             android:paddingTop="4dp"
             android:paddingBottom="4dp"
-            android:text="+ Tarea"
+            android:text="+ Nueva"
             android:textColor="@color/widget_text_white"
-            android:textSize="11sp"
-            android:textStyle="bold"
+            android:textSize="10.5sp"
             android:clickable="true"
             android:focusable="true" />
     </LinearLayout>
 
     <ImageView
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="0.75dp"
         android:background="@color/widget_card_border"
         android:contentDescription="@null" />
 
-    <!-- Lista Desplazable de Tareas Pendientes -->
+    <!-- Lista limpia de entregas -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -96,14 +96,14 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:divider="@null"
-            android:dividerHeight="7dp" />
+            android:dividerHeight="6dp" />
 
         <TextView
             android:id="@+id/widget_deadlines_empty"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:text="¡Felicidades! No hay entregas pendientes 🎉"
+            android:text="Sin entregas pendientes"
             android:textColor="@color/widget_text_muted"
             android:textSize="12sp"
             android:visibility="gone"

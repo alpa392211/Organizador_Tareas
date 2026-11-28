@@ -6,8 +6,8 @@
 (() => {
     'use strict';
 
-    const CURRENT_VERSION = '1.7.4';
-    const CURRENT_VERSION_CODE = 174;
+    const CURRENT_VERSION = '1.7.5';
+    const CURRENT_VERSION_CODE = 175;
     const MANIFEST_URL = 'https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/version.json';
     const LAST_CHECK_KEY = 'org_escolar_updater_last_check_v1';
     const CHECK_COOLDOWN_MS = 12 * 60 * 60 * 1000;
@@ -99,7 +99,7 @@
         if (permBtn) permBtn.classList.add('hidden');
         if (installBtn) {
             installBtn.disabled = false;
-            installBtn.textContent = 'Descargar actualización';
+            installBtn.textContent = hasNativeBridge() ? 'Instalar actualización' : 'Descargar APK';
         }
         if (laterBtn) {
             laterBtn.classList.toggle('hidden', Boolean(info.forceUpdate));

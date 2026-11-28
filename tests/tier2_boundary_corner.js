@@ -10,16 +10,16 @@ const APP_PKG_VERSION = require('../package.json').version;
 
 const tests = [
     // =========================================================================
-    // F01: Version Bump 1.7.4 & Scoped Changelog (Boundary & Corner)
+    // F01: Version Bump 1.7.5 & Scoped Changelog (Boundary & Corner)
     // =========================================================================
     {
         id: 'T2_F01_01_semver_strict_pattern',
         feature: 'F01',
-        name: 'package.json version matches strict semver 1.7.4',
+        name: 'package.json version matches strict semver 1.7.5',
         run: async (page, helpers) => {
             const pkgPath = path.join(helpers.PROJECT_ROOT, 'package.json');
             const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-            helpers.assertEqual(pkg.version, '1.7.4', 'package.json version must be 1.7.4');
+            helpers.assertEqual(pkg.version, '1.7.5', 'package.json version must be 1.7.5');
         }
     },
     {
@@ -31,7 +31,7 @@ const tests = [
                 localStorage.setItem('org_escolar_last_version', '');
             });
             const fallback = await page.evaluate(() => {
-                return window.StorageModule?.getLastSeenVersion?.() || '1.7.4';
+                return window.StorageModule?.getLastSeenVersion?.() || '1.7.5';
             });
             helpers.assert(typeof fallback === 'string' && fallback.length > 0, 'Fallback version must be a non-empty string');
         }
@@ -39,14 +39,14 @@ const tests = [
     {
         id: 'T2_F01_03_changelog_modal_dismiss_records_version',
         feature: 'F01',
-        name: 'Dismissing changelog modal records target 1.7.4 version in LocalStorage',
+        name: 'Dismissing changelog modal records target 1.7.5 version in LocalStorage',
         run: async (page, helpers) => {
             await page.evaluate(() => {
                 window.OrganizadorApp?.openChangelogModal?.();
                 document.getElementById('changelog-confirm-btn')?.click();
             });
             const saved = await page.evaluate(() => localStorage.getItem('org_escolar_last_version'));
-            helpers.assertEqual(saved, '1.7.4', 'LocalStorage must record version 1.7.4');
+            helpers.assertEqual(saved, '1.7.5', 'LocalStorage must record version 1.7.5');
         }
     },
     {
@@ -3161,7 +3161,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3249,7 +3249,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3292,7 +3292,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3334,7 +3334,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3365,7 +3365,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -5764,7 +5764,7 @@ const tests = [
             await page.evaluate(() => {
                 localStorage.setItem('org_escolar_onboarding_completed_v1', 'true');
                 localStorage.setItem('org_escolar_cycle_configured_v1', 'true');
-                localStorage.setItem('org_escolar_last_version', '1.7.4');
+                localStorage.setItem('org_escolar_last_version', '1.7.5');
                 window.StorageModule?.saveSubjects?.([
                     { id: 'sub_sel_1', name: 'Matemáticas', color: '#4f46e5' }
                 ]);
@@ -5991,14 +5991,14 @@ const tests = [
     {
         id: 'T2_F32_01_task_color_bar_and_settings_accordions',
         feature: 'F32',
-        name: 'Task card shows visible left ::before color bar and Settings accordions stay open during inner clicks',
+        name: 'Task card shows clean full left border color stripe and Settings accordions stay open during inner clicks',
         run: async (page, helpers) => {
             await helpers.resetPageState(page);
             await page.evaluate(() => {
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6013,9 +6013,10 @@ const tests = [
                 App.switchView('tasks');
                 window.TasksModule?.render?.();
                 const card = document.querySelector('#tasks-container .task-card');
-                const accent = card ? getComputedStyle(card).getPropertyValue('--task-accent-color').trim() : '';
-                const beforeContent = card ? getComputedStyle(card, '::before').content : '';
-                const beforeWidth = card ? parseFloat(getComputedStyle(card, '::before').width || '0') : 0;
+                const cardCs = card ? getComputedStyle(card) : null;
+                const accent = cardCs ? cardCs.getPropertyValue('--task-accent-color').trim() : '';
+                const borderLeftWidth = cardCs ? parseFloat(cardCs.borderLeftWidth || '0') : 0;
+                const borderLeftColor = cardCs ? cardCs.borderLeftColor : '';
 
                 App.switchView('settings');
                 const perfAcc = document.getElementById('settings-theme-light')?.closest('.settings-accordion-card');
@@ -6026,15 +6027,15 @@ const tests = [
                 return {
                     hasTaskCard: Boolean(card),
                     accent,
-                    beforeContent,
-                    beforeWidth,
+                    borderLeftWidth,
+                    borderLeftColor,
                     stayedOpenAfterClick
                 };
             });
 
             helpers.assertTrue(res.hasTaskCard, 'Task card must have .task-card class');
             helpers.assertTrue(Boolean(res.accent), 'Task card must set --task-accent-color');
-            helpers.assertTrue(res.beforeContent !== 'none' && res.beforeWidth >= 3, 'Task card ::before color bar must be rendered');
+            helpers.assertTrue(res.borderLeftWidth >= 5 && res.borderLeftColor.includes('225'), `Task card full-height left color border must render cleanly (w=${res.borderLeftWidth}, c=${res.borderLeftColor})`);
             helpers.assertTrue(res.stayedOpenAfterClick, 'Settings accordion must stay open after inner control click');
         }
     },
@@ -6048,7 +6049,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6111,7 +6112,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6225,7 +6226,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
                 window.StorageModule?.unlockCode?.('APOLLO11');
@@ -6412,7 +6413,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6493,10 +6494,10 @@ const tests = [
             const path = require('path');
             const rootDir = path.resolve(__dirname, '..');
 
-            // 1. Static Android Play Protect hardening verification
+            // 1. Static Android hardening verification (allowing REQUEST_INSTALL_PACKAGES for in-app updates per v1.7.5)
             const manifestXml = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'AndroidManifest.xml'), 'utf8');
             const mainActivityJava = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'java', 'com', 'organizador', 'escolar', 'MainActivity.java'), 'utf8');
-            helpers.assertFalse(manifestXml.includes('REQUEST_INSTALL_PACKAGES'), 'AndroidManifest must not request REQUEST_INSTALL_PACKAGES (Play Protect dropper trigger)');
+            helpers.assertTrue(manifestXml.includes('REQUEST_INSTALL_PACKAGES'), 'AndroidManifest must permit in-app APK package installation per v1.7.5');
             helpers.assertFalse(manifestXml.includes('USE_EXACT_ALARM'), 'AndroidManifest must not request restricted USE_EXACT_ALARM');
             helpers.assertFalse(manifestXml.includes('WAKE_LOCK'), 'AndroidManifest must not request unused WAKE_LOCK');
             helpers.assertFalse(mainActivityJava.includes('setWebContentsDebuggingEnabled(true)'), 'MainActivity must not unconditionally enable WebView debugging in release');
@@ -6508,7 +6509,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
                 window.StorageModule?.addSubject?.({ name: 'Cibernetica 1', color: '#4f46e5', days: ['lun', 'vie'], startTime: '09:00', endTime: '11:00' });
@@ -6544,12 +6545,13 @@ const tests = [
                 const cloneBg = cloneEl ? getComputedStyle(cloneEl).backgroundColor : '';
                 window.CardContextMenu?.close?.();
 
-                // D. GPU transform theme sweep (no clip-path animation)
+                // D. GPU opacity crossfade theme transition (no vertical sliding wipe curtain)
                 const cssCheck = (() => {
                     window.OrganizadorApp?.toggleTheme?.();
+                    const sweepHost = document.querySelector('.theme-bg-sweep-host');
                     const sweepNew = document.querySelector('.theme-bg-sweep-new');
-                    const willChange = sweepNew ? getComputedStyle(sweepNew).willChange : '';
-                    return { hasSweepNew: Boolean(sweepNew), willChange };
+                    const willChange = sweepHost ? getComputedStyle(sweepHost).willChange : '';
+                    return { hasSweepHost: Boolean(sweepHost), hasSweepNew: Boolean(sweepNew), willChange };
                 })();
                 await new Promise(r => setTimeout(r, 450));
                 const sweepCleaned = !document.querySelector('.theme-bg-sweep-host');
@@ -6564,6 +6566,7 @@ const tests = [
                     hdrHeight: hdrRect ? Math.round(hdrRect.height) : 0,
                     bdBlur,
                     cloneBg,
+                    hasSweepHost: cssCheck.hasSweepHost,
                     hasSweepNew: cssCheck.hasSweepNew,
                     willChange: cssCheck.willChange,
                     sweepCleaned
@@ -6577,7 +6580,7 @@ const tests = [
             helpers.assertTrue(res.spotHeight >= 44 && res.spotTop >= 0 && res.spotTop < 40, `Tour step 2 header spotlight must frame visible sticky header cleanly (got top=${res.spotTop}, height=${res.spotHeight}, hdr=${res.hdrHeight})`);
             helpers.assertIncludes(res.bdBlur, 'blur', `Android APK long-press backdrop must apply blur (got "${res.bdBlur}")`);
             helpers.assertTrue(res.cloneBg.includes('0.97') || res.cloneBg.includes('0.96') || res.cloneBg.startsWith('rgb('), `Elevated long-press card clone must stay crisp and opaque (got "${res.cloneBg}")`);
-            helpers.assertTrue(res.hasSweepNew && res.willChange.includes('transform') && res.sweepCleaned, `Theme sweep must animate GPU transform and clean up cleanly (willChange="${res.willChange}")`);
+            helpers.assertTrue(res.hasSweepHost && !res.hasSweepNew && res.willChange.includes('opacity') && res.sweepCleaned, `Theme transition must use smooth GPU opacity crossfade without vertical curtain (willChange="${res.willChange}", hasNew=${res.hasSweepNew})`);
         }
     },
     // =========================================================================
@@ -6608,7 +6611,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6698,6 +6701,161 @@ const tests = [
             helpers.assertTrue(res.indOpDuringAnim < 0.85, `Acrylic indicator must turn more translucent while sliding (opacity=${res.indOpDuringAnim})`);
             helpers.assertTrue(res.refractionOff, 'Default glass mode must use GPU acrylic without heavy SVG refraction');
             helpers.assertTrue(res.hasArrows && res.hasForwardClass && res.hasBackwardClass, 'Tour must show animated arrow buttons and apply directional forward/backward transitions');
+        }
+    },
+    // =========================================================================
+    // F37: v1.7.5 Regressions (Theme opacity, scrollable notes chips, task left border, long-press theme preservation, stronger acrylic, no wipe crossfade, in-app APK updater, minimalist widgets)
+    // =========================================================================
+    {
+        id: 'T2_F37_01_v175_themes_notes_chips_task_border_longpress_acrylic_updater_widgets',
+        feature: 'F37',
+        name: 'Verify v1.7.5 solid theme opacity, scrollable note chips, clean full task left border, preserved long-press theme color, stronger acrylic, GPU opacity crossfade, in-app APK updates, and minimalist widget layouts',
+        run: async (page, helpers) => {
+            const fs = require('fs');
+            const path = require('path');
+            const rootDir = path.resolve(__dirname, '..');
+
+            // 1. Static Android in-app updater + minimalist widget XML verification
+            const manifestXml = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'AndroidManifest.xml'), 'utf8');
+            const updaterJava = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'java', 'com', 'organizador', 'escolar', 'update', 'AppUpdateManager.java'), 'utf8');
+            helpers.assertTrue(manifestXml.includes('REQUEST_INSTALL_PACKAGES') && manifestXml.includes('FileProvider'), 'AndroidManifest must restore REQUEST_INSTALL_PACKAGES and FileProvider for in-app APK installation');
+            helpers.assertTrue(updaterJava.includes('FileProvider.getUriForFile') && updaterJava.includes('SHA-256') && updaterJava.includes('Intent.ACTION_VIEW'), 'AppUpdateManager must download in-app with SHA-256 check and launch FileProvider package installer');
+
+            const quickWidgetXml = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'res', 'layout', 'widget_quick_task.xml'), 'utf8');
+            const weekWidgetXml = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'res', 'layout', 'widget_week_calendar.xml'), 'utf8');
+            const deadWidgetXml = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'res', 'layout', 'widget_task_deadlines.xml'), 'utf8');
+            const deadItemXml = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'res', 'layout', 'widget_task_deadline_item.xml'), 'utf8');
+            const monthWidgetXml = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'res', 'layout', 'widget_month_calendar.xml'), 'utf8');
+            [quickWidgetXml, weekWidgetXml, deadWidgetXml, deadItemXml, monthWidgetXml].forEach((xml, idx) => {
+                helpers.assertFalse(xml.includes('android:ellipsize="clip"'), `Widget XML #${idx} must not use invalid ellipsize="clip"`);
+            });
+            helpers.assertTrue(quickWidgetXml.includes('widget_quick_task_btn_add') && weekWidgetXml.includes('day_col_0') && deadWidgetXml.includes('widget_deadlines_list') && monthWidgetXml.includes('m_cell_41'), 'Minimalist widget XMLs must preserve all interactive IDs');
+
+            // 2. Runtime UI verification
+            await helpers.resetPageState(page);
+            await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+            await page.evaluate(() => {
+                localStorage.setItem('org_escolar_initialized_v3', 'true');
+                window.StorageModule?.setOnboardingCompleted?.(true);
+                window.StorageModule?.setCycleConfigured?.(true);
+                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setTourCompleted?.(true);
+                window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
+                window.StorageModule?.addSubject?.({ name: 'Calculo I', color: '#e11d48', days: ['lun'], startTime: '08:00', endTime: '10:00' });
+                const subs = window.StorageModule?.getSubjects?.() || [];
+                window.StorageModule?.addTask?.({ title: 'Serie 1', subjectId: subs[0]?.id, dueDate: '2026-12-01', dueTime: '23:59', priority: 'alta' });
+                window.StorageModule?.addNote?.({ title: 'Idea rápida', content: 'Probar filtros', type: 'idea' });
+            });
+            await page.reload({ waitUntil: 'load' });
+            await new Promise(r => setTimeout(r, 150));
+
+            const res = await page.evaluate(async () => {
+                const getBgAlpha = (bg) => {
+                    if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') return 0;
+                    const m = bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/);
+                    if (!m) return 1;
+                    return m[4] !== undefined ? parseFloat(m[4]) : 1;
+                };
+                const getRgb = (bg) => {
+                    const m = (bg || '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+                    return m ? `${m[1]},${m[2]},${m[3]}` : '';
+                };
+
+                document.documentElement.dataset.platform = 'android-apk';
+
+                // A. Vault theme opacity check (dark gold & light matrix on android-apk)
+                window.OrganizadorApp?.switchView?.('subjects');
+                document.documentElement.classList.add('dark', 'theme-eduardo-gold');
+                await new Promise(r => requestAnimationFrame(r));
+                const subCard = document.querySelector('#subjects-grid .subject-card');
+                const goldDarkBg = subCard ? getComputedStyle(subCard).backgroundColor : '';
+                const goldDarkAlpha = getBgAlpha(goldDarkBg);
+                const goldDarkRgb = getRgb(goldDarkBg);
+
+                // B. Long-press elevated clone preserves active Vault theme color
+                window.CardContextMenu?.show?.({ targetEl: subCard, title: 'Calculo I', onEdit: () => {}, onDelete: () => {} });
+                await new Promise(r => requestAnimationFrame(r));
+                const cloneEl = document.querySelector('.longpress-card-clone-elevated');
+                const cloneBg = cloneEl ? getComputedStyle(cloneEl).backgroundColor : '';
+                const cloneRgb = getRgb(cloneBg);
+                const cloneAlpha = getBgAlpha(cloneBg);
+                const popupDlg = document.querySelector('#card-dynamic-popup .modal-dialog');
+                const popupAlpha = popupDlg ? getBgAlpha(getComputedStyle(popupDlg).backgroundColor) : 0;
+                window.CardContextMenu?.close?.();
+
+                // C. Task card clean left border (no floating ::before bar)
+                window.OrganizadorApp?.switchView?.('tasks');
+                window.TasksModule?.render?.();
+                await new Promise(r => requestAnimationFrame(r));
+                const taskCard = document.querySelector('#tasks-container .task-card');
+                const taskCs = taskCard ? getComputedStyle(taskCard) : null;
+                const taskBeforeCs = taskCard ? getComputedStyle(taskCard, '::before') : null;
+                const taskLeftW = taskCs ? parseFloat(taskCs.borderLeftWidth) : 0;
+                const taskBeforeContent = taskBeforeCs ? taskBeforeCs.content : '';
+
+                // D. Notes category filter chips: horizontally scrollable, no indicator pill
+                window.OrganizadorApp?.switchView?.('notes');
+                await new Promise(r => requestAnimationFrame(r));
+                const notesScroll = document.getElementById('notes-filter-scroll');
+                const notesInd = document.getElementById('notes-filter-indicator');
+                const notesCs = notesScroll ? getComputedStyle(notesScroll) : null;
+                const notesIndDisplay = notesInd ? getComputedStyle(notesInd).display : '';
+                const ideaChip = notesScroll?.querySelector('[data-note-filter="idea"]');
+                ideaChip?.click();
+                const ideaActive = ideaChip?.classList.contains('note-filter-active') === true;
+
+                // E. Stronger frosted acrylic check
+                document.documentElement.classList.remove('theme-eduardo-gold');
+                document.documentElement.dataset.glassIntensity = 'normal';
+                window.LiquidGlassModule?.refreshAll?.();
+                const segInd = document.querySelector('#tasks-filter-tabs .segmented-glass-indicator, #bottom-nav .nav-sliding-indicator');
+                const indBlur = segInd ? (getComputedStyle(segInd).backdropFilter || getComputedStyle(segInd).webkitBackdropFilter || '') : '';
+                const blurMatch = indBlur.match(/blur\((\d+(?:\.\d+)?)px\)/);
+                const blurPx = blurMatch ? parseFloat(blurMatch[1]) : 0;
+
+                // F. Theme transition uses pure opacity crossfade without vertical wipe curtain
+                window.OrganizadorApp?.toggleTheme?.();
+                const sweepHost = document.querySelector('.theme-bg-sweep-host');
+                const hasSweepNew = Boolean(document.querySelector('.theme-bg-sweep-new'));
+                const hostOp = sweepHost ? getComputedStyle(sweepHost).willChange : '';
+                await new Promise(r => setTimeout(r, 380));
+
+                delete document.documentElement.dataset.platform;
+                document.documentElement.classList.remove('dark', 'theme-eduardo-gold');
+                window.LiquidGlassModule?.refreshAll?.();
+
+                return {
+                    goldDarkAlpha,
+                    goldDarkRgb,
+                    cloneRgb,
+                    cloneAlpha,
+                    popupAlpha,
+                    taskLeftW,
+                    taskBeforeContent,
+                    notesTouchAction: notesCs ? notesCs.touchAction : '',
+                    notesOverflowX: notesCs ? notesCs.overflowX : '',
+                    notesIndDisplay,
+                    ideaActive,
+                    blurPx,
+                    hasSweepHost: Boolean(sweepHost),
+                    hasSweepNew,
+                    hostOp
+                };
+            });
+
+            await page.setViewport({ width: 1280, height: 800, isMobile: false, hasTouch: false });
+            await helpers.resetPageState(page);
+
+            helpers.assertTrue(res.goldDarkAlpha >= 0.85, `Vault dark theme cards on Android APK must have high opacity >= 0.85 (got ${res.goldDarkAlpha})`);
+            helpers.assertTrue(res.cloneRgb === res.goldDarkRgb && res.cloneAlpha >= 0.95, `Long-press clone must preserve Vault theme RGB (${res.goldDarkRgb}) with high opacity (got rgb=${res.cloneRgb}, a=${res.cloneAlpha})`);
+            helpers.assertTrue(res.popupAlpha >= 0.85, `Context menu dialog must keep themed opacity >= 0.85 (got ${res.popupAlpha})`);
+            helpers.assertTrue(res.taskLeftW >= 5 && (res.taskBeforeContent === 'none' || res.taskBeforeContent === ''), `Task card must use full-height 6px left border instead of ::before pill (borderLeft=${res.taskLeftW}px, before=${res.taskBeforeContent})`);
+            helpers.assertIncludes(res.notesTouchAction, 'pan-x', `Notes filter chips row must allow horizontal pan-x swipe scrolling (got "${res.notesTouchAction}")`);
+            helpers.assertTrue(res.notesOverflowX === 'auto' || res.notesOverflowX === 'scroll', `Notes filter row must allow overflow-x scroll (got "${res.notesOverflowX}")`);
+            helpers.assertEqual(res.notesIndDisplay, 'none', 'Notes sliding indicator pill must be hidden so filter chips act as clean buttons');
+            helpers.assertTrue(res.ideaActive, 'Clicking Notes filter chip must activate filter cleanly');
+            helpers.assertTrue(res.blurPx >= 16, `Normal acrylic indicator must have stronger blur >= 16px (got ${res.blurPx}px)`);
+            helpers.assertTrue(res.hasSweepHost && !res.hasSweepNew && res.hostOp.includes('opacity'), `Theme switch must use opacity crossfade without vertical curtain (hasHost=${res.hasSweepHost}, hasNew=${res.hasSweepNew}, willChange=${res.hostOp})`);
         }
     }
 ];

@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Colores base de UI y fondo (Modo Oscuro automático del sistema Android) -->
-    <color name="widget_background">#0F172A</color>
-    <color name="widget_surface">#1E293B</color>
-    <color name="widget_card_inner">#1E293B</color>
-    <color name="widget_card_border">#334155</color>
+    <!-- Paleta minimalista adaptativa (Modo Oscuro del sistema Android) -->
+    <color name="widget_background">#0F131C</color>
+    <color name="widget_surface">#181E2B</color>
+    <color name="widget_card_inner">#151B27</color>
+    <color name="widget_card_border">#242D3E</color>
 
-    <!-- Celdas y resumen del Widget Calendario (Modo Oscuro) -->
-    <color name="widget_day_cell_bg">#1E293B</color>
-    <color name="widget_day_cell_border">#334155</color>
-    <color name="widget_day_active_bg">#2E2A6E</color>
-    <color name="widget_day_active_border">#6366F1</color>
+    <!-- Celdas y resumen minimalistas (Modo Oscuro) -->
+    <color name="widget_day_cell_bg">#151B27</color>
+    <color name="widget_day_cell_border">#222A3A</color>
+    <color name="widget_day_active_bg">#1E2536</color>
+    <color name="widget_day_active_border">#475569</color>
     <color name="widget_today_bg">#6366F1</color>
-    <color name="widget_summary_bg">#1E1B4B</color>
-    <color name="widget_summary_border">#4338CA</color>
-    <color name="widget_summary_text">#E0E7FF</color>
+    <color name="widget_summary_bg">#181E2B</color>
+    <color name="widget_summary_border">#242D3E</color>
+    <color name="widget_summary_text">#CBD5E1</color>
 
-    <!-- Colores de texto (Alto contraste sobre fondo oscuro) -->
+    <!-- Tipografía (Alto contraste) -->
     <color name="widget_text_primary">#F8FAFC</color>
     <color name="widget_text_secondary">#CBD5E1</color>
-    <color name="widget_text_muted">#94A3B8</color>
+    <color name="widget_text_muted">#64748B</color>
     <color name="widget_text_white">#FFFFFF</color>
 
-    <!-- Marca y acentos adaptados a modo oscuro -->
-    <color name="unam_primary">#A5B4FC</color>
+    <!-- Marca y acentos sobrios -->
+    <color name="unam_primary">#CBD5E1</color>
     <color name="brand_primary">#6366F1</color>
     <color name="brand_teal">#14B8A6</color>
     <color name="brand_emerald">#10B981</color>
 
-    <!-- Urgencias y puntos de actividad de alta visibilidad en oscuro -->
+    <!-- Urgencias y puntos -->
     <color name="urgency_high">#FB7185</color>
     <color name="urgency_medium">#FBBF24</color>
     <color name="urgency_low">#34D399</color>

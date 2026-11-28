@@ -803,23 +803,6 @@ window.SegmentedControl = (() => {
             });
         }
 
-        const notesScroll = document.getElementById('notes-filter-scroll');
-        const notesInd = document.getElementById('notes-filter-indicator');
-        if (notesScroll && notesInd) {
-            attachDragController({
-                track: notesScroll,
-                getIndicator: () => notesInd,
-                getButtons: () => Array.from(notesScroll.querySelectorAll('[data-note-filter]')),
-                getActiveIndex: (btns) => Math.max(0, btns.findIndex(b => b.classList.contains('note-filter-active'))),
-                onPreview: (_btn, _idx, cancelled) => {
-                    if (cancelled) window.NotesModule?.syncNoteFilterIndicator?.();
-                },
-                onCommit: (btn) => {
-                    btn.click();
-                }
-            });
-        }
-
         document.querySelectorAll('.app-switch').forEach(sw => {
             if (sw._switchDragBound) return;
             sw._switchDragBound = true;

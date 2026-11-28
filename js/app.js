@@ -618,7 +618,7 @@
                         }
 
                         const lastSeenVersion = Storage.getLastSeenVersion?.();
-                        if (lastSeenVersion !== '1.7.4') {
+                        if (lastSeenVersion !== '1.7.5') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this.openChangelogModal?.();
@@ -1273,16 +1273,16 @@
                     visibleBlocks.sort((a, b) => a.top - b.top);
                     const cappedBlocks = visibleBlocks.slice(0, 8);
 
-                    // 3. Asignar retardo progresivo rápido top-to-bottom (0ms -> ~110ms)
-                    const MAX_STAGGER_MS = 110;
+                    // 3. Asignar micro-retardo suave para asentamiento uniforme sin barrido
+                    const MAX_STAGGER_MS = 60;
                     cappedBlocks.forEach(({ el, top }, idx) => {
                         const yRatio = Math.min(1, Math.max(0, top / vh));
-                        const stepDelay = Math.min(MAX_STAGGER_MS, Math.round(yRatio * 95 + Math.min(idx, 4) * 4));
+                        const stepDelay = Math.min(MAX_STAGGER_MS, Math.round(yRatio * 48 + Math.min(idx, 4) * 3));
                         el.style.setProperty('--theme-cascade-delay', `${stepDelay}ms`);
                         el.classList.add('theme-cascade-block');
                     });
 
-                    // 4. Montar capa de barrido GPU-only (transform translate3d) SOLO para el fondo
+                    // 4. Montar capa de desvanecido estético GPU-only (opacity crossfade, sin barrido)
                     const sweepHost = document.createElement('div');
                     sweepHost.className = `theme-bg-sweep-host ${isDark ? 'to-dark' : 'to-light'}`;
                     sweepHost.setAttribute('aria-hidden', 'true');
@@ -1294,40 +1294,27 @@
                         underLayer.style.backgroundImage = oldBgImage;
                     }
 
-                    const newLayer = document.createElement('div');
-                    newLayer.className = `theme-bg-sweep-new ${isDark ? 'to-dark' : 'to-light'}`;
-
                     sweepHost.appendChild(underLayer);
-                    sweepHost.appendChild(newLayer);
                     document.body?.appendChild(sweepHost);
 
-                    // Activar cascada y disparar el cambio + barrido GPU en sincronía sin trabajos pesados en el frame
+                    // Activar crossfade GPU en sincronía sin movimientos bruscos ni barrido vertical
                     root.classList.add('theme-cascade-active');
                     void sweepHost.offsetHeight;
 
                     requestAnimationFrame(() => {
                         applyCoreDom(false, true);
-                        try {
-                            const nextBodyCs = window.getComputedStyle(document.body);
-                            const nextBgCs = bgEl ? window.getComputedStyle(bgEl) : null;
-                            if (nextBodyCs.backgroundColor) {
-                                newLayer.style.backgroundColor = nextBodyCs.backgroundColor;
-                            }
-                            if (nextBgCs && nextBgCs.backgroundImage && nextBgCs.backgroundImage !== 'none') {
-                                newLayer.style.backgroundImage = nextBgCs.backgroundImage;
-                            }
-                        } catch (_) {}
-                        newLayer.classList.add('is-sweeping');
+                        requestAnimationFrame(() => {
+                            sweepHost.classList.add('is-done');
+                        });
                     });
 
                     this._themeWaveTimers.push(
                         setTimeout(() => {
-                            sweepHost.classList.add('is-done');
                             applySecondaryWork();
-                        }, 245),
+                        }, 240),
                         setTimeout(() => {
                             cleanupThemeCascade();
-                        }, 335)
+                        }, 320)
                     );
                     return;
                 } catch (_) {
@@ -2533,7 +2520,7 @@
                             clearTimeout(this._tourTimer);
                             this._tourTimer = null;
                             window.TourModule.start();
-                        } else if (lastSeenVersion !== '1.7.4') {
+                        } else if (lastSeenVersion !== '1.7.5') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this._changelogTimer = null;
@@ -2581,7 +2568,7 @@
                             clearTimeout(this._tourTimer);
                             this._tourTimer = null;
                             window.TourModule.start();
-                        } else if (lastSeenVersion !== '1.7.4') {
+                        } else if (lastSeenVersion !== '1.7.5') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this._changelogTimer = null;
@@ -3367,7 +3354,7 @@
                     modal.classList.remove('flex');
                     document.body.classList.remove('overflow-hidden');
                 }, 200);
-                window.StorageModule.setLastSeenVersion('1.7.4');
+                window.StorageModule.setLastSeenVersion('1.7.5');
                 this.initApkDownloadBanner?.();
             };
 

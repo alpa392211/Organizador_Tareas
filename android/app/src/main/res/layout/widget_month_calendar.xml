@@ -5,15 +5,15 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_card_background"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="14dp">
 
-    <!-- Cabecera interactiva: Título del mes + Navegación ‹ Hoy › + Tarea -->
+    <!-- Cabecera minimalista: Título del mes + Navegación ‹ Hoy › + Nueva -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingBottom="6dp">
+        android:paddingBottom="8dp">
 
         <TextView
             android:id="@+id/widget_month_title"
@@ -21,11 +21,11 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:text="Noviembre 2026"
             android:textColor="@color/widget_text_primary"
             android:textSize="14sp"
-            android:textStyle="bold"
             android:clickable="true"
             android:focusable="true" />
 
@@ -34,11 +34,11 @@
             android:layout_width="26dp"
             android:layout_height="26dp"
             android:background="@drawable/widget_button_secondary"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center"
             android:text="‹"
             android:textColor="@color/widget_summary_text"
             android:textSize="15sp"
-            android:textStyle="bold"
             android:clickable="true"
             android:focusable="true" />
 
@@ -48,13 +48,13 @@
             android:layout_height="26dp"
             android:layout_marginStart="4dp"
             android:background="@drawable/widget_button_secondary"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center"
             android:paddingLeft="9dp"
             android:paddingRight="9dp"
             android:text="Hoy"
             android:textColor="@color/widget_summary_text"
             android:textSize="10sp"
-            android:textStyle="bold"
             android:clickable="true"
             android:focusable="true" />
 
@@ -64,11 +64,11 @@
             android:layout_height="26dp"
             android:layout_marginStart="4dp"
             android:background="@drawable/widget_button_secondary"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center"
             android:text="›"
             android:textColor="@color/widget_summary_text"
             android:textSize="15sp"
-            android:textStyle="bold"
             android:clickable="true"
             android:focusable="true" />
 
@@ -76,15 +76,15 @@
             android:id="@+id/widget_month_btn_add"
             android:layout_width="wrap_content"
             android:layout_height="26dp"
-            android:layout_marginStart="5dp"
+            android:layout_marginStart="6dp"
             android:background="@drawable/widget_button_add"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center"
-            android:paddingLeft="9dp"
-            android:paddingRight="9dp"
-            android:text="+ Tarea"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:text="+ Nueva"
             android:textColor="@color/widget_text_white"
             android:textSize="10sp"
-            android:textStyle="bold"
             android:clickable="true"
             android:focusable="true" />
     </LinearLayout>
@@ -94,14 +94,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingBottom="3dp">
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Lun" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Mar" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Mié" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Jue" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Vie" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Sáb" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
-        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Dom" android:textColor="@color/widget_text_secondary" android:textSize="10sp" android:textStyle="bold" />
+        android:paddingBottom="4dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="L" android:textColor="@color/widget_text_muted" android:textSize="10sp" android:fontFamily="sans-serif-medium" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="@color/widget_text_muted" android:textSize="10sp" android:fontFamily="sans-serif-medium" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="X" android:textColor="@color/widget_text_muted" android:textSize="10sp" android:fontFamily="sans-serif-medium" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="J" android:textColor="@color/widget_text_muted" android:textSize="10sp" android:fontFamily="sans-serif-medium" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="V" android:textColor="@color/widget_text_muted" android:textSize="10sp" android:fontFamily="sans-serif-medium" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="S" android:textColor="@color/widget_text_muted" android:textSize="10sp" android:fontFamily="sans-serif-medium" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="D" android:textColor="@color/widget_text_muted" android:textSize="10sp" android:fontFamily="sans-serif-medium" />
     </LinearLayout>
 
     <!-- Cuadrícula 6x7 del mes completo -->
@@ -652,8 +652,7 @@
             android:maxLines="1"
             android:text="Toca cualquier día para ver clases y entregas"
             android:textColor="@color/widget_summary_text"
-            android:textSize="10sp"
-            android:textStyle="bold" />
+            android:textSize="10sp" />
     </LinearLayout>
 
 </LinearLayout>

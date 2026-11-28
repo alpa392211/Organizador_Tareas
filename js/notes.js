@@ -1172,22 +1172,16 @@ window.NotesModule = (() => {
 
     function syncNoteFilterIndicator(instant = false) {
         const scroller = document.getElementById('notes-filter-scroll') || document.querySelector('.notes-filter-scroll');
-        const ind = document.getElementById('notes-filter-indicator');
-        if (!scroller || !ind) return;
-        const activeBtn = scroller.querySelector('.note-filter-chip.note-filter-active') || scroller.querySelector('[data-note-filter]');
-        if (!activeBtn || activeBtn.offsetWidth <= 0) {
-            ind.style.opacity = '0';
-            return;
-        }
-        if (instant) ind.classList.add('is-instant');
-        ind.style.width = `${activeBtn.offsetWidth}px`;
-        ind.style.height = `${activeBtn.offsetHeight}px`;
-        ind.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
-        ind.style.opacity = '1';
-        window.applyLiquidGlass?.(ind, { variant: 'chip-indicator', shape: 'pill' });
-        if (instant) {
-            requestAnimationFrame(() => ind.classList.remove('is-instant'));
-        }
+        if (!scroller) return;
+        const activeBtn = scroller.querySelector('.note-filter-chip.note-filter-active');
+        if (!activeBtn || typeof activeBtn.scrollIntoView !== 'function') return;
+        try {
+            activeBtn.scrollIntoView({
+                behavior: instant ? 'auto' : 'smooth',
+                inline: 'nearest',
+                block: 'nearest'
+            });
+        } catch (_) {}
     }
 
     function openEditModal(id) {
