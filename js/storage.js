@@ -35,6 +35,7 @@ window.StorageModule = (() => {
         GALLERY_PHOTOS: 'org_escolar_gallery_photos',
         GALLERY_IDB_INDEX: 'org_escolar_gallery_idb_index_v1',
         GLASS_INTENSITY: 'org_escolar_glass_intensity_v1',
+        SURFACE_TRANSPARENCY: 'org_escolar_surface_transparency_v1',
         REDUCED_EFFECTS: 'org_escolar_reduced_effects_v1',
         BACKGROUND_PRESET: 'org_escolar_background_v1',
         BACKGROUND_ANIMATED: 'org_escolar_background_animated_v1',
@@ -397,12 +398,12 @@ window.StorageModule = (() => {
         },
 
         // --- Control de Versión y Changelog de Novedades ---
-        APP_VERSION: '1.7.5',
+        APP_VERSION: '1.7.6',
         getLastSeenVersion() {
             return localStorage.getItem(KEYS.LAST_SEEN_VERSION) || null;
         },
         setLastSeenVersion(version) {
-            localStorage.setItem(KEYS.LAST_SEEN_VERSION, version || '1.7.5');
+            localStorage.setItem(KEYS.LAST_SEEN_VERSION, version || '1.7.6');
         },
 
         // --- Conteo de Tareas y Desbloqueo Progresivo de Bóveda (1 cada 5 tareas) ---
@@ -1062,6 +1063,21 @@ window.StorageModule = (() => {
             return chosen;
         },
 
+        // --- Nivel de Transparencia Configurable (0 = Sólido .. 100 = Muy transparente, default 50) ---
+        getSurfaceTransparency() {
+            const raw = localStorage.getItem(KEYS.SURFACE_TRANSPARENCY);
+            if (raw === null || raw === '') return 50;
+            const parsed = Number(raw);
+            if (!Number.isFinite(parsed)) return 50;
+            return Math.max(0, Math.min(100, Math.round(parsed)));
+        },
+        setSurfaceTransparency(value) {
+            const parsed = Number(value);
+            const clamped = Number.isFinite(parsed) ? Math.max(0, Math.min(100, Math.round(parsed))) : 50;
+            localStorage.setItem(KEYS.SURFACE_TRANSPARENCY, String(clamped));
+            return clamped;
+        },
+
         // --- Modo Rendimiento / Reducir Efectos Visuales ---
         getReducedEffects() {
             return localStorage.getItem(KEYS.REDUCED_EFFECTS) === 'true';
@@ -1598,6 +1614,7 @@ window.StorageModule = (() => {
                 theme: this.getTheme(),
                 fontFamily: this.getFontFamily(),
                 glassIntensity: this.getGlassIntensity(),
+                surfaceTransparency: this.getSurfaceTransparency(),
                 reducedEffects: this.getReducedEffects(),
                 deviceProfile: this.hasExplicitDeviceProfile() ? this.getDeviceProfile() : null,
                 backgroundPreset: this.getBackgroundPreset(),
@@ -1646,6 +1663,7 @@ window.StorageModule = (() => {
                 }
                 if (data.theme) this.setTheme(data.theme);
                 if (typeof data.glassIntensity === 'string') this.setGlassIntensity(data.glassIntensity);
+                if (typeof data.surfaceTransparency === 'number') this.setSurfaceTransparency(data.surfaceTransparency);
                 if (typeof data.deviceProfile === 'string') this.setDeviceProfile(data.deviceProfile);
                 if (typeof data.reducedEffects === 'boolean') this.setReducedEffects(data.reducedEffects);
 

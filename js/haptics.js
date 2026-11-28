@@ -913,11 +913,7 @@ window.CardContextMenu = {
         };
 
         const onTouchMove = (e) => {
-            if (isLongPress) {
-                if (e.cancelable) e.preventDefault();
-                return;
-            }
-            if (!timer) return;
+            if (isLongPress || !timer) return;
             const t = e.touches ? e.touches[0] : e;
             if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10) {
                 clearTimeout(timer);
@@ -940,9 +936,9 @@ window.CardContextMenu = {
         };
 
         element.addEventListener('touchstart', onTouchStart, { passive: true });
-        element.addEventListener('touchmove', onTouchMove, { passive: false });
-        element.addEventListener('touchend', onTouchEnd);
-        element.addEventListener('touchcancel', onTouchEnd);
+        element.addEventListener('touchmove', onTouchMove, { passive: true });
+        element.addEventListener('touchend', onTouchEnd, { passive: true });
+        element.addEventListener('touchcancel', onTouchEnd, { passive: true });
 
         element.addEventListener('mousedown', (e) => {
             if (e.button === 0) onTouchStart(e);

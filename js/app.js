@@ -486,6 +486,12 @@
         constructor() {
             this.currentView = 'subjects'; // 'subjects' | 'tasks' | 'notes' | 'calendar' | 'archive' | 'settings'
             this._viewHistory = ['subjects'];
+            this._themeSwitchTimestamps = [];
+            this._themeCooldownUntil = 0;
+            this._themeCooldownTimer = null;
+            this._pendingThemeIsDark = null;
+            this._themeAnimRaf = 0;
+            this._themeAnimToken = 0;
         }
 
         init() {
@@ -519,9 +525,10 @@
                 safeStep('app.applySpecialThemeFromStorage', () => this.applySpecialThemeFromStorage());
                 safeStep('app.updateApolloRockets', () => this.updateApolloRockets());
 
-                // 4. Inicializar y aplicar tipografía e intensidad de efectos de transparencia avanzados
+                // 4. Inicializar y aplicar tipografía, transparencia e intensidad de efectos acrílicos
                 safeStep('app.initFontFamily', () => this.initFontFamily());
                 safeStep('app.initGlassIntensity', () => this.initGlassIntensity());
+                safeStep('app.initSurfaceTransparency', () => this.initSurfaceTransparency());
                 safeStep('liquidGlass.init', () => window.LiquidGlassModule?.init?.());
                 safeStep('backgrounds.init', () => window.BackgroundsModule?.init?.());
 
@@ -618,7 +625,7 @@
                         }
 
                         const lastSeenVersion = Storage.getLastSeenVersion?.();
-                        if (lastSeenVersion !== '1.7.5') {
+                        if (lastSeenVersion !== '1.7.6') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this.openChangelogModal?.();
@@ -902,6 +909,58 @@
             } catch (_) {}
         }
 
+        initSurfaceTransparency() {
+            const Storage = window.StorageModule;
+            const level = Storage?.getSurfaceTransparency ? Storage.getSurfaceTransparency() : 50;
+            this.applySurfaceTransparency(level, false);
+        }
+
+        applySurfaceTransparency(level, save = false) {
+            const Storage = window.StorageModule;
+            const parsed = Number(level);
+            const val = Number.isFinite(parsed) ? Math.max(0, Math.min(100, Math.round(parsed))) : 50;
+            const t = val / 100;
+
+            const cardA = (0.95 - t * 0.60).toFixed(3);
+            const barA = (0.93 - t * 0.60).toFixed(3);
+            const modalA = (0.96 - t * 0.44).toFixed(3);
+            const scrimHi = (0.96 - t * 0.34).toFixed(3);
+            const scrimMid = (0.92 - t * 0.56).toFixed(3);
+            const scrimLo = (0.86 - t * 0.64).toFixed(3);
+
+            const root = document.documentElement;
+            root.dataset.surfaceTransparency = String(val);
+            root.style.setProperty('--app-card-a', cardA);
+            root.style.setProperty('--app-bar-a', barA);
+            root.style.setProperty('--app-modal-a', modalA);
+            root.style.setProperty('--app-scrim-hi', scrimHi);
+            root.style.setProperty('--app-scrim-mid', scrimMid);
+            root.style.setProperty('--app-scrim-lo', scrimLo);
+
+            if (save && Storage?.setSurfaceTransparency) {
+                Storage.setSurfaceTransparency(val);
+            }
+
+            const range = document.getElementById('settings-transparency-range');
+            if (range && String(range.value) !== String(val)) {
+                range.value = String(val);
+            }
+            const pill = document.getElementById('settings-transparency-pill');
+            if (pill) {
+                const desc = val <= 15
+                    ? 'Sólido'
+                    : val <= 40
+                        ? 'Sutil'
+                        : val <= 65
+                            ? 'Equilibrado'
+                            : val <= 85
+                                ? 'Translúcido'
+                                : 'Cristalino';
+                pill.textContent = `${val}% · ${desc}`;
+            }
+            return val;
+        }
+
         syncSettingsFontButtons() {
             const grid = document.getElementById('settings-font-buttons-grid');
             if (!grid) return;
@@ -1171,7 +1230,9 @@
             const effectiveTheme = this.isDarkModeForced() ? 'dark' : theme;
             const isDark = effectiveTheme === 'dark';
             const root = document.documentElement;
-            const wasDark = root.classList.contains('dark');
+            const wasDark = typeof this._pendingThemeIsDark === 'boolean'
+                ? this._pendingThemeIsDark
+                : root.classList.contains('dark');
 
             const reducedEffects = root.getAttribute('data-reduced-effects') === 'true'
                 || root.getAttribute('data-device-profile') === 'low'
@@ -1179,6 +1240,12 @@
             const shouldAnimate = Boolean(options.animate && wasDark !== isDark && !reducedEffects);
 
             const cleanupThemeCascade = () => {
+                this._pendingThemeIsDark = null;
+                this._themeAnimToken = (this._themeAnimToken || 0) + 1;
+                if (this._themeAnimRaf) {
+                    cancelAnimationFrame(this._themeAnimRaf);
+                    this._themeAnimRaf = 0;
+                }
                 if (Array.isArray(this._themeWaveTimers)) {
                     this._themeWaveTimers.forEach(id => clearTimeout(id));
                 }
@@ -1202,11 +1269,17 @@
                 }
             };
 
+            const syncQuickThemeIcons = (darkState) => {
+                const sunIcon = document.getElementById('theme-icon-sun');
+                const moonIcon = document.getElementById('theme-icon-moon');
+                if (sunIcon) sunIcon.style.display = darkState ? 'block' : 'none';
+                if (moonIcon) moonIcon.style.display = darkState ? 'none' : 'block';
+            };
+
             const applyCoreDom = (freezeAll = false, deferSecondary = false) => {
                 if (freezeAll && wasDark !== isDark) {
                     root.classList.add('theme-switching');
                     root.classList.toggle('dark', isDark);
-                    void root.offsetWidth;
                     clearTimeout(this._themeSwitchTimer);
                     this._themeSwitchTimer = setTimeout(() => {
                         root.classList.remove('theme-switching');
@@ -1214,75 +1287,61 @@
                 } else {
                     root.classList.toggle('dark', isDark);
                 }
+                this._pendingThemeIsDark = null;
+                syncQuickThemeIcons(isDark);
 
-                if (save) {
-                    Storage.setTheme(effectiveTheme);
-                }
-
-                try {
-                    window.AndroidWidgetBridge?.setSystemBarsTheme?.(isDark);
-                } catch (_) {}
-
-                this.updateThemeUI(effectiveTheme, !Storage.getTheme());
+                const commitState = () => {
+                    if (save) {
+                        Storage.setTheme(effectiveTheme);
+                    }
+                    try {
+                        window.AndroidWidgetBridge?.setSystemBarsTheme?.(isDark);
+                    } catch (_) {}
+                    this.updateThemeUI(effectiveTheme, !Storage.getTheme());
+                };
 
                 if (!deferSecondary) {
+                    commitState();
                     applySecondaryWork();
+                } else {
+                    this._themeWaveTimers.push(setTimeout(commitState, 120));
                 }
             };
 
             if (shouldAnimate) {
                 try {
                     cleanupThemeCascade();
-                    window.BackgroundsModule?.pauseTemporarily?.(360);
+                    this._pendingThemeIsDark = isDark;
+                    window.BackgroundsModule?.pauseTemporarily?.(320);
 
-                    // 1. Capturar el fondo anterior antes de cambiar de tema para hacer barrido GPU limpio
-                    const bodyCs = window.getComputedStyle(document.body);
+                    // 1. Fondo previo para crossfade GPU sin forzar reflows
                     const bgEl = document.getElementById('app-background');
-                    const bgCs = bgEl ? window.getComputedStyle(bgEl) : null;
-                    const oldBgColor = bodyCs.backgroundColor || (wasDark ? '#070b15' : '#e6ebf5');
-                    const oldBgImage = bgCs ? bgCs.backgroundImage : 'none';
+                    const oldBgColor = wasDark ? '#070b15' : '#e6ebf5';
+                    const oldBgImage = bgEl?.style?.backgroundImage || '';
 
-                    // 2. Recolectar hasta 8 bloques visibles ordenados de arriba hacia abajo
-                    const vh = Math.max(360, window.innerHeight || 800);
+                    // 2. Recolectar hasta 6 contenedores principales visibles sin getBoundingClientRect()
+                    const candidates = [];
+                    const addBlock = (node) => {
+                        if (node && candidates.length < 6 && !candidates.includes(node)) {
+                            candidates.push(node);
+                        }
+                    };
+                    addBlock(document.querySelector('header.liquid-glass-nav'));
                     const activeSection = document.querySelector('main section.view-transition:not(.hidden)');
-                    const candidates = new Set();
-                    ['header.liquid-glass-nav', '#bottom-nav', '#tablet-quick-rail'].forEach(sel => {
-                        const node = document.querySelector(sel);
-                        if (node) candidates.add(node);
-                    });
                     if (activeSection) {
-                        activeSection.querySelectorAll(
-                            '.glass-panel, .stagger-card, .subject-card, .task-card, .note-card, .settings-accordion-card, .cal-grid-card, #cal-view-day-details, #cal-view-cycle-banner, .segmented-control-track, .notes-segmented-control, #vault-card-container, #archive-empty-state'
-                        ).forEach(el => {
-                            if (el.offsetParent === null) return;
-                            const parentBlock = el.parentElement?.closest('.glass-panel, .settings-accordion-card, .stagger-card');
-                            if (parentBlock && parentBlock !== el) return;
-                            candidates.add(el);
-                        });
+                        const blocks = activeSection.querySelectorAll('.glass-panel, .subject-card, .task-card, .note-card, .settings-accordion-card');
+                        for (let i = 0; i < blocks.length && candidates.length < 5; i++) {
+                            addBlock(blocks[i]);
+                        }
                     }
-                    const openModalDialog = document.querySelector('.modal-overlay.active:not(.hidden) .modal-dialog');
-                    if (openModalDialog) candidates.add(openModalDialog);
+                    addBlock(document.getElementById('bottom-nav'));
 
-                    const visibleBlocks = [];
-                    candidates.forEach(el => {
-                        const rect = el.getBoundingClientRect();
-                        if (rect.width <= 0 || rect.height <= 0) return;
-                        if (rect.bottom < -40 || rect.top > vh + 80) return;
-                        visibleBlocks.push({ el, top: Math.max(0, rect.top) });
-                    });
-                    visibleBlocks.sort((a, b) => a.top - b.top);
-                    const cappedBlocks = visibleBlocks.slice(0, 8);
-
-                    // 3. Asignar micro-retardo suave para asentamiento uniforme sin barrido
-                    const MAX_STAGGER_MS = 60;
-                    cappedBlocks.forEach(({ el, top }, idx) => {
-                        const yRatio = Math.min(1, Math.max(0, top / vh));
-                        const stepDelay = Math.min(MAX_STAGGER_MS, Math.round(yRatio * 48 + Math.min(idx, 4) * 3));
-                        el.style.setProperty('--theme-cascade-delay', `${stepDelay}ms`);
+                    candidates.forEach((el, idx) => {
+                        el.style.setProperty('--theme-cascade-delay', `${idx * 12}ms`);
                         el.classList.add('theme-cascade-block');
                     });
 
-                    // 4. Montar capa de desvanecido estético GPU-only (opacity crossfade, sin barrido)
+                    // 3. Montar capa única de crossfade GPU (solo opacity, sin barrido vertical ni reflow)
                     const sweepHost = document.createElement('div');
                     sweepHost.className = `theme-bg-sweep-host ${isDark ? 'to-dark' : 'to-light'}`;
                     sweepHost.setAttribute('aria-hidden', 'true');
@@ -1297,13 +1356,16 @@
                     sweepHost.appendChild(underLayer);
                     document.body?.appendChild(sweepHost);
 
-                    // Activar crossfade GPU en sincronía sin movimientos bruscos ni barrido vertical
+                    // Activar crossfade pausando backdrop-filter solo 220ms para mantener 60 FPS
                     root.classList.add('theme-cascade-active');
-                    void sweepHost.offsetHeight;
+                    const animToken = this._themeAnimToken;
 
-                    requestAnimationFrame(() => {
+                    this._themeAnimRaf = requestAnimationFrame(() => {
+                        if (animToken !== this._themeAnimToken) return;
                         applyCoreDom(false, true);
-                        requestAnimationFrame(() => {
+                        this._themeAnimRaf = requestAnimationFrame(() => {
+                            this._themeAnimRaf = 0;
+                            if (animToken !== this._themeAnimToken) return;
                             sweepHost.classList.add('is-done');
                         });
                     });
@@ -1311,10 +1373,10 @@
                     this._themeWaveTimers.push(
                         setTimeout(() => {
                             applySecondaryWork();
-                        }, 240),
+                        }, 210),
                         setTimeout(() => {
                             cleanupThemeCascade();
-                        }, 320)
+                        }, 270)
                     );
                     return;
                 } catch (_) {
@@ -1325,13 +1387,71 @@
             applyCoreDom(true, false);
         }
 
+        getThemeCooldownRemainingMs() {
+            return Math.max(0, (this._themeCooldownUntil || 0) - Date.now());
+        }
+
+        resetThemeRateLimit() {
+            this._themeSwitchTimestamps = [];
+            this._themeCooldownUntil = 0;
+            if (this._themeCooldownTimer) {
+                clearTimeout(this._themeCooldownTimer);
+                this._themeCooldownTimer = null;
+            }
+            this._syncThemeCooldownUI(false);
+        }
+
+        _syncThemeCooldownUI(active) {
+            ['theme-toggle-btn', 'settings-theme-light', 'settings-theme-dark', 'settings-theme-auto'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.toggle('is-theme-cooldown', Boolean(active));
+                el.setAttribute('data-theme-cooldown', active ? 'true' : 'false');
+            });
+        }
+
+        _consumeThemeSwitchQuota() {
+            const now = Date.now();
+            if (now < (this._themeCooldownUntil || 0)) {
+                const secs = Math.max(1, Math.ceil((this._themeCooldownUntil - now) / 1000));
+                this.showToast(`Espera ${secs}s para volver a cambiar de modo.`, 'warning');
+                window.HapticsModule?.light?.();
+                return false;
+            }
+            const windowMs = 5000;
+            this._themeSwitchTimestamps = (this._themeSwitchTimestamps || []).filter(ts => (now - ts) < windowMs);
+            this._themeSwitchTimestamps.push(now);
+            if (this._themeSwitchTimestamps.length >= 2) {
+                this._themeCooldownUntil = now + windowMs;
+                this._syncThemeCooldownUI(true);
+                clearTimeout(this._themeCooldownTimer);
+                this._themeCooldownTimer = setTimeout(() => {
+                    this.resetThemeRateLimit();
+                }, windowMs);
+            }
+            return true;
+        }
+
         setTheme(themeMode) {
             const Storage = window.StorageModule;
+            const currentlyDark = typeof this._pendingThemeIsDark === 'boolean'
+                ? this._pendingThemeIsDark
+                : document.documentElement.classList.contains('dark');
+            const systemPrefersDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            const targetIsDark = this.isDarkModeForced()
+                ? true
+                : (themeMode === 'auto' ? systemPrefersDark : themeMode === 'dark');
+
+            if (targetIsDark !== currentlyDark || themeMode === 'auto') {
+                if (!this._consumeThemeSwitchQuota()) {
+                    return false;
+                }
+            }
+
             window.HapticsModule?.light();
 
             if (themeMode === 'auto') {
                 Storage.setTheme(null);
-                const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
                 const effectiveMode = systemPrefersDark ? 'dark' : 'light';
                 this.applyTheme(effectiveMode, false, { animate: true });
                 this.showToast('Tema ajustado automáticamente según tu sistema.', 'info');
@@ -1339,12 +1459,15 @@
                 this.applyTheme(themeMode, true, { animate: true });
                 this.showToast(`Modo ${themeMode === 'dark' ? 'Oscuro' : 'Claro'} activado.`, 'success');
             }
+            return true;
         }
 
         toggleTheme() {
-            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            const isCurrentlyDark = typeof this._pendingThemeIsDark === 'boolean'
+                ? this._pendingThemeIsDark
+                : document.documentElement.classList.contains('dark');
             const newTheme = isCurrentlyDark ? 'light' : 'dark';
-            this.setTheme(newTheme);
+            return this.setTheme(newTheme);
         }
 
         updateThemeUI(activeTheme, isAuto = false) {
@@ -1950,6 +2073,45 @@
                 }, 240);
             };
 
+            const onSheetTouchMove = (e) => {
+                if (!drag) return;
+                const touch = e.touches && e.touches[0];
+                if (!touch) return;
+                const dy = Math.max(0, touch.clientY - drag.startY);
+                drag.prevY = drag.lastY;
+                drag.prevTime = drag.lastTime;
+                drag.lastY = touch.clientY;
+                drag.lastTime = Date.now();
+                drag.dy = dy;
+                drag.sheet.style.transform = `translate3d(0, ${Math.round(dy)}px, 0)`;
+                if (drag.backdrop) {
+                    drag.backdrop.style.opacity = String(Math.max(0.1, 1 - dy / 320));
+                }
+                if (e.cancelable) e.preventDefault();
+            };
+
+            const endDrag = () => {
+                document.removeEventListener('touchmove', onSheetTouchMove, { passive: false });
+                if (!drag) return;
+                const { overlay, sheet, backdrop, dy, prevY, prevTime, lastY, lastTime } = drag;
+                drag = null;
+                const dt = Math.max(16, lastTime - prevTime);
+                const velocity = (lastY - prevY) / dt;
+                sheet.style.transition = '';
+                if (backdrop) backdrop.style.transition = '';
+                if (dy > 80 || velocity > 0.45) {
+                    dismissSheet(overlay, sheet, backdrop);
+                } else {
+                    sheet.style.transform = 'translate3d(0, 0, 0)';
+                    if (backdrop) backdrop.style.opacity = '';
+                    setTimeout(() => {
+                        if (!overlay.classList.contains('hidden') && overlay.classList.contains('active')) {
+                            sheet.style.transform = '';
+                        }
+                    }, 360);
+                }
+            };
+
             document.addEventListener('touchstart', (e) => {
                 if ((window.innerWidth || 0) > 639) return;
                 const grabber = e.target.closest?.('.modal-sheet-grabber');
@@ -1974,45 +2136,8 @@
                     lastTime: now,
                     dy: 0
                 };
+                document.addEventListener('touchmove', onSheetTouchMove, { passive: false });
             }, { passive: true });
-
-            document.addEventListener('touchmove', (e) => {
-                if (!drag) return;
-                const touch = e.touches && e.touches[0];
-                if (!touch) return;
-                const dy = Math.max(0, touch.clientY - drag.startY);
-                drag.prevY = drag.lastY;
-                drag.prevTime = drag.lastTime;
-                drag.lastY = touch.clientY;
-                drag.lastTime = Date.now();
-                drag.dy = dy;
-                drag.sheet.style.transform = `translate3d(0, ${Math.round(dy)}px, 0)`;
-                if (drag.backdrop) {
-                    drag.backdrop.style.opacity = String(Math.max(0.1, 1 - dy / 320));
-                }
-                if (e.cancelable) e.preventDefault();
-            }, { passive: false });
-
-            const endDrag = () => {
-                if (!drag) return;
-                const { overlay, sheet, backdrop, dy, prevY, prevTime, lastY, lastTime } = drag;
-                drag = null;
-                const dt = Math.max(16, lastTime - prevTime);
-                const velocity = (lastY - prevY) / dt;
-                sheet.style.transition = '';
-                if (backdrop) backdrop.style.transition = '';
-                if (dy > 80 || velocity > 0.45) {
-                    dismissSheet(overlay, sheet, backdrop);
-                } else {
-                    sheet.style.transform = 'translate3d(0, 0, 0)';
-                    if (backdrop) backdrop.style.opacity = '';
-                    setTimeout(() => {
-                        if (!overlay.classList.contains('hidden') && overlay.classList.contains('active')) {
-                            sheet.style.transform = '';
-                        }
-                    }, 360);
-                }
-            };
 
             document.addEventListener('touchend', endDrag, { passive: true });
             document.addEventListener('touchcancel', endDrag, { passive: true });
@@ -2520,7 +2645,7 @@
                             clearTimeout(this._tourTimer);
                             this._tourTimer = null;
                             window.TourModule.start();
-                        } else if (lastSeenVersion !== '1.7.5') {
+                        } else if (lastSeenVersion !== '1.7.6') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this._changelogTimer = null;
@@ -2568,7 +2693,7 @@
                             clearTimeout(this._tourTimer);
                             this._tourTimer = null;
                             window.TourModule.start();
-                        } else if (lastSeenVersion !== '1.7.5') {
+                        } else if (lastSeenVersion !== '1.7.6') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this._changelogTimer = null;
@@ -3014,6 +3139,20 @@
                 };
             });
 
+            // 5.5b Nivel de transparencia configurable (0% Sólido .. 100% Muy transparente)
+            this.initSurfaceTransparency();
+            const transparencyRange = document.getElementById('settings-transparency-range');
+            if (transparencyRange) {
+                transparencyRange.oninput = (e) => {
+                    this.applySurfaceTransparency(e.target.value, false);
+                };
+                transparencyRange.onchange = (e) => {
+                    const savedVal = this.applySurfaceTransparency(e.target.value, true);
+                    window.HapticsModule?.light?.();
+                    this.showToast(`Transparencia ajustada al ${savedVal}%`, 'info');
+                };
+            }
+
             // 5.6 Fondo de Pantalla, Temáticos Experimentales y Mi foto (Etapa 3)
             window.BackgroundsModule?.bindSettingsUI?.();
 
@@ -3354,7 +3493,7 @@
                     modal.classList.remove('flex');
                     document.body.classList.remove('overflow-hidden');
                 }, 200);
-                window.StorageModule.setLastSeenVersion('1.7.5');
+                window.StorageModule.setLastSeenVersion('1.7.6');
                 this.initApkDownloadBanner?.();
             };
 

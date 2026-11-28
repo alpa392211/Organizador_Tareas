@@ -300,26 +300,33 @@
     --lg-sat-panel: 190%;
     --lg-sheen-opacity: 1;
 
-    --lg-nav-bg: rgba(255, 255, 255, 0.42);
-    --lg-nav-scrim: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.44) 72%, rgba(255, 255, 255, 0.20) 100%);
+    --app-card-a: 0.65;
+    --app-bar-a: 0.63;
+    --app-modal-a: 0.74;
+    --app-scrim-hi: 0.79;
+    --app-scrim-mid: 0.64;
+    --app-scrim-lo: 0.54;
+
+    --lg-nav-bg: rgba(255, 255, 255, var(--app-bar-a, 0.63));
+    --lg-nav-scrim: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 72%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%);
     --lg-nav-border: rgba(255, 255, 255, 0.90);
     --lg-nav-ring: rgba(15, 23, 42, 0.08);
 
-    --lg-drawer-bg: rgba(248, 250, 252, 0.34);
-    --lg-drawer-scrim: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(248, 250, 252, 0.54) 100%);
+    --lg-drawer-bg: rgba(248, 250, 252, var(--app-bar-a, 0.63));
+    --lg-drawer-scrim: linear-gradient(180deg, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(248, 250, 252, var(--app-scrim-mid, 0.64)) 100%);
 
-    --lg-panel-bg: rgba(255, 255, 255, 0.44);
-    --lg-panel-scrim: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.44) 76%, rgba(255, 255, 255, 0.22) 100%);
+    --lg-panel-bg: rgba(255, 255, 255, var(--app-card-a, 0.65));
+    --lg-panel-scrim: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%);
 
-    --lg-card-bg: rgba(255, 255, 255, 0.50);
-    --lg-card-scrim: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.60) 72%, rgba(255, 255, 255, 0.36) 100%);
+    --lg-card-bg: rgba(255, 255, 255, var(--app-card-a, 0.65));
+    --lg-card-scrim: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 72%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%);
     --lg-card-border: rgba(255, 255, 255, 0.90);
     --lg-card-stroke: rgba(15, 23, 42, 0.07);
 
-    --lg-modal-bg: rgba(255, 255, 255, 0.46);
-    --lg-modal-scrim: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.66) 100%);
-    --lg-popover-bg: rgba(255, 255, 255, 0.46);
-    --lg-popover-scrim: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.50) 100%);
+    --lg-modal-bg: rgba(255, 255, 255, var(--app-modal-a, 0.74));
+    --lg-modal-scrim: linear-gradient(180deg, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-modal-a, 0.74)) 100%);
+    --lg-popover-bg: rgba(255, 255, 255, var(--app-modal-a, 0.74));
+    --lg-popover-scrim: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 100%);
 
     --lg-indicator-bg: rgba(255, 255, 255, 0.78);
     --lg-indicator-border: rgba(99, 102, 241, 0.28);
@@ -350,12 +357,12 @@
     --lg-refraction-scale: 11;
     --lg-chromatic-offset: 0px;
     --lg-sheen-opacity: 0.72;
-    --lg-nav-bg: rgba(255, 255, 255, 0.50);
-    --lg-drawer-bg: rgba(248, 250, 252, 0.42);
-    --lg-panel-bg: rgba(255, 255, 255, 0.54);
-    --lg-card-bg: rgba(255, 255, 255, 0.58);
-    --lg-modal-bg: rgba(255, 255, 255, 0.58);
-    --lg-popover-bg: rgba(255, 255, 255, 0.56);
+    --lg-nav-bg: rgba(255, 255, 255, var(--app-bar-a, 0.63));
+    --lg-drawer-bg: rgba(248, 250, 252, var(--app-bar-a, 0.63));
+    --lg-panel-bg: rgba(255, 255, 255, var(--app-card-a, 0.65));
+    --lg-card-bg: rgba(255, 255, 255, var(--app-card-a, 0.65));
+    --lg-modal-bg: rgba(255, 255, 255, var(--app-modal-a, 0.74));
+    --lg-popover-bg: rgba(255, 255, 255, var(--app-modal-a, 0.74));
 }
 :root[data-glass-intensity="intenso"] {
     --lg-blur-drawer: 48px;
@@ -690,26 +697,26 @@ html:not(.dark):not([class*="theme-"]) .modal-dialog .text-slate-600 {
 /* Modo Oscuro Global: Cristal ahumado oscuro con velo interno protector >= 4.5:1 */
 html.dark {
     color-scheme: dark;
-    --lg-nav-bg: rgba(15, 23, 42, 0.36);
-    --lg-nav-scrim: radial-gradient(ellipse at 50% 50%, rgba(11, 17, 32, 0.80) 0%, rgba(15, 23, 42, 0.46) 76%, rgba(15, 23, 42, 0.24) 100%);
+    --lg-nav-bg: rgba(15, 23, 42, var(--app-bar-a, 0.63));
+    --lg-nav-scrim: radial-gradient(ellipse at 50% 50%, rgba(11, 17, 32, var(--app-scrim-hi, 0.79)) 0%, rgba(15, 23, 42, var(--app-scrim-mid, 0.64)) 76%, rgba(15, 23, 42, var(--app-scrim-lo, 0.54)) 100%);
     --lg-nav-border: rgba(255, 255, 255, 0.22);
     --lg-nav-ring: rgba(2, 6, 23, 0.55);
 
-    --lg-drawer-bg: rgba(15, 23, 42, 0.30);
-    --lg-drawer-scrim: linear-gradient(180deg, rgba(11, 17, 32, 0.68) 0%, rgba(15, 23, 42, 0.58) 100%);
+    --lg-drawer-bg: rgba(15, 23, 42, var(--app-bar-a, 0.63));
+    --lg-drawer-scrim: linear-gradient(180deg, rgba(11, 17, 32, var(--app-scrim-hi, 0.79)) 0%, rgba(15, 23, 42, var(--app-scrim-mid, 0.64)) 100%);
 
-    --lg-panel-bg: rgba(15, 23, 42, 0.46);
-    --lg-panel-scrim: radial-gradient(ellipse at 50% 50%, rgba(11, 17, 32, 0.78) 0%, rgba(15, 23, 42, 0.46) 76%, rgba(15, 23, 42, 0.24) 100%);
+    --lg-panel-bg: rgba(15, 23, 42, var(--app-card-a, 0.65));
+    --lg-panel-scrim: radial-gradient(ellipse at 50% 50%, rgba(11, 17, 32, var(--app-scrim-hi, 0.79)) 0%, rgba(15, 23, 42, var(--app-scrim-mid, 0.64)) 76%, rgba(15, 23, 42, var(--app-scrim-lo, 0.54)) 100%);
 
-    --lg-card-bg: rgba(18, 27, 48, 0.48);
-    --lg-card-scrim: radial-gradient(ellipse at 50% 55%, rgba(11, 17, 32, 0.78) 0%, rgba(18, 27, 48, 0.46) 76%, rgba(18, 27, 48, 0.24) 100%);
+    --lg-card-bg: rgba(18, 27, 48, var(--app-card-a, 0.65));
+    --lg-card-scrim: radial-gradient(ellipse at 50% 55%, rgba(11, 17, 32, var(--app-scrim-hi, 0.79)) 0%, rgba(18, 27, 48, var(--app-scrim-mid, 0.64)) 76%, rgba(18, 27, 48, var(--app-scrim-lo, 0.54)) 100%);
     --lg-card-border: rgba(255, 255, 255, 0.18);
     --lg-card-stroke: rgba(2, 6, 23, 0.42);
 
-    --lg-modal-bg: rgba(15, 23, 42, 0.46);
-    --lg-modal-scrim: linear-gradient(180deg, rgba(11, 17, 32, 0.82) 0%, rgba(15, 23, 42, 0.70) 100%);
-    --lg-popover-bg: rgba(15, 23, 42, 0.44);
-    --lg-popover-scrim: radial-gradient(ellipse at 50% 50%, rgba(11, 17, 32, 0.80) 0%, rgba(15, 23, 42, 0.50) 100%);
+    --lg-modal-bg: rgba(15, 23, 42, var(--app-modal-a, 0.74));
+    --lg-modal-scrim: linear-gradient(180deg, rgba(11, 17, 32, var(--app-scrim-hi, 0.79)) 0%, rgba(15, 23, 42, var(--app-modal-a, 0.74)) 100%);
+    --lg-popover-bg: rgba(15, 23, 42, var(--app-modal-a, 0.74));
+    --lg-popover-scrim: radial-gradient(ellipse at 50% 50%, rgba(11, 17, 32, var(--app-scrim-hi, 0.79)) 0%, rgba(15, 23, 42, var(--app-scrim-mid, 0.64)) 100%);
 
     --lg-indicator-bg: rgba(255, 255, 255, 0.15);
     --lg-indicator-border: rgba(255, 255, 255, 0.26);
@@ -722,12 +729,12 @@ html.dark {
     --shadow-glass-hover: 0 24px 48px -10px rgba(2, 6, 23, 0.72), 0 8px 18px -4px rgba(2, 6, 23, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 html.dark[data-glass-intensity="normal"] {
-    --lg-nav-bg: rgba(15, 23, 42, 0.46);
-    --lg-drawer-bg: rgba(15, 23, 42, 0.48);
-    --lg-panel-bg: rgba(15, 23, 42, 0.54);
-    --lg-card-bg: rgba(18, 27, 48, 0.56);
-    --lg-modal-bg: rgba(15, 23, 42, 0.54);
-    --lg-popover-bg: rgba(15, 23, 42, 0.52);
+    --lg-nav-bg: rgba(15, 23, 42, var(--app-bar-a, 0.63));
+    --lg-drawer-bg: rgba(15, 23, 42, var(--app-bar-a, 0.63));
+    --lg-panel-bg: rgba(15, 23, 42, var(--app-card-a, 0.65));
+    --lg-card-bg: rgba(18, 27, 48, var(--app-card-a, 0.65));
+    --lg-modal-bg: rgba(15, 23, 42, var(--app-modal-a, 0.74));
+    --lg-popover-bg: rgba(15, 23, 42, var(--app-modal-a, 0.74));
 }
 html.dark[data-glass-intensity="suave"] {
     --lg-nav-bg: rgba(15, 23, 42, 0.86);
@@ -817,15 +824,15 @@ html:not(.dark).theme-gray header,
 html:not(.dark).theme-gray header.bg-white,
 html:not(.dark).theme-gray #bottom-nav,
 html:not(.dark).theme-gray #bottom-nav.bg-white {
-    background-color: rgba(235, 239, 246, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(244, 247, 251, 0.95) 0%, rgba(235, 239, 246, 0.88) 76%, rgba(235, 239, 246, 0.82) 100%) !important;
+    background-color: rgba(235, 239, 246, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(244, 247, 251, var(--app-scrim-hi, 0.79)) 0%, rgba(235, 239, 246, var(--app-scrim-mid, 0.64)) 76%, rgba(235, 239, 246, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(255, 255, 255, 0.88) !important;
     box-shadow: var(--shadow-glass-lg), 0 0 0 1px rgba(100, 116, 139, 0.12) !important;
 }
 html:not(.dark).theme-gray #sidebar-drawer,
 html:not(.dark).theme-gray #sidebar-drawer.bg-white {
-    background-color: rgba(235, 239, 246, 0.90) !important;
-    background-image: linear-gradient(180deg, rgba(244, 247, 251, 0.95) 0%, rgba(235, 239, 246, 0.89) 100%) !important;
+    background-color: rgba(235, 239, 246, var(--app-bar-a, 0.63)) !important;
+    background-image: linear-gradient(180deg, rgba(244, 247, 251, var(--app-scrim-hi, 0.79)) 0%, rgba(235, 239, 246, var(--app-scrim-mid, 0.64)) 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.82) !important;
 }
 html:not(.dark).theme-gray nav {
@@ -842,15 +849,15 @@ html:not(.dark).theme-gray #archive-empty-state,
 html:not(.dark).theme-gray #view-settings > div.bg-white,
 html:not(.dark).theme-gray .settings-accordion-card,
 html:not(.dark).theme-gray .bg-white:not(header):not(#bottom-nav):not(#sidebar-drawer):not(#sidebar-drawer-footer) {
-    background-color: rgba(240, 244, 249, 0.92) !important;
-    background-image: radial-gradient(ellipse at 50% 55%, rgba(248, 250, 252, 0.96) 0%, rgba(240, 244, 249, 0.92) 76%, rgba(240, 244, 249, 0.86) 100%) !important;
+    background-color: rgba(240, 244, 249, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 55%, rgba(248, 250, 252, var(--app-scrim-hi, 0.79)) 0%, rgba(240, 244, 249, var(--app-scrim-mid, 0.64)) 76%, rgba(240, 244, 249, var(--app-scrim-lo, 0.54)) 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.85) !important;
     box-shadow: var(--shadow-glass-md) !important;
 }
 html:not(.dark).theme-gray .modal-overlay:not(#cycle-setup-modal):not(#vault-reveal-modal):not(#photo-preview-modal):not(#calendar-modal):not(#task-modal):not(#note-modal) .modal-dialog,
 html:not(.dark).theme-gray #card-dynamic-popup .modal-dialog {
-    background-color: rgba(241, 244, 249, 0.94) !important;
-    background-image: linear-gradient(180deg, rgba(248, 250, 252, 0.97) 0%, rgba(241, 244, 249, 0.93) 100%) !important;
+    background-color: rgba(241, 244, 249, var(--app-modal-a, 0.74)) !important;
+    background-image: linear-gradient(180deg, rgba(248, 250, 252, var(--app-scrim-hi, 0.79)) 0%, rgba(241, 244, 249, var(--app-modal-a, 0.74)) 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.88) !important;
     box-shadow: var(--shadow-glass-lg) !important;
 }
@@ -912,15 +919,15 @@ html.dark.theme-gray header,
 html.dark.theme-gray header.dark\:bg-slate-900,
 html.dark.theme-gray #bottom-nav,
 html.dark.theme-gray #bottom-nav.dark\:bg-slate-900 {
-    background-color: rgba(28, 31, 38, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(20, 22, 28, 0.93) 0%, rgba(28, 31, 38, 0.88) 76%, rgba(28, 31, 38, 0.82) 100%) !important;
+    background-color: rgba(28, 31, 38, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(20, 22, 28, var(--app-scrim-hi, 0.79)) 0%, rgba(28, 31, 38, var(--app-scrim-mid, 0.64)) 76%, rgba(28, 31, 38, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(255, 255, 255, 0.18) !important;
     box-shadow: var(--shadow-glass-lg), 0 0 0 1px rgba(0, 0, 0, 0.4) !important;
 }
 html.dark.theme-gray #sidebar-drawer,
 html.dark.theme-gray #sidebar-drawer.dark\:bg-slate-900 {
-    background-color: rgba(28, 31, 38, 0.90) !important;
-    background-image: linear-gradient(180deg, rgba(20, 22, 28, 0.94) 0%, rgba(28, 31, 38, 0.88) 100%) !important;
+    background-color: rgba(28, 31, 38, var(--app-bar-a, 0.63)) !important;
+    background-image: linear-gradient(180deg, rgba(20, 22, 28, var(--app-scrim-hi, 0.79)) 0%, rgba(28, 31, 38, var(--app-scrim-mid, 0.64)) 100%) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
 }
 html.dark.theme-gray .bg-white,
@@ -929,15 +936,15 @@ html.dark.theme-gray .glass-panel,
 html.dark.theme-gray .stagger-card,
 html.dark.theme-gray .card-hover,
 html.dark.theme-gray .settings-accordion-card {
-    background-color: rgba(32, 35, 43, 0.91) !important;
-    background-image: radial-gradient(ellipse at 50% 55%, rgba(22, 24, 30, 0.95) 0%, rgba(32, 35, 43, 0.91) 76%, rgba(32, 35, 43, 0.86) 100%) !important;
+    background-color: rgba(32, 35, 43, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 55%, rgba(22, 24, 30, var(--app-scrim-hi, 0.79)) 0%, rgba(32, 35, 43, var(--app-scrim-mid, 0.64)) 76%, rgba(32, 35, 43, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(255, 255, 255, 0.15) !important;
     box-shadow: var(--shadow-glass-md) !important;
 }
 html.dark.theme-gray .modal-overlay:not(#cycle-setup-modal):not(#vault-reveal-modal):not(#photo-preview-modal):not(#calendar-modal):not(#task-modal):not(#note-modal) .modal-dialog,
 html.dark.theme-gray #card-dynamic-popup .modal-dialog {
-    background-color: rgba(30, 33, 41, 0.93) !important;
-    background-image: linear-gradient(180deg, rgba(20, 22, 28, 0.96) 0%, rgba(30, 33, 41, 0.92) 100%) !important;
+    background-color: rgba(30, 33, 41, var(--app-modal-a, 0.74)) !important;
+    background-image: linear-gradient(180deg, rgba(20, 22, 28, var(--app-scrim-hi, 0.79)) 0%, rgba(30, 33, 41, var(--app-modal-a, 0.74)) 100%) !important;
     border-color: rgba(255, 255, 255, 0.18) !important;
     box-shadow: var(--shadow-glass-lg) !important;
 }
@@ -1883,10 +1890,21 @@ html.theme-cascade-active .theme-bg-sweep-host {
 html.theme-cascade-active .theme-cascade-block {
     animation: themeBlockCascadeWave 190ms cubic-bezier(0.22, 1, 0.36, 1) var(--theme-cascade-delay, 0ms) both;
 }
-html[data-platform="android-apk"].theme-cascade-active header,
-html[data-platform="android-apk"].theme-cascade-active #bottom-nav {
+html.theme-cascade-active header,
+html.theme-cascade-active #bottom-nav,
+html.theme-cascade-active #sidebar-drawer,
+html.theme-cascade-active .glass-panel,
+html.theme-cascade-active .modal-dialog,
+html.theme-cascade-active .segmented-glass-indicator,
+html.theme-cascade-active .nav-sliding-indicator,
+html.theme-cascade-active .note-filter-chip,
+html.theme-cascade-active .app-switch-thumb {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+.is-theme-cooldown {
+    opacity: 0.58 !important;
+    cursor: wait !important;
 }
 
 /* En APK Android: eliminar 10x backdrop-filter + mask-composite en tarjetas apiladas de Configuración para 60 FPS */
@@ -1897,12 +1915,12 @@ html[data-platform="android-apk"] #view-settings .settings-accordion-card {
 }
 html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) #view-settings .settings-accordion-card {
     background-image: none !important;
-    background-color: rgba(255, 255, 255, 0.94) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
     box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08) !important;
 }
 html[data-platform="android-apk"].dark:not([class*="theme-"]) #view-settings .settings-accordion-card {
     background-image: none !important;
-    background-color: rgba(15, 23, 42, 0.90) !important;
+    background-color: rgba(15, 23, 42, var(--app-card-a, 0.65)) !important;
     box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.38) !important;
 }
 html[data-platform="android-apk"] #view-settings .settings-accordion-card::before {
@@ -2558,7 +2576,7 @@ html.dark.theme-gray #view-calendar {
     color: #f1f2f5 !important;
 }
 html.dark.theme-gray #calendar-modal .modal-dialog {
-    background-color: rgba(28, 31, 38, 0.92) !important;
+    background-color: rgba(28, 31, 38, var(--app-modal-a, 0.74)) !important;
     color: #f1f2f5 !important;
 }
 html.dark.theme-gray #cal-days-grid button {
@@ -2594,7 +2612,7 @@ html:not(.dark).theme-gray #view-calendar {
     color: #0f172a !important;
 }
 html:not(.dark).theme-gray #calendar-modal .modal-dialog {
-    background-color: rgba(241, 244, 249, 0.93) !important;
+    background-color: rgba(241, 244, 249, var(--app-modal-a, 0.74)) !important;
     color: #0f172a !important;
 }
 html:not(.dark).theme-gray #cal-days-grid button {
@@ -2742,8 +2760,8 @@ html.dark.theme-apollo body {
 html.dark.theme-apollo header,
 html.dark.theme-apollo #bottom-nav,
 html.dark.theme-apollo #sidebar-drawer {
-    background-color: rgba(10, 15, 35, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(8, 12, 30, 0.92) 0%, rgba(10, 15, 35, 0.86) 76%, rgba(10, 15, 35, 0.80) 100%) !important;
+    background-color: rgba(10, 15, 35, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(8, 12, 30, var(--app-scrim-hi, 0.79)) 0%, rgba(10, 15, 35, var(--app-scrim-mid, 0.64)) 76%, rgba(10, 15, 35, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(129, 140, 248, 0.36) !important;
 }
 html.dark.theme-apollo .glass-panel,
@@ -2757,8 +2775,8 @@ html.dark.theme-apollo #view-notes > div.bg-white,
 html.dark.theme-apollo #view-archive > div.bg-white,
 html.dark.theme-apollo #archive-empty-state,
 html.dark.theme-apollo #view-settings > div.bg-white {
-    background-color: rgba(13, 20, 48, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(9, 14, 36, 0.95) 0%, rgba(13, 20, 48, 0.90) 76%, rgba(13, 20, 48, 0.85) 100%) !important;
+    background-color: rgba(13, 20, 48, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(9, 14, 36, var(--app-scrim-hi, 0.79)) 0%, rgba(13, 20, 48, var(--app-scrim-mid, 0.64)) 76%, rgba(13, 20, 48, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(129, 140, 248, 0.32) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #f8fafc !important;
@@ -2789,8 +2807,8 @@ html.dark.theme-eduardo-gold header,
 html.dark.theme-eduardo-gold #bottom-nav,
 html.dark.theme-eduardo-gold #sidebar-drawer,
 html.dark.theme-eduardo-gold #sidebar-drawer-footer {
-    background-color: rgba(28, 20, 6, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(22, 15, 4, 0.92) 0%, rgba(28, 20, 6, 0.86) 76%, rgba(28, 20, 6, 0.80) 100%) !important;
+    background-color: rgba(28, 20, 6, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(22, 15, 4, var(--app-scrim-hi, 0.79)) 0%, rgba(28, 20, 6, var(--app-scrim-mid, 0.64)) 76%, rgba(28, 20, 6, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(245, 158, 11, 0.40) !important;
 }
 html.dark.theme-eduardo-gold .glass-panel,
@@ -2804,8 +2822,8 @@ html.dark.theme-eduardo-gold #view-notes > div.bg-white,
 html.dark.theme-eduardo-gold #view-archive > div.bg-white,
 html.dark.theme-eduardo-gold #archive-empty-state,
 html.dark.theme-eduardo-gold #view-settings > div.bg-white {
-    background-color: rgba(36, 26, 8, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(26, 18, 5, 0.95) 0%, rgba(36, 26, 8, 0.90) 76%, rgba(36, 26, 8, 0.85) 100%) !important;
+    background-color: rgba(36, 26, 8, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(26, 18, 5, var(--app-scrim-hi, 0.79)) 0%, rgba(36, 26, 8, var(--app-scrim-mid, 0.64)) 76%, rgba(36, 26, 8, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(245, 158, 11, 0.34) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #fef9c3 !important;
@@ -2836,8 +2854,8 @@ html.dark.theme-penguin header,
 html.dark.theme-penguin #bottom-nav,
 html.dark.theme-penguin #sidebar-drawer,
 html.dark.theme-penguin #sidebar-drawer-footer {
-    background-color: rgba(5, 21, 35, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(4, 16, 28, 0.92) 0%, rgba(5, 21, 35, 0.86) 76%, rgba(5, 21, 35, 0.80) 100%) !important;
+    background-color: rgba(5, 21, 35, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(4, 16, 28, var(--app-scrim-hi, 0.79)) 0%, rgba(5, 21, 35, var(--app-scrim-mid, 0.64)) 76%, rgba(5, 21, 35, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(6, 182, 212, 0.38) !important;
 }
 html.dark.theme-penguin .glass-panel,
@@ -2851,8 +2869,8 @@ html.dark.theme-penguin #view-notes > div.bg-white,
 html.dark.theme-penguin #view-archive > div.bg-white,
 html.dark.theme-penguin #archive-empty-state,
 html.dark.theme-penguin #view-settings > div.bg-white {
-    background-color: rgba(6, 28, 46, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(4, 20, 34, 0.95) 0%, rgba(6, 28, 46, 0.90) 76%, rgba(6, 28, 46, 0.85) 100%) !important;
+    background-color: rgba(6, 28, 46, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(4, 20, 34, var(--app-scrim-hi, 0.79)) 0%, rgba(6, 28, 46, var(--app-scrim-mid, 0.64)) 76%, rgba(6, 28, 46, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(6, 182, 212, 0.32) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #f0fdfa !important;
@@ -2883,8 +2901,8 @@ html.dark.theme-synthwave header,
 html.dark.theme-synthwave #bottom-nav,
 html.dark.theme-synthwave #sidebar-drawer,
 html.dark.theme-synthwave #sidebar-drawer-footer {
-    background-color: rgba(26, 7, 38, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(20, 5, 30, 0.92) 0%, rgba(26, 7, 38, 0.86) 76%, rgba(26, 7, 38, 0.80) 100%) !important;
+    background-color: rgba(26, 7, 38, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(20, 5, 30, var(--app-scrim-hi, 0.79)) 0%, rgba(26, 7, 38, var(--app-scrim-mid, 0.64)) 76%, rgba(26, 7, 38, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(236, 72, 153, 0.38) !important;
 }
 html.dark.theme-synthwave .glass-panel,
@@ -2898,8 +2916,8 @@ html.dark.theme-synthwave #view-notes > div.bg-white,
 html.dark.theme-synthwave #view-archive > div.bg-white,
 html.dark.theme-synthwave #archive-empty-state,
 html.dark.theme-synthwave #view-settings > div.bg-white {
-    background-color: rgba(35, 10, 50, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(24, 6, 36, 0.95) 0%, rgba(35, 10, 50, 0.90) 76%, rgba(35, 10, 50, 0.85) 100%) !important;
+    background-color: rgba(35, 10, 50, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(24, 6, 36, var(--app-scrim-hi, 0.79)) 0%, rgba(35, 10, 50, var(--app-scrim-mid, 0.64)) 76%, rgba(35, 10, 50, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(236, 72, 153, 0.32) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #fae8ff !important;
@@ -2930,8 +2948,8 @@ html.dark.theme-matrix header,
 html.dark.theme-matrix #bottom-nav,
 html.dark.theme-matrix #sidebar-drawer,
 html.dark.theme-matrix #sidebar-drawer-footer {
-    background-color: rgba(2, 14, 6, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(2, 12, 5, 0.92) 0%, rgba(2, 14, 6, 0.86) 76%, rgba(2, 14, 6, 0.80) 100%) !important;
+    background-color: rgba(2, 14, 6, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(2, 12, 5, var(--app-scrim-hi, 0.79)) 0%, rgba(2, 14, 6, var(--app-scrim-mid, 0.64)) 76%, rgba(2, 14, 6, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(16, 185, 129, 0.42) !important;
 }
 html.dark.theme-matrix .glass-panel,
@@ -2945,8 +2963,8 @@ html.dark.theme-matrix #view-notes > div.bg-white,
 html.dark.theme-matrix #view-archive > div.bg-white,
 html.dark.theme-matrix #archive-empty-state,
 html.dark.theme-matrix #view-settings > div.bg-white {
-    background-color: rgba(4, 20, 10, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(2, 14, 7, 0.95) 0%, rgba(4, 20, 10, 0.90) 76%, rgba(4, 20, 10, 0.85) 100%) !important;
+    background-color: rgba(4, 20, 10, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(2, 14, 7, var(--app-scrim-hi, 0.79)) 0%, rgba(4, 20, 10, var(--app-scrim-mid, 0.64)) 76%, rgba(4, 20, 10, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(16, 185, 129, 0.36) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #6ee7b7 !important;
@@ -2977,8 +2995,8 @@ html.dark.theme-sakura header,
 html.dark.theme-sakura #bottom-nav,
 html.dark.theme-sakura #sidebar-drawer,
 html.dark.theme-sakura #sidebar-drawer-footer {
-    background-color: rgba(30, 13, 19, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(22, 9, 14, 0.92) 0%, rgba(30, 13, 19, 0.86) 76%, rgba(30, 13, 19, 0.80) 100%) !important;
+    background-color: rgba(30, 13, 19, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(22, 9, 14, var(--app-scrim-hi, 0.79)) 0%, rgba(30, 13, 19, var(--app-scrim-mid, 0.64)) 76%, rgba(30, 13, 19, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(244, 63, 94, 0.38) !important;
 }
 html.dark.theme-sakura .glass-panel,
@@ -2992,8 +3010,8 @@ html.dark.theme-sakura #view-notes > div.bg-white,
 html.dark.theme-sakura #view-archive > div.bg-white,
 html.dark.theme-sakura #archive-empty-state,
 html.dark.theme-sakura #view-settings > div.bg-white {
-    background-color: rgba(38, 17, 24, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(26, 11, 16, 0.95) 0%, rgba(38, 17, 24, 0.90) 76%, rgba(38, 17, 24, 0.85) 100%) !important;
+    background-color: rgba(38, 17, 24, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(26, 11, 16, var(--app-scrim-hi, 0.79)) 0%, rgba(38, 17, 24, var(--app-scrim-mid, 0.64)) 76%, rgba(38, 17, 24, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(244, 63, 94, 0.32) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #ffe4e6 !important;
@@ -3024,8 +3042,8 @@ html.dark.theme-coffee header,
 html.dark.theme-coffee #bottom-nav,
 html.dark.theme-coffee #sidebar-drawer,
 html.dark.theme-coffee #sidebar-drawer-footer {
-    background-color: rgba(28, 15, 8, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(20, 10, 5, 0.92) 0%, rgba(28, 15, 8, 0.86) 76%, rgba(28, 15, 8, 0.80) 100%) !important;
+    background-color: rgba(28, 15, 8, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(20, 10, 5, var(--app-scrim-hi, 0.79)) 0%, rgba(28, 15, 8, var(--app-scrim-mid, 0.64)) 76%, rgba(28, 15, 8, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(217, 119, 6, 0.38) !important;
 }
 html.dark.theme-coffee .glass-panel,
@@ -3039,8 +3057,8 @@ html.dark.theme-coffee #view-notes > div.bg-white,
 html.dark.theme-coffee #view-archive > div.bg-white,
 html.dark.theme-coffee #archive-empty-state,
 html.dark.theme-coffee #view-settings > div.bg-white {
-    background-color: rgba(36, 20, 11, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(24, 13, 7, 0.95) 0%, rgba(36, 20, 11, 0.90) 76%, rgba(36, 20, 11, 0.85) 100%) !important;
+    background-color: rgba(36, 20, 11, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(24, 13, 7, var(--app-scrim-hi, 0.79)) 0%, rgba(36, 20, 11, var(--app-scrim-mid, 0.64)) 76%, rgba(36, 20, 11, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(217, 119, 6, 0.32) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #fef3c7 !important;
@@ -3071,8 +3089,8 @@ html.dark.theme-arcade header,
 html.dark.theme-arcade #bottom-nav,
 html.dark.theme-arcade #sidebar-drawer,
 html.dark.theme-arcade #sidebar-drawer-footer {
-    background-color: rgba(20, 14, 33, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(14, 9, 25, 0.92) 0%, rgba(20, 14, 33, 0.86) 76%, rgba(20, 14, 33, 0.80) 100%) !important;
+    background-color: rgba(20, 14, 33, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(14, 9, 25, var(--app-scrim-hi, 0.79)) 0%, rgba(20, 14, 33, var(--app-scrim-mid, 0.64)) 76%, rgba(20, 14, 33, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(234, 179, 8, 0.42) !important;
 }
 html.dark.theme-arcade .glass-panel,
@@ -3086,8 +3104,8 @@ html.dark.theme-arcade #view-notes > div.bg-white,
 html.dark.theme-arcade #view-archive > div.bg-white,
 html.dark.theme-arcade #archive-empty-state,
 html.dark.theme-arcade #view-settings > div.bg-white {
-    background-color: rgba(26, 18, 43, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(18, 12, 31, 0.95) 0%, rgba(26, 18, 43, 0.90) 76%, rgba(26, 18, 43, 0.85) 100%) !important;
+    background-color: rgba(26, 18, 43, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(18, 12, 31, var(--app-scrim-hi, 0.79)) 0%, rgba(26, 18, 43, var(--app-scrim-mid, 0.64)) 76%, rgba(26, 18, 43, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(234, 179, 8, 0.34) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #fef9c3 !important;
@@ -3118,8 +3136,8 @@ html.dark.theme-hyperfocus header,
 html.dark.theme-hyperfocus #bottom-nav,
 html.dark.theme-hyperfocus #sidebar-drawer,
 html.dark.theme-hyperfocus #sidebar-drawer-footer {
-    background-color: rgba(7, 19, 36, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(5, 13, 27, 0.92) 0%, rgba(7, 19, 36, 0.86) 76%, rgba(7, 19, 36, 0.80) 100%) !important;
+    background-color: rgba(7, 19, 36, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(5, 13, 27, var(--app-scrim-hi, 0.79)) 0%, rgba(7, 19, 36, var(--app-scrim-mid, 0.64)) 76%, rgba(7, 19, 36, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(59, 130, 246, 0.42) !important;
 }
 html.dark.theme-hyperfocus .glass-panel,
@@ -3133,8 +3151,8 @@ html.dark.theme-hyperfocus #view-notes > div.bg-white,
 html.dark.theme-hyperfocus #view-archive > div.bg-white,
 html.dark.theme-hyperfocus #archive-empty-state,
 html.dark.theme-hyperfocus #view-settings > div.bg-white {
-    background-color: rgba(10, 26, 50, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(7, 18, 36, 0.95) 0%, rgba(10, 26, 50, 0.90) 76%, rgba(10, 26, 50, 0.85) 100%) !important;
+    background-color: rgba(10, 26, 50, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(7, 18, 36, var(--app-scrim-hi, 0.79)) 0%, rgba(10, 26, 50, var(--app-scrim-mid, 0.64)) 76%, rgba(10, 26, 50, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(59, 130, 246, 0.34) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #dbeafe !important;
@@ -3165,8 +3183,8 @@ html.dark.theme-starlight header,
 html.dark.theme-starlight #bottom-nav,
 html.dark.theme-starlight #sidebar-drawer,
 html.dark.theme-starlight #sidebar-drawer-footer {
-    background-color: rgba(22, 9, 32, 0.86) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(15, 6, 23, 0.92) 0%, rgba(22, 9, 32, 0.86) 76%, rgba(22, 9, 32, 0.80) 100%) !important;
+    background-color: rgba(22, 9, 32, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(15, 6, 23, var(--app-scrim-hi, 0.79)) 0%, rgba(22, 9, 32, var(--app-scrim-mid, 0.64)) 76%, rgba(22, 9, 32, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(236, 72, 153, 0.38) !important;
 }
 html.dark.theme-starlight .glass-panel,
@@ -3180,8 +3198,8 @@ html.dark.theme-starlight #view-notes > div.bg-white,
 html.dark.theme-starlight #view-archive > div.bg-white,
 html.dark.theme-starlight #archive-empty-state,
 html.dark.theme-starlight #view-settings > div.bg-white {
-    background-color: rgba(29, 12, 42, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(20, 8, 30, 0.95) 0%, rgba(29, 12, 42, 0.90) 76%, rgba(29, 12, 42, 0.85) 100%) !important;
+    background-color: rgba(29, 12, 42, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(20, 8, 30, var(--app-scrim-hi, 0.79)) 0%, rgba(29, 12, 42, var(--app-scrim-mid, 0.64)) 76%, rgba(29, 12, 42, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(236, 72, 153, 0.32) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #fdf2f8 !important;
@@ -3214,8 +3232,8 @@ html:not(.dark).theme-apollo header,
 html:not(.dark).theme-apollo #bottom-nav,
 html:not(.dark).theme-apollo #sidebar-drawer,
 html:not(.dark).theme-apollo #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(99, 102, 241, 0.28) !important;
 }
 html:not(.dark).theme-apollo .glass-panel,
@@ -3229,8 +3247,8 @@ html:not(.dark).theme-apollo #view-notes > div.bg-white,
 html:not(.dark).theme-apollo #view-archive > div.bg-white,
 html:not(.dark).theme-apollo #archive-empty-state,
 html:not(.dark).theme-apollo #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(99, 102, 241, 0.28) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #0f172a !important;
@@ -3260,8 +3278,8 @@ html:not(.dark).theme-eduardo-gold header,
 html:not(.dark).theme-eduardo-gold #bottom-nav,
 html:not(.dark).theme-eduardo-gold #sidebar-drawer,
 html:not(.dark).theme-eduardo-gold #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(217, 119, 6, 0.30) !important;
 }
 html:not(.dark).theme-eduardo-gold .glass-panel,
@@ -3275,8 +3293,8 @@ html:not(.dark).theme-eduardo-gold #view-notes > div.bg-white,
 html:not(.dark).theme-eduardo-gold #view-archive > div.bg-white,
 html:not(.dark).theme-eduardo-gold #archive-empty-state,
 html:not(.dark).theme-eduardo-gold #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(217, 119, 6, 0.30) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #451a03 !important;
@@ -3306,8 +3324,8 @@ html:not(.dark).theme-penguin header,
 html:not(.dark).theme-penguin #bottom-nav,
 html:not(.dark).theme-penguin #sidebar-drawer,
 html:not(.dark).theme-penguin #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(6, 182, 212, 0.28) !important;
 }
 html:not(.dark).theme-penguin .glass-panel,
@@ -3321,8 +3339,8 @@ html:not(.dark).theme-penguin #view-notes > div.bg-white,
 html:not(.dark).theme-penguin #view-archive > div.bg-white,
 html:not(.dark).theme-penguin #archive-empty-state,
 html:not(.dark).theme-penguin #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(6, 182, 212, 0.28) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #083344 !important;
@@ -3352,8 +3370,8 @@ html:not(.dark).theme-synthwave header,
 html:not(.dark).theme-synthwave #bottom-nav,
 html:not(.dark).theme-synthwave #sidebar-drawer,
 html:not(.dark).theme-synthwave #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(219, 39, 119, 0.28) !important;
 }
 html:not(.dark).theme-synthwave .glass-panel,
@@ -3367,8 +3385,8 @@ html:not(.dark).theme-synthwave #view-notes > div.bg-white,
 html:not(.dark).theme-synthwave #view-archive > div.bg-white,
 html:not(.dark).theme-synthwave #archive-empty-state,
 html:not(.dark).theme-synthwave #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(219, 39, 119, 0.28) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #3b0764 !important;
@@ -3398,8 +3416,8 @@ html:not(.dark).theme-matrix header,
 html:not(.dark).theme-matrix #bottom-nav,
 html:not(.dark).theme-matrix #sidebar-drawer,
 html:not(.dark).theme-matrix #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(16, 185, 129, 0.30) !important;
 }
 html:not(.dark).theme-matrix .glass-panel,
@@ -3413,8 +3431,8 @@ html:not(.dark).theme-matrix #view-notes > div.bg-white,
 html:not(.dark).theme-matrix #view-archive > div.bg-white,
 html:not(.dark).theme-matrix #archive-empty-state,
 html:not(.dark).theme-matrix #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(16, 185, 129, 0.30) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #064e3b !important;
@@ -3444,8 +3462,8 @@ html:not(.dark).theme-sakura header,
 html:not(.dark).theme-sakura #bottom-nav,
 html:not(.dark).theme-sakura #sidebar-drawer,
 html:not(.dark).theme-sakura #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(244, 63, 94, 0.28) !important;
 }
 html:not(.dark).theme-sakura .glass-panel,
@@ -3459,8 +3477,8 @@ html:not(.dark).theme-sakura #view-notes > div.bg-white,
 html:not(.dark).theme-sakura #view-archive > div.bg-white,
 html:not(.dark).theme-sakura #archive-empty-state,
 html:not(.dark).theme-sakura #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(244, 63, 94, 0.28) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #4c0519 !important;
@@ -3490,8 +3508,8 @@ html:not(.dark).theme-coffee header,
 html:not(.dark).theme-coffee #bottom-nav,
 html:not(.dark).theme-coffee #sidebar-drawer,
 html:not(.dark).theme-coffee #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(180, 83, 9, 0.28) !important;
 }
 html:not(.dark).theme-coffee .glass-panel,
@@ -3505,8 +3523,8 @@ html:not(.dark).theme-coffee #view-notes > div.bg-white,
 html:not(.dark).theme-coffee #view-archive > div.bg-white,
 html:not(.dark).theme-coffee #archive-empty-state,
 html:not(.dark).theme-coffee #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(180, 83, 9, 0.28) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #431407 !important;
@@ -3536,8 +3554,8 @@ html:not(.dark).theme-arcade header,
 html:not(.dark).theme-arcade #bottom-nav,
 html:not(.dark).theme-arcade #sidebar-drawer,
 html:not(.dark).theme-arcade #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(139, 92, 246, 0.30) !important;
 }
 html:not(.dark).theme-arcade .glass-panel,
@@ -3551,8 +3569,8 @@ html:not(.dark).theme-arcade #view-notes > div.bg-white,
 html:not(.dark).theme-arcade #view-archive > div.bg-white,
 html:not(.dark).theme-arcade #archive-empty-state,
 html:not(.dark).theme-arcade #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(139, 92, 246, 0.30) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #2e1065 !important;
@@ -3582,8 +3600,8 @@ html:not(.dark).theme-hyperfocus header,
 html:not(.dark).theme-hyperfocus #bottom-nav,
 html:not(.dark).theme-hyperfocus #sidebar-drawer,
 html:not(.dark).theme-hyperfocus #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(37, 99, 235, 0.28) !important;
 }
 html:not(.dark).theme-hyperfocus .glass-panel,
@@ -3597,8 +3615,8 @@ html:not(.dark).theme-hyperfocus #view-notes > div.bg-white,
 html:not(.dark).theme-hyperfocus #view-archive > div.bg-white,
 html:not(.dark).theme-hyperfocus #archive-empty-state,
 html:not(.dark).theme-hyperfocus #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(37, 99, 235, 0.28) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #0f172a !important;
@@ -3628,8 +3646,8 @@ html:not(.dark).theme-starlight header,
 html:not(.dark).theme-starlight #bottom-nav,
 html:not(.dark).theme-starlight #sidebar-drawer,
 html:not(.dark).theme-starlight #sidebar-drawer-footer {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.89) 76%, rgba(255, 255, 255, 0.84) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(192, 38, 211, 0.28) !important;
 }
 html:not(.dark).theme-starlight .glass-panel,
@@ -3643,8 +3661,8 @@ html:not(.dark).theme-starlight #view-notes > div.bg-white,
 html:not(.dark).theme-starlight #view-archive > div.bg-white,
 html:not(.dark).theme-starlight #archive-empty-state,
 html:not(.dark).theme-starlight #view-settings > div.bg-white {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 76%, rgba(255, 255, 255, 0.88) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-card-a, 0.65)) !important;
+    background-image: radial-gradient(ellipse at 50% 52%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(255, 255, 255, var(--app-scrim-mid, 0.64)) 76%, rgba(255, 255, 255, var(--app-scrim-lo, 0.54)) 100%) !important;
     border-color: rgba(192, 38, 211, 0.28) !important;
     box-shadow: var(--shadow-glass-md) !important;
     color: #4a044e !important;
@@ -3702,14 +3720,14 @@ html:not(.dark)[class*="theme-"]:not(.theme-gray) textarea {
     border-color: rgba(148, 163, 184, 0.42) !important;
 }
 html.dark[class*="theme-"]:not(.theme-gray) .liquid-glass-popover:not(.modal-dialog) {
-    background-color: rgba(15, 23, 42, 0.90) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(11, 17, 32, 0.94) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
+    background-color: rgba(15, 23, 42, var(--app-modal-a, 0.74)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(11, 17, 32, var(--app-scrim-hi, 0.79)) 0%, rgba(15, 23, 42, var(--app-modal-a, 0.74)) 100%) !important;
     border-color: rgba(255, 255, 255, 0.24) !important;
     color: #f8fafc !important;
 }
 html:not(.dark)[class*="theme-"]:not(.theme-gray) .liquid-glass-popover:not(.modal-dialog) {
-    background-color: rgba(255, 255, 255, 0.93) !important;
-    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.91) 100%) !important;
+    background-color: rgba(255, 255, 255, var(--app-modal-a, 0.74)) !important;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, var(--app-scrim-hi, 0.79)) 0%, rgba(248, 250, 252, var(--app-modal-a, 0.74)) 100%) !important;
     border-color: rgba(255, 255, 255, 0.94) !important;
     color: #0f172a !important;
 }

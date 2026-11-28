@@ -45,12 +45,12 @@ public class AppUpdateManager {
             boolean canInstall = Build.VERSION.SDK_INT < Build.VERSION_CODES.O
                     || context.getPackageManager().canRequestPackageInstalls();
             out.put("versionCode", code);
-            out.put("versionName", pi.versionName != null ? pi.versionName : "1.7.5");
+            out.put("versionName", pi.versionName != null ? pi.versionName : "1.7.6");
             out.put("canRequestPackageInstalls", canInstall);
         } catch (Exception e) {
             try {
-                out.put("versionCode", 175);
-                out.put("versionName", "1.7.5");
+                out.put("versionCode", 176);
+                out.put("versionName", "1.7.6");
                 out.put("canRequestPackageInstalls", true);
             } catch (Exception ignored) {}
         }

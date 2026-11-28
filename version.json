@@ -1,19 +1,15 @@
 {
-  "versionCode": 175,
-  "versionName": "1.7.5",
-  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.5.apk",
-  "sha256": "eb68aa155af1735aa83c9510311ae25d1d3ab2c493b9d5f2663b10fb1aae362d",
-  "sizeBytes": 4665398,
+  "versionCode": 176,
+  "versionName": "1.7.6",
+  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.6.apk",
+  "sha256": "374eb3b9d3f98e38dfedfc23b2a8b2635b61da62c6ac4229f9265a1e1f2092ad",
+  "sizeBytes": 4667358,
   "releaseDate": "2026-11-28",
   "forceUpdate": false,
   "changelog": [
-    "Diseños temáticos nítidos (Bóveda y Monocromático en Claro y Oscuro) sin transparencia excesiva incluso en APK Android",
-    "Filtros de Notas Rápidas convertidos a botones simples dentro de un scroll horizontal libre para deslizar hacia las categorías de la derecha",
-    "Borde izquierdo de color completo y alineado en tarjetas de tareas, igual que en materias",
-    "Pulsación larga (Editar/Eliminar) conserva fielmente los colores, bordes y estilo del tema activo",
-    "Acrílico difuminado reforzado con mayor contraste transparente al mover o arrastrar controles",
-    "Cambio de tema Claro ↔ Oscuro estético y fluido por desvanecido GPU sin barrido vertical",
-    "Descarga e instalación de actualizaciones directamente dentro de la misma app con verificación SHA-256",
-    "Los 4 widgets de Android rediseñados con estética minimalista limpia conservando todas sus funciones táctiles"
+    "Transparencias restauradas y configurables (0% a 100%) en Apariencia, Tema y Efectos para toda la app y sus temas",
+    "Efecto acrílico difuminado más notorio en barras, controles deslizables y menú lateral",
+    "Límite de seguridad Claro ↔ Oscuro: máximo 2 cambios seguidos con enfriamiento de 5 segundos",
+    "Cambio Claro ↔ Oscuro ultra optimizado sin reflows y desplazamiento táctil más fluido (listeners pasivos)"
   ]
 }

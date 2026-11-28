@@ -6,8 +6,8 @@
 (() => {
     'use strict';
 
-    const CURRENT_VERSION = '1.7.5';
-    const CURRENT_VERSION_CODE = 175;
+    const CURRENT_VERSION = '1.7.6';
+    const CURRENT_VERSION_CODE = 176;
     const MANIFEST_URL = 'https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/version.json';
     const LAST_CHECK_KEY = 'org_escolar_updater_last_check_v1';
     const CHECK_COOLDOWN_MS = 12 * 60 * 60 * 1000;

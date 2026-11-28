@@ -342,6 +342,23 @@
             const shape = resolveShape(el, variant, opts.shape || prev.shape);
             const profile = PROFILES[variant] || DEFAULT_PROFILE;
 
+            const intensity = getIntensity();
+            const isNativeApk = document.documentElement?.dataset?.platform === 'android-apk';
+            const useRefraction = canUseRefraction(intensity) && !(isNativeApk && (variant === 'switch' || variant === 'bar'));
+
+            if (!useRefraction) {
+                if (prev.bucketKey === 'css' && prev.intensity === intensity && prev.useRefraction === false && el.getAttribute('data-lg-surface') === variant) {
+                    return true;
+                }
+                el.setAttribute('data-lg-surface', variant);
+                el.setAttribute('data-lg-refraction', 'fallback');
+                el.style.removeProperty('--lg-backdrop-filter');
+                delete el.dataset.lgFilterId;
+                elementStates.set(el, { variant, shape, bucketKey: 'css', intensity, useRefraction: false });
+                trackedElements.add(el);
+                return true;
+            }
+
             const step = isMobileWebView() ? 16 : 4;
             const rect = el.getBoundingClientRect();
             const rawW = rect.width || el.offsetWidth || 0;
@@ -350,10 +367,6 @@
             const w = quantize(Math.max(rawW, 24), step, 24, 900);
             const h = quantize(Math.max(rawH, 20), step, 20, 400);
             const bucketKey = `${w}x${h}`;
-
-            const intensity = getIntensity();
-            const isNativeApk = document.documentElement?.dataset?.platform === 'android-apk';
-            const useRefraction = canUseRefraction(intensity) && !(isNativeApk && (variant === 'switch' || variant === 'bar'));
 
             if (prev.bucketKey === bucketKey && prev.intensity === intensity && prev.useRefraction === useRefraction && (!useRefraction || el.dataset.lgFilterId)) {
                 return true;

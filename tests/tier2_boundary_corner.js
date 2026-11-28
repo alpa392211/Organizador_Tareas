@@ -10,16 +10,16 @@ const APP_PKG_VERSION = require('../package.json').version;
 
 const tests = [
     // =========================================================================
-    // F01: Version Bump 1.7.5 & Scoped Changelog (Boundary & Corner)
+    // F01: Version Bump 1.7.6 & Scoped Changelog (Boundary & Corner)
     // =========================================================================
     {
         id: 'T2_F01_01_semver_strict_pattern',
         feature: 'F01',
-        name: 'package.json version matches strict semver 1.7.5',
+        name: 'package.json version matches strict semver 1.7.6',
         run: async (page, helpers) => {
             const pkgPath = path.join(helpers.PROJECT_ROOT, 'package.json');
             const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-            helpers.assertEqual(pkg.version, '1.7.5', 'package.json version must be 1.7.5');
+            helpers.assertEqual(pkg.version, '1.7.6', 'package.json version must be 1.7.6');
         }
     },
     {
@@ -31,7 +31,7 @@ const tests = [
                 localStorage.setItem('org_escolar_last_version', '');
             });
             const fallback = await page.evaluate(() => {
-                return window.StorageModule?.getLastSeenVersion?.() || '1.7.5';
+                return window.StorageModule?.getLastSeenVersion?.() || '1.7.6';
             });
             helpers.assert(typeof fallback === 'string' && fallback.length > 0, 'Fallback version must be a non-empty string');
         }
@@ -39,14 +39,14 @@ const tests = [
     {
         id: 'T2_F01_03_changelog_modal_dismiss_records_version',
         feature: 'F01',
-        name: 'Dismissing changelog modal records target 1.7.5 version in LocalStorage',
+        name: 'Dismissing changelog modal records target 1.7.6 version in LocalStorage',
         run: async (page, helpers) => {
             await page.evaluate(() => {
                 window.OrganizadorApp?.openChangelogModal?.();
                 document.getElementById('changelog-confirm-btn')?.click();
             });
             const saved = await page.evaluate(() => localStorage.getItem('org_escolar_last_version'));
-            helpers.assertEqual(saved, '1.7.5', 'LocalStorage must record version 1.7.5');
+            helpers.assertEqual(saved, '1.7.6', 'LocalStorage must record version 1.7.6');
         }
     },
     {
@@ -3161,7 +3161,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3249,7 +3249,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3292,7 +3292,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3334,7 +3334,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3365,7 +3365,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -5764,7 +5764,7 @@ const tests = [
             await page.evaluate(() => {
                 localStorage.setItem('org_escolar_onboarding_completed_v1', 'true');
                 localStorage.setItem('org_escolar_cycle_configured_v1', 'true');
-                localStorage.setItem('org_escolar_last_version', '1.7.5');
+                localStorage.setItem('org_escolar_last_version', '1.7.6');
                 window.StorageModule?.saveSubjects?.([
                     { id: 'sub_sel_1', name: 'Matemáticas', color: '#4f46e5' }
                 ]);
@@ -5998,7 +5998,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6049,7 +6049,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6112,7 +6112,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6226,7 +6226,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
                 window.StorageModule?.unlockCode?.('APOLLO11');
@@ -6413,7 +6413,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6509,7 +6509,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
                 window.StorageModule?.addSubject?.({ name: 'Cibernetica 1', color: '#4f46e5', days: ['lun', 'vie'], startTime: '09:00', endTime: '11:00' });
@@ -6611,7 +6611,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6738,7 +6738,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.5');
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
                 window.StorageModule?.addSubject?.({ name: 'Calculo I', color: '#e11d48', days: ['lun'], startTime: '08:00', endTime: '10:00' });
@@ -6846,16 +6846,155 @@ const tests = [
             await page.setViewport({ width: 1280, height: 800, isMobile: false, hasTouch: false });
             await helpers.resetPageState(page);
 
-            helpers.assertTrue(res.goldDarkAlpha >= 0.85, `Vault dark theme cards on Android APK must have high opacity >= 0.85 (got ${res.goldDarkAlpha})`);
+            helpers.assertTrue(res.goldDarkAlpha >= 0.50 && res.goldDarkAlpha <= 0.80, `Vault dark theme cards at default 50% transparency must restore translucent feel (got ${res.goldDarkAlpha})`);
             helpers.assertTrue(res.cloneRgb === res.goldDarkRgb && res.cloneAlpha >= 0.95, `Long-press clone must preserve Vault theme RGB (${res.goldDarkRgb}) with high opacity (got rgb=${res.cloneRgb}, a=${res.cloneAlpha})`);
-            helpers.assertTrue(res.popupAlpha >= 0.85, `Context menu dialog must keep themed opacity >= 0.85 (got ${res.popupAlpha})`);
+            helpers.assertTrue(res.popupAlpha >= 0.65, `Context menu dialog must keep themed translucent opacity >= 0.65 (got ${res.popupAlpha})`);
             helpers.assertTrue(res.taskLeftW >= 5 && (res.taskBeforeContent === 'none' || res.taskBeforeContent === ''), `Task card must use full-height 6px left border instead of ::before pill (borderLeft=${res.taskLeftW}px, before=${res.taskBeforeContent})`);
             helpers.assertIncludes(res.notesTouchAction, 'pan-x', `Notes filter chips row must allow horizontal pan-x swipe scrolling (got "${res.notesTouchAction}")`);
             helpers.assertTrue(res.notesOverflowX === 'auto' || res.notesOverflowX === 'scroll', `Notes filter row must allow overflow-x scroll (got "${res.notesOverflowX}")`);
             helpers.assertEqual(res.notesIndDisplay, 'none', 'Notes sliding indicator pill must be hidden so filter chips act as clean buttons');
             helpers.assertTrue(res.ideaActive, 'Clicking Notes filter chip must activate filter cleanly');
-            helpers.assertTrue(res.blurPx >= 16, `Normal acrylic indicator must have stronger blur >= 16px (got ${res.blurPx}px)`);
+            helpers.assertTrue(res.blurPx >= 20, `Normal acrylic indicator must have stronger blur >= 20px (got ${res.blurPx}px)`);
             helpers.assertTrue(res.hasSweepHost && !res.hasSweepNew && res.hostOp.includes('opacity'), `Theme switch must use opacity crossfade without vertical curtain (hasHost=${res.hasSweepHost}, hasNew=${res.hasSweepNew}, willChange=${res.hostOp})`);
+        }
+    },
+    // =========================================================================
+    // F38: v1.7.6 Regressions (Configurable transparency slider, stronger acrylic, 2x/5s theme switch limiter, zero-reflow theme switch & passive touch listeners)
+    // =========================================================================
+    {
+        id: 'T2_F38_01_v176_configurable_transparency_acrylic_theme_cooldown_perf',
+        feature: 'F38',
+        name: 'Verify configurable transparency slider (0-100%), stronger frosted acrylic contrast, 2-switch/5s theme rate limit, and optimized theme/touch paths',
+        run: async (page, helpers) => {
+            const fs = require('fs');
+            const path = require('path');
+            const rootDir = path.resolve(__dirname, '..');
+
+            // 1. Static passive listener optimization check
+            const appJsCode = fs.readFileSync(path.join(rootDir, 'js', 'app.js'), 'utf8');
+            const hapticsJsCode = fs.readFileSync(path.join(rootDir, 'js', 'haptics.js'), 'utf8');
+            helpers.assertFalse(appJsCode.includes("document.addEventListener('touchmove', (e) => {"), 'app.js must not attach permanent non-passive touchmove listener on document');
+            helpers.assertTrue(hapticsJsCode.includes("element.addEventListener('touchmove', onTouchMove, { passive: true })"), 'haptics.js must register passive:true touchmove on cards');
+
+            // 2. Runtime UI verification
+            await helpers.resetPageState(page);
+            await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+            await page.evaluate(() => {
+                localStorage.setItem('org_escolar_initialized_v3', 'true');
+                window.StorageModule?.setOnboardingCompleted?.(true);
+                window.StorageModule?.setCycleConfigured?.(true);
+                window.StorageModule?.setLastSeenVersion?.('1.7.6');
+                window.StorageModule?.setTourCompleted?.(true);
+                window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
+                window.StorageModule?.addSubject?.({ name: 'Fisica II', color: '#0ea5e9', days: ['mar'], startTime: '10:00', endTime: '12:00' });
+            });
+            await page.reload({ waitUntil: 'load' });
+            await new Promise(r => setTimeout(r, 150));
+
+            const res = await page.evaluate(async () => {
+                const getAlpha = (bg) => {
+                    const m = (bg || '').match(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+(?:\s*,\s*([\d.]+))?\s*\)/);
+                    if (!m) return 1;
+                    return m[1] !== undefined ? parseFloat(m[1]) : 1;
+                };
+                const App = window.OrganizadorApp;
+                App?.resetThemeRateLimit?.();
+                document.documentElement.dataset.platform = 'android-apk';
+
+                // A. Configurable transparency slider in Settings
+                App?.switchView?.('settings');
+                const accCount = document.querySelectorAll('#view-settings .settings-accordion-header').length;
+                const range = document.getElementById('settings-transparency-range');
+                const pill = document.getElementById('settings-transparency-pill');
+                const initialVal = range ? Number(range.value) : -1;
+
+                // Measure card alpha at 0% (solid), 50% (default), and 100% (crystal)
+                App?.switchView?.('subjects');
+                const card = document.querySelector('#subjects-grid .subject-card');
+                const alpha50 = card ? getAlpha(getComputedStyle(card).backgroundColor) : 0;
+
+                App?.applySurfaceTransparency?.(0, true);
+                await new Promise(r => requestAnimationFrame(r));
+                const alpha0 = card ? getAlpha(getComputedStyle(card).backgroundColor) : 0;
+
+                App?.applySurfaceTransparency?.(100, true);
+                await new Promise(r => requestAnimationFrame(r));
+                const alpha100 = card ? getAlpha(getComputedStyle(card).backgroundColor) : 0;
+                const savedVal = window.StorageModule?.getSurfaceTransparency?.();
+
+                // Restore 50% default
+                App?.applySurfaceTransparency?.(50, true);
+
+                // B. Stronger frosted acrylic check (suave >= 12px, normal >= 20px, dragging opacity <= 0.40)
+                document.documentElement.dataset.glassIntensity = 'suave';
+                window.LiquidGlassModule?.refreshAll?.();
+                await new Promise(r => setTimeout(r, 220));
+                const ind = document.querySelector('#bottom-nav .nav-sliding-indicator');
+                const suaveBlur = ind ? (getComputedStyle(ind).backdropFilter || getComputedStyle(ind).webkitBackdropFilter || '') : '';
+                const suavePx = parseFloat((suaveBlur.match(/blur\((\d+(?:\.\d+)?)px\)/) || [0, 0])[1]);
+
+                document.documentElement.dataset.glassIntensity = 'normal';
+                window.LiquidGlassModule?.refreshAll?.();
+                await new Promise(r => setTimeout(r, 220));
+                const normBlur = ind ? (getComputedStyle(ind).backdropFilter || getComputedStyle(ind).webkitBackdropFilter || '') : '';
+                const normPx = parseFloat((normBlur.match(/blur\((\d+(?:\.\d+)?)px\)/) || [0, 0])[1]);
+
+                ind?.classList.add('is-dragging');
+                await new Promise(r => setTimeout(r, 220));
+                const dragOp = ind ? parseFloat(getComputedStyle(ind).opacity || '1') : 1;
+                ind?.classList.remove('is-dragging');
+
+                // C. Theme switch limiter (max 2 switches -> 5s cooldown) & header blur paused during transition
+                const startDark = document.documentElement.classList.contains('dark');
+                const ok1 = App?.toggleTheme?.();
+                const hdrBlurDuringAnim = (() => {
+                    const hdr = document.querySelector('header');
+                    return hdr ? (getComputedStyle(hdr).backdropFilter || getComputedStyle(hdr).webkitBackdropFilter || '') : '';
+                })();
+                const ok2 = App?.toggleTheme?.();
+                const cooldownMsAfter2 = App?.getThemeCooldownRemainingMs?.() || 0;
+                const hasCooldownClass = document.getElementById('theme-toggle-btn')?.classList.contains('is-theme-cooldown') === true;
+                const ok3 = App?.toggleTheme?.();
+                await new Promise(r => setTimeout(r, 340));
+                const endDark = document.documentElement.classList.contains('dark');
+
+                App?.resetThemeRateLimit?.();
+                delete document.documentElement.dataset.platform;
+                window.LiquidGlassModule?.refreshAll?.();
+
+                return {
+                    accCount,
+                    hasRange: Boolean(range),
+                    pillText: pill ? pill.textContent : '',
+                    initialVal,
+                    savedVal,
+                    alpha0,
+                    alpha50,
+                    alpha100,
+                    suavePx,
+                    normPx,
+                    dragOp,
+                    ok1,
+                    ok2,
+                    ok3,
+                    startDark,
+                    endDark,
+                    cooldownMsAfter2,
+                    hasCooldownClass,
+                    hdrBlurDuringAnim
+                };
+            });
+
+            await page.setViewport({ width: 1280, height: 800, isMobile: false, hasTouch: false });
+            await helpers.resetPageState(page);
+
+            helpers.assertEqual(res.accCount, 5, 'Settings must remain unified into 5 accordions with transparency slider inside');
+            helpers.assertTrue(res.hasRange && res.initialVal === 50 && res.savedVal === 100, `Transparency slider must default to 50 and persist 100 (init=${res.initialVal}, saved=${res.savedVal})`);
+            helpers.assertTrue(res.alpha0 >= 0.90 && res.alpha50 >= 0.55 && res.alpha50 <= 0.75 && res.alpha100 <= 0.42, `Transparency levels must adjust surface alpha accurately (0%=${res.alpha0}, 50%=${res.alpha50}, 100%=${res.alpha100})`);
+            helpers.assertTrue(res.suavePx >= 12 && res.normPx >= 20 && res.dragOp <= 0.40, `Frosted acrylic must be stronger in rest (suave=${res.suavePx}px, normal=${res.normPx}px) and clearly translucent while dragging (op=${res.dragOp})`);
+            helpers.assertTrue(res.ok1 === true && res.ok2 === true && res.ok3 === false && res.cooldownMsAfter2 > 3000 && res.hasCooldownClass, `Theme switch must allow 2 switches then enforce 5s cooldown (ok1=${res.ok1}, ok2=${res.ok2}, ok3=${res.ok3}, cd=${res.cooldownMsAfter2})`);
+            helpers.assertEqual(res.endDark, res.startDark, '3rd blocked switch must leave theme back at post-2nd state');
+            helpers.assertEqual(res.hdrBlurDuringAnim, 'none', `Header backdrop-filter must pause during theme crossfade for 60 FPS (got "${res.hdrBlurDuringAnim}")`);
         }
     }
 ];

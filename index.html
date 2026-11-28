@@ -27,10 +27,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 
     <!-- Estilos locales y complementarios (Offline-ready & Capacitor compatible) -->
-    <link rel="stylesheet" href="css/tailwind.min.css?v=1.7.5">
-    <link rel="stylesheet" href="css/styles.css?v=1.7.5">
-    <link rel="stylesheet" href="css/liquid-glass.css?v=1.7.5">
-    <link rel="stylesheet" href="css/mobile-perf.css?v=1.7.5">
+    <link rel="stylesheet" href="css/tailwind.min.css?v=1.7.6">
+    <link rel="stylesheet" href="css/styles.css?v=1.7.6">
+    <link rel="stylesheet" href="css/liquid-glass.css?v=1.7.6">
+    <link rel="stylesheet" href="css/mobile-perf.css?v=1.7.6">
 </head>
 <body class="min-h-full bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
     <!-- Pantalla de arranque ligera (se oculta en cuanto App.init() finaliza; muestra Reintentar tras 4s) -->
@@ -332,7 +332,7 @@
                 </button>
 
                 <!-- Descarga directa de APK Android (Solo Web / GitHub Pages) -->
-                <a id="drawer-apk-download-link" href="downloads/Organizador-v1.7.5.apk" download="Organizador-v1.7.5.apk"
+                <a id="drawer-apk-download-link" href="downloads/Organizador-v1.7.6.apk" download="Organizador-v1.7.6.apk"
                     class="nav-link-btn touch-target-44 min-h-[44px] w-full flex items-center justify-between gap-2 px-3 py-2 rounded-full text-sm font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 hover:bg-emerald-500/20 tap-effect transition-all text-left">
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -1134,6 +1134,27 @@
                             </p>
                         </div>
 
+                        <!-- Nivel de Transparencia Configurable -->
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-700/60 space-y-2 min-w-0">
+                            <div class="flex items-center justify-between gap-2 flex-wrap min-w-0">
+                                <label for="settings-transparency-range" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                                    Nivel de transparencia
+                                </label>
+                                <span id="settings-transparency-pill" class="shrink-0 text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 tabular-nums">50% · Equilibrado</span>
+                            </div>
+                            <input type="range" id="settings-transparency-range" min="0" max="100" step="5" value="50"
+                                aria-label="Nivel de transparencia en la aplicación"
+                                class="w-full min-h-[44px] cursor-pointer accent-indigo-600">
+                            <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                                <span>0% (Sólido)</span>
+                                <span>50% (Equilibrado)</span>
+                                <span>100% (Muy transparente)</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                                Controla qué tan transparentes se ven las tarjetas, barras, menús y temas en toda la app.
+                            </p>
+                        </div>
+
                         <!-- Modo Rendimiento / Reducir Efectos Visuales -->
                         <div id="settings-reduced-effects-row" class="pt-3 border-t border-slate-100 dark:border-slate-700/60 space-y-2 min-w-0">
                             <div class="flex items-center justify-between gap-2 flex-wrap min-w-0">
@@ -1652,7 +1673,7 @@
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Actualizaciones</h3>
-                                    <span id="settings-update-current-version" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 shrink-0">v1.7.5</span>
+                                    <span id="settings-update-current-version" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 shrink-0">v1.7.6</span>
                                     <span id="settings-update-status-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">Actualizado</span>
                                 </div>
                                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1702,7 +1723,7 @@
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Descargar App para Android</h3>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 shrink-0">APK v1.7.5</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 shrink-0">APK v1.7.6</span>
                                 </div>
                                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                     Instala <strong>Organizador</strong> directamente en Android con widgets de escritorio y funcionamiento 100% sin conexión.
@@ -1710,7 +1731,7 @@
                             </div>
                         </div>
                         <div class="shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
-                            <a id="apk-settings-download-link" href="downloads/Organizador-v1.7.5.apk" download="Organizador-v1.7.5.apk"
+                            <a id="apk-settings-download-link" href="downloads/Organizador-v1.7.6.apk" download="Organizador-v1.7.6.apk"
                                 class="touch-target-44 min-h-[44px] tap-effect w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
                                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
                                 <span>Descargar APK</span>
@@ -1725,11 +1746,11 @@
                         class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 font-mono text-xs font-bold border border-slate-200/60 dark:border-slate-700/60 select-none cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                         title="Ver novedades de la versión">
                         <span>✨</span>
-                        <span>Versión 1.7.5</span>
+                        <span>Versión 1.7.6</span>
                     </div>
                     <button type="button" id="settings-open-changelog-btn"
                         class="touch-target-44 min-h-[44px] px-3 tap-effect text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1">
-                        <span>✨ Ver novedades de la versión 1.7.5</span>
+                        <span>✨ Ver novedades de la versión 1.7.6</span>
                     </button>
                 </div>
             </div>
@@ -2802,10 +2823,10 @@
             <img src="assets/icons/icon-192x192.png" alt="Logo Organizador" class="w-10 h-10 rounded-xl shadow-xs shrink-0 object-cover">
             <div class="flex-1 min-w-0">
                 <p class="text-xs font-bold text-slate-900 dark:text-white truncate">Descarga Organizador (Android)</p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">APK v1.7.5 nativa con widgets y avisos de clase.</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">APK v1.7.6 nativa con widgets y avisos de clase.</p>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-                <a id="apk-floating-download-link" href="downloads/Organizador-v1.7.5.apk" download="Organizador-v1.7.5.apk" class="tap-effect min-h-[44px] inline-flex items-center px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-xs hover:bg-emerald-700 transition-colors">
+                <a id="apk-floating-download-link" href="downloads/Organizador-v1.7.6.apk" download="Organizador-v1.7.6.apk" class="tap-effect min-h-[44px] inline-flex items-center px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-xs hover:bg-emerald-700 transition-colors">
                     Descargar
                 </a>
                 <button type="button" id="apk-floating-dismiss-btn" aria-label="Cerrar aviso de APK" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors" title="Descartar">
@@ -2841,14 +2862,14 @@
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
                             <h2 class="text-lg font-black text-slate-900 dark:text-white">
-                                Novedades de la Versión 1.7.5
+                                Novedades de la Versión 1.7.6
                             </h2>
                             <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
-                                v1.7.5
+                                v1.7.6
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400">
-                            Temas con mayor nitidez, filtros deslizables en Notas, tareas y pulsación larga perfeccionadas, acrílico más marcado, cambio de tema fluido y descargas internas con widgets minimalistas.
+                            Transparencia configurable al gusto, efecto acrílico difuminado más marcado, protección al cambio rápido Claro ↔ Oscuro y mayor fluidez optimizada en Android.
                         </p>
                     </div>
                 </div>
@@ -2860,9 +2881,9 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                         </span>
                         <div class="min-w-0">
-                            <h4 class="text-xs font-bold text-slate-900 dark:text-white">Optimización móvil, temas nítidos y cambio estético sin barrido</h4>
+                            <h4 class="text-xs font-bold text-slate-900 dark:text-white">Optimización móvil, transparencia ajustable y efecto acrílico reforzado</h4>
                             <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
-                                Temas especiales y Modo claro con mayor nitidez y acrílico difuminado reforzado, transición suave por desvanecido, franja izquierda limpia en tareas, chips deslizables en Notas y color intacto en pulsación larga.
+                                Ajusta el nivel de transparencia (0%–100%) en Apariencia, disfruta Modo claro y temas con acrílico esmerilado más notorio, cambio de modo optimizado a 60 FPS sin saltos y control de cambios seguidos.
                             </p>
                         </div>
                     </div>
@@ -2927,23 +2948,23 @@
     </div>
 
     <!-- Scripts Modulares (Carga secuencial compatible con apertura directa file:/// y servidores) -->
-    <script src="js/storage.js?v=1.7.5"></script>
-    <script src="js/haptics.js?v=1.7.5"></script>
-    <script src="js/liquid-glass.js?v=1.7.5"></script>
-    <script src="js/segmented.js?v=1.7.5"></script>
-    <script src="js/notifications.js?v=1.7.5"></script>
-    <script src="js/widgets.js?v=1.7.5"></script>
-    <script src="js/subjects.js?v=1.7.5"></script>
-    <script src="js/tasks.js?v=1.7.5"></script>
-    <script src="js/notes.js?v=1.7.5"></script>
-    <script src="js/calendar.js?v=1.7.5"></script>
-    <script src="js/archive.js?v=1.7.5"></script>
-    <script src="js/photo-editor.js?v=1.7.5"></script>
-    <script src="js/backgrounds.js?v=1.7.5"></script>
-    <script src="js/tour.js?v=1.7.5"></script>
-    <script src="js/updater.js?v=1.7.5"></script>
-    <script src="js/app.js?v=1.7.5"></script>
-    <script src="js/performance.js?v=1.7.5"></script>
+    <script src="js/storage.js?v=1.7.6"></script>
+    <script src="js/haptics.js?v=1.7.6"></script>
+    <script src="js/liquid-glass.js?v=1.7.6"></script>
+    <script src="js/segmented.js?v=1.7.6"></script>
+    <script src="js/notifications.js?v=1.7.6"></script>
+    <script src="js/widgets.js?v=1.7.6"></script>
+    <script src="js/subjects.js?v=1.7.6"></script>
+    <script src="js/tasks.js?v=1.7.6"></script>
+    <script src="js/notes.js?v=1.7.6"></script>
+    <script src="js/calendar.js?v=1.7.6"></script>
+    <script src="js/archive.js?v=1.7.6"></script>
+    <script src="js/photo-editor.js?v=1.7.6"></script>
+    <script src="js/backgrounds.js?v=1.7.6"></script>
+    <script src="js/tour.js?v=1.7.6"></script>
+    <script src="js/updater.js?v=1.7.6"></script>
+    <script src="js/app.js?v=1.7.6"></script>
+    <script src="js/performance.js?v=1.7.6"></script>
 
     <!-- Visor de fotos de la galería a pantalla completa -->
     <div id="photo-preview-modal" class="modal-overlay photo-viewer-overlay fixed inset-0 z-[70] hidden flex-col" role="dialog" aria-modal="true" aria-labelledby="photo-preview-name" aria-hidden="true">
@@ -3118,7 +3139,7 @@
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center gap-2 flex-wrap">
                             <h3 id="app-update-title" class="text-base font-extrabold text-slate-900 dark:text-white">Actualización disponible</h3>
-                            <span id="app-update-version-pill" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">v1.7.5</span>
+                            <span id="app-update-version-pill" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">v1.7.6</span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400">Mejoras y correcciones listas para instalar.</p>
                     </div>

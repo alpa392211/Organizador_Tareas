@@ -1,30 +1,31 @@
 /* ============================================================================
-   liquid-glass.css v4 - Estilo Acrílico Difuminado GPU (cargar DESPUÉS de styles.css)
+   liquid-glass.css v5 - Estilo Acrílico Esmerilado GPU (cargar DESPUÉS de styles.css)
    - Botones SIEMPRE visibles por encima (z-index >= 3) tanto en reposo como al deslizar.
-   - Mayor acabado de acrílico difuminado en reposo; se vuelve más transparente al moverse.
+   - Efecto acrílico mucho más notorio en reposo (desenfoque profundo, saturación y bisel especular)
+     que pasa a más transparente mientras se mueve/arrastra y recupera el acrílico al asentarse.
    - Chips de Notas Rápidas como botones independientes dentro de un scroll horizontal libre.
    ========================================================================== */
 
 :root {
     --lgx-tint: 255, 255, 255;               /* color base del acrílico (RGB) */
-    --lgx-fill-a: 0.25;                      /* opacidad acrílica equilibrada */
-    --lgx-acrylic-blur: 18px;
-    --lgx-rim-hi: rgba(255, 255, 255, 0.90);
-    --lgx-rim-lo: rgba(255, 255, 255, 0.24);
+    --lgx-fill-a: 0.26;                      /* opacidad acrílica equilibrada */
+    --lgx-acrylic-blur: 22px;
+    --lgx-rim-hi: rgba(255, 255, 255, 0.92);
+    --lgx-rim-lo: rgba(255, 255, 255, 0.30);
     --lgx-shadow: 40, 52, 120;
-    --lgx-track-a: rgba(99, 102, 241, 0.16);
-    --lgx-track-b: rgba(20, 184, 166, 0.12);
-    --lgx-track-c: rgba(236, 72, 153, 0.10);
+    --lgx-track-a: rgba(99, 102, 241, 0.18);
+    --lgx-track-b: rgba(20, 184, 166, 0.14);
+    --lgx-track-c: rgba(236, 72, 153, 0.12);
 }
 html.dark {
     --lgx-tint: 148, 163, 184;
     --lgx-fill-a: 0.28;
-    --lgx-rim-hi: rgba(255, 255, 255, 0.36);
-    --lgx-rim-lo: rgba(255, 255, 255, 0.14);
+    --lgx-rim-hi: rgba(255, 255, 255, 0.38);
+    --lgx-rim-lo: rgba(255, 255, 255, 0.16);
     --lgx-shadow: 2, 6, 23;
-    --lgx-track-a: rgba(99, 102, 241, 0.24);
-    --lgx-track-b: rgba(45, 212, 191, 0.16);
-    --lgx-track-c: rgba(236, 72, 153, 0.14);
+    --lgx-track-a: rgba(99, 102, 241, 0.26);
+    --lgx-track-b: rgba(45, 212, 191, 0.18);
+    --lgx-track-c: rgba(236, 72, 153, 0.15);
 }
 
 /* ---------------------------------------------------------------------------
@@ -34,19 +35,21 @@ html .segmented-control-track,
 html .notes-segmented-control {
     background:
         linear-gradient(105deg, var(--lgx-track-a) 0%, var(--lgx-track-b) 52%, var(--lgx-track-c) 100%),
-        rgba(241, 245, 249, 0.86) !important;
-    border: 1px solid rgba(148, 163, 184, 0.28) !important;
+        rgba(241, 245, 249, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
     box-shadow:
-        inset 0 2px 5px rgba(var(--lgx-shadow), 0.08),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.55) !important;
+        inset 0 2px 6px rgba(var(--lgx-shadow), 0.10),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.65) !important;
 }
 html.dark .segmented-control-track,
 html.dark .notes-segmented-control {
     background:
         linear-gradient(105deg, var(--lgx-track-a) 0%, var(--lgx-track-b) 52%, var(--lgx-track-c) 100%),
-        rgba(15, 23, 42, 0.62) !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
-    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
+        rgba(15, 23, 42, 0.56) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 /* Los botones y sus etiquetas SIEMPRE quedan visibles por encima del indicador (reposo, animado y arrastre) */
@@ -68,22 +71,23 @@ html .notes-segmented-control > button[data-drag-preview="true"] {
 
 /* ---------------------------------------------------------------------------
    2) Indicador deslizante acrílico (segmented / nav):
-      En reposo -> acrílico difuminado marcado detrás del botón (z-index: 1).
-      Al moverse / arrastrarse -> transparente para lucir el desplazamiento.
+      En reposo -> acrílico difuminado muy notorio detrás del botón (z-index: 1).
+      Al moverse / arrastrarse -> transparente para mostrar el desplazamiento y restaurar al asentarse.
    ------------------------------------------------------------------------- */
 html .segmented-glass-indicator,
 html .nav-sliding-indicator,
 html .chip-glass-indicator {
     z-index: 1;
-    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    border: 1.25px solid rgba(255, 255, 255, 0.84) !important;
     background:
-        linear-gradient(165deg, rgba(var(--lgx-tint), calc(var(--lgx-fill-a) + 0.10)) 0%, rgba(var(--lgx-tint), var(--lgx-fill-a)) 100%) !important;
+        linear-gradient(160deg, rgba(var(--lgx-tint), calc(var(--lgx-fill-a) + 0.14)) 0%, rgba(var(--lgx-tint), var(--lgx-fill-a)) 55%, rgba(var(--lgx-tint), calc(var(--lgx-fill-a) + 0.06)) 100%) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.78),
-        0 8px 18px -6px rgba(var(--lgx-shadow), 0.30),
-        0 1px 4px rgba(var(--lgx-shadow), 0.12) !important;
-    backdrop-filter: var(--lg-backdrop-filter, blur(var(--lgx-acrylic-blur, 18px)) saturate(190%)) !important;
-    -webkit-backdrop-filter: var(--lg-backdrop-filter, blur(var(--lgx-acrylic-blur, 18px)) saturate(190%)) !important;
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.30),
+        0 10px 22px -6px rgba(var(--lgx-shadow), 0.34),
+        0 2px 6px rgba(var(--lgx-shadow), 0.14) !important;
+    backdrop-filter: var(--lg-backdrop-filter, blur(var(--lgx-acrylic-blur, 22px)) saturate(210%) contrast(1.06)) !important;
+    -webkit-backdrop-filter: var(--lg-backdrop-filter, blur(var(--lgx-acrylic-blur, 22px)) saturate(210%) contrast(1.06)) !important;
     opacity: 1;
     transition:
         transform 340ms cubic-bezier(0.32, 1.25, 0.4, 1),
@@ -95,10 +99,11 @@ html .chip-glass-indicator {
 html.dark .segmented-glass-indicator,
 html.dark .nav-sliding-indicator,
 html.dark .chip-glass-indicator {
-    border-color: rgba(255, 255, 255, 0.24) !important;
+    border-color: rgba(255, 255, 255, 0.30) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.26),
-        0 10px 22px -8px rgba(2, 6, 23, 0.58) !important;
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+        0 12px 26px -8px rgba(2, 6, 23, 0.64) !important;
 }
 
 /* Eliminar máscara FBO offscreen pesada */
@@ -107,17 +112,17 @@ html .nav-sliding-indicator::before,
 html .chip-glass-indicator::before {
     display: none !important;
 }
-/* Reflejo acrílico superior marcado */
+/* Reflejo acrílico esmerilado marcado */
 html .segmented-glass-indicator::after,
 html .nav-sliding-indicator::after,
 html .chip-glass-indicator::after {
     content: "";
     position: absolute;
-    inset: 2px 10% 52% 10%;
+    inset: 2px 8% 48% 8%;
     border-radius: 9999px;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0) 100%);
-    opacity: 0.42;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0) 100%);
+    opacity: 0.56;
 }
 
 /* Cuando la píldora se desliza o se arrastra: se vuelve claramente más transparente */
@@ -127,10 +132,10 @@ html .chip-glass-indicator.is-animating,
 html .segmented-glass-indicator.is-dragging,
 html .nav-sliding-indicator.is-dragging,
 html .chip-glass-indicator.is-dragging {
-    opacity: 0.45 !important;
-    --lgx-fill-a: 0.10;
-    backdrop-filter: blur(5px) saturate(135%) !important;
-    -webkit-backdrop-filter: blur(5px) saturate(135%) !important;
+    opacity: 0.34 !important;
+    --lgx-fill-a: 0.08;
+    backdrop-filter: blur(4px) saturate(125%) !important;
+    -webkit-backdrop-filter: blur(4px) saturate(125%) !important;
 }
 html.dark .segmented-glass-indicator.is-animating,
 html.dark .nav-sliding-indicator.is-animating,
@@ -138,58 +143,63 @@ html.dark .chip-glass-indicator.is-animating,
 html.dark .segmented-glass-indicator.is-dragging,
 html.dark .nav-sliding-indicator.is-dragging,
 html.dark .chip-glass-indicator.is-dragging {
-    opacity: 0.48 !important;
-    --lgx-fill-a: 0.12;
+    opacity: 0.38 !important;
+    --lgx-fill-a: 0.10;
 }
 
 /* ---------------------------------------------------------------------------
-   3) Botón central (FAB) y barra inferior con acabado acrílico marcado
+   3) Botón central (FAB) y barra inferior con acrílico marcado y transparencia dinámica
    ------------------------------------------------------------------------- */
 html #bottom-main-circle[data-lg-surface],
 html #tablet-main-circle[data-lg-surface] {
-    backdrop-filter: blur(14px) saturate(185%) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(185%) !important;
+    backdrop-filter: blur(18px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(200%) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.58),
-        0 12px 24px -10px rgba(5, 150, 105, 0.58),
-        0 3px 8px rgba(15, 23, 42, 0.16) !important;
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+        0 14px 26px -10px rgba(5, 150, 105, 0.58),
+        0 3px 10px rgba(15, 23, 42, 0.18) !important;
 }
 html #bottom-nav[data-lg-surface="bar"] {
-    backdrop-filter: blur(18px) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(190%) !important;
-    background: rgba(255, 255, 255, 0.74) !important;
+    backdrop-filter: blur(24px) saturate(210%) contrast(1.05) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(210%) contrast(1.05) !important;
+    background: rgba(255, 255, 255, var(--app-bar-a, 0.63)) !important;
+    border-color: rgba(255, 255, 255, 0.62) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.88),
-        0 12px 28px -12px rgba(var(--lgx-shadow), 0.34) !important;
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.90),
+        0 14px 30px -12px rgba(var(--lgx-shadow), 0.34) !important;
 }
 html.dark #bottom-nav[data-lg-surface="bar"] {
-    background: rgba(15, 23, 42, 0.76) !important;
+    background: rgba(15, 23, 42, var(--app-bar-a, 0.63)) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 16px 34px -12px rgba(2, 6, 23, 0.60) !important;
 }
 
 /* ---------------------------------------------------------------------------
    4) Switches: botón acrílico nítido
    ------------------------------------------------------------------------- */
 html .app-switch-thumb[data-lg-surface] {
-    background-color: rgba(255, 255, 255, 0.46) !important;
-    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.22) 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.76) !important;
-    backdrop-filter: blur(10px) saturate(175%) !important;
-    -webkit-backdrop-filter: blur(10px) saturate(175%) !important;
-    box-shadow: 0 2px 6px rgba(var(--lgx-shadow), 0.28) !important;
+    background-color: rgba(255, 255, 255, 0.44) !important;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.20) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.84) !important;
+    backdrop-filter: blur(12px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(185%) !important;
+    box-shadow: 0 3px 8px rgba(var(--lgx-shadow), 0.30) !important;
 }
 
 /* ---------------------------------------------------------------------------
    5) Intensidades de Acrílico (Suave / Normal / Intenso)
    ------------------------------------------------------------------------- */
 html[data-glass-intensity="suave"] {
-    --lgx-acrylic-blur: 10px;
+    --lgx-acrylic-blur: 12px;
 }
 html[data-glass-intensity="suave"] .segmented-glass-indicator,
 html[data-glass-intensity="suave"] .nav-sliding-indicator,
 html[data-glass-intensity="suave"] .chip-glass-indicator {
     --lgx-fill-a: 0.20;
-    backdrop-filter: blur(10px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(10px) saturate(160%) !important;
+    backdrop-filter: blur(12px) saturate(175%) contrast(1.04) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(175%) contrast(1.04) !important;
 }
 html.dark[data-glass-intensity="suave"] .segmented-glass-indicator,
 html.dark[data-glass-intensity="suave"] .nav-sliding-indicator,
@@ -198,25 +208,25 @@ html.dark[data-glass-intensity="suave"] .chip-glass-indicator {
 }
 html[data-glass-intensity="suave"] .segmented-glass-indicator::after,
 html[data-glass-intensity="suave"] .nav-sliding-indicator::after,
-html[data-glass-intensity="suave"] .chip-glass-indicator::after { opacity: 0.28; }
+html[data-glass-intensity="suave"] .chip-glass-indicator::after { opacity: 0.36; }
 html[data-glass-intensity="suave"] .app-switch-thumb[data-lg-surface] {
     background-color: rgba(255, 255, 255, 0.46) !important;
-    backdrop-filter: blur(8px) saturate(155%) !important;
-    -webkit-backdrop-filter: blur(8px) saturate(155%) !important;
+    backdrop-filter: blur(8px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(160%) !important;
 }
 html.dark[data-glass-intensity="suave"] .app-switch-thumb[data-lg-surface] {
     background-color: rgba(226, 232, 240, 0.34) !important;
 }
 
 html[data-glass-intensity="intenso"] {
-    --lgx-acrylic-blur: 24px;
+    --lgx-acrylic-blur: 30px;
 }
 html[data-glass-intensity="intenso"] .segmented-glass-indicator,
 html[data-glass-intensity="intenso"] .nav-sliding-indicator,
 html[data-glass-intensity="intenso"] .chip-glass-indicator {
     --lgx-fill-a: 0.28;
-    backdrop-filter: blur(24px) saturate(210%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(210%) !important;
+    backdrop-filter: blur(30px) saturate(230%) contrast(1.08) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(230%) contrast(1.08) !important;
 }
 html.dark[data-glass-intensity="intenso"] .segmented-glass-indicator,
 html.dark[data-glass-intensity="intenso"] .nav-sliding-indicator,
@@ -240,13 +250,13 @@ html.dark[data-glass-intensity="intenso"] .chip-glass-indicator {
 /* Barra inferior en oscuro y claro */
 html.dark .nav-sliding-indicator {
     --lgx-tint: 71, 85, 105;
-    --lgx-fill-a: 0.32;
+    --lgx-fill-a: 0.34;
 }
 html:not(.dark) .nav-sliding-indicator {
     --lgx-tint: 244, 247, 255;
     --lgx-fill-a: 0.58;
     --lgx-rim-hi: rgba(255, 255, 255, 0.96);
-    --lgx-rim-lo: rgba(148, 163, 184, 0.26);
+    --lgx-rim-lo: rgba(148, 163, 184, 0.28);
     --lgx-shadow: 79, 70, 229;
 }
 
@@ -288,7 +298,7 @@ html[data-reduced-effects="true"] .chip-glass-indicator.is-dragging {
 }
 
 /* ---------------------------------------------------------------------------
-   7) Chips de filtro de Notas: botones independientes con scroll horizontal fluido
+   7) Chips de filtro de Notas: botones acrílicos con scroll horizontal fluido
    ------------------------------------------------------------------------- */
 #notes-filter-scroll {
     touch-action: pan-x pan-y;
@@ -300,23 +310,23 @@ html[data-reduced-effects="true"] .chip-glass-indicator.is-dragging {
     display: none !important;
 }
 html .note-filter-chip {
-    background: rgba(248, 250, 252, 0.80) !important;
-    border: 1px solid rgba(255, 255, 255, 0.80) !important;
-    backdrop-filter: blur(12px) saturate(175%);
-    -webkit-backdrop-filter: blur(12px) saturate(175%);
+    background: rgba(248, 250, 252, var(--app-card-a, 0.65)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: blur(16px) saturate(190%);
+    -webkit-backdrop-filter: blur(16px) saturate(190%);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        0 4px 10px -6px rgba(var(--lgx-shadow), 0.22);
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        0 4px 12px -6px rgba(var(--lgx-shadow), 0.24);
 }
 html.dark .note-filter-chip {
-    background: rgba(15, 23, 42, 0.72) !important;
-    border-color: rgba(255, 255, 255, 0.18) !important;
+    background: rgba(15, 23, 42, var(--app-card-a, 0.65)) !important;
+    border-color: rgba(255, 255, 255, 0.20) !important;
 }
 html .note-filter-chip.note-filter-active {
-    background: linear-gradient(165deg, rgba(99, 102, 241, 0.94) 0%, rgba(67, 56, 202, 0.90) 100%) !important;
+    background: linear-gradient(165deg, rgba(99, 102, 241, 0.92) 0%, rgba(67, 56, 202, 0.88) 100%) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.56) !important;
+    border: 1px solid rgba(255, 255, 255, 0.58) !important;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.65),
-        0 8px 18px -8px rgba(67, 56, 202, 0.55) !important;
+        inset 0 1px 0 rgba(255, 255, 255, 0.68),
+        0 8px 18px -8px rgba(67, 56, 202, 0.56) !important;
 }
