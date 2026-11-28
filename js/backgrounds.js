@@ -297,6 +297,8 @@
                         dataUrl: record.dataUrl,
                         croppedDataUrl: record.croppedDataUrl || record.dataUrl,
                         originalDataUrl: typeof record.originalDataUrl === 'string' ? record.originalDataUrl : '',
+                        blurredDataUrl: typeof record.blurredDataUrl === 'string' ? record.blurredDataUrl : '',
+                        blurredPx: Number(record.blurredPx) || 0,
                         cropState,
                         width: Number(record.width) || 0,
                         height: Number(record.height) || 0,
@@ -1187,9 +1189,9 @@
                 const img = new Image();
                 img.onload = () => {
                     try {
-                        const iw = img.naturalWidth || img.width || 360;
-                        const ih = img.naturalHeight || img.height || 640;
-                        const targetW = Math.min(360, Math.max(120, iw));
+                        const iw = img.naturalWidth || img.width || 240;
+                        const ih = img.naturalHeight || img.height || 426;
+                        const targetW = Math.min(240, Math.max(110, iw));
                         const targetH = Math.max(80, Math.round((ih / iw) * targetW));
                         const canvas = document.createElement('canvas');
                         canvas.width = targetW;
@@ -1250,6 +1252,21 @@
                 return;
             }
 
+            // Si IndexedDB ya guarda la versión pre-desenfocada para este blur, usarla en 0ms sin CPU
+            if (
+                displayUrl &&
+                this._customPhotoRecord &&
+                this._customPhotoRecord.blurredDataUrl &&
+                Number(this._customPhotoRecord.blurredPx) === blur &&
+                (this._customPhotoRecord.croppedDataUrl === displayUrl || this._customPhotoRecord.dataUrl === displayUrl)
+            ) {
+                if (cacheKey) this._blurCache.set(cacheKey, this._customPhotoRecord.blurredDataUrl);
+                this.photoEl.style.backgroundImage = `url("${this._customPhotoRecord.blurredDataUrl}")`;
+                this.photoEl.style.filter = 'none';
+                this.photoEl.dataset.preblurred = 'true';
+                return;
+            }
+
             // Vista previa inmediata mientras se genera la versión pre-desenfocada
             if (!reduced) {
                 this.photoEl.style.filter = `blur(${blur}px)`;
@@ -1266,6 +1283,14 @@
                         this.photoEl.style.backgroundImage = `url("${blurredUrl}")`;
                         this.photoEl.style.filter = 'none';
                         this.photoEl.dataset.preblurred = 'true';
+                        if (this._customPhotoRecord && (this._customPhotoRecord.croppedDataUrl === displayUrl || this._customPhotoRecord.dataUrl === displayUrl)) {
+                            const updatedRec = Object.assign({}, this._customPhotoRecord, {
+                                blurredDataUrl: blurredUrl,
+                                blurredPx: blur
+                            });
+                            this._customPhotoRecord = updatedRec;
+                            this.saveCustomPhotoRecord(updatedRec).catch(() => {});
+                        }
                     }
                 }).catch(() => {});
             };
@@ -1284,6 +1309,13 @@
             const blur = Storage?.getBackgroundBlur?.() ?? 0;
             const scrim = Storage?.getBackgroundScrim?.() ?? 35;
             const displayUrl = record.croppedDataUrl || record.dataUrl;
+            const renderKey = `${displayUrl ? displayUrl.length : 0}_${blur}_${scrim}_${focal.x}_${focal.y}`;
+
+            if (this._lastAppliedPhotoRenderKey === renderKey && !this.photoEl.classList.contains('hidden') && this.photoEl.style.backgroundImage) {
+                this._syncAnimationState('custom_photo');
+                return;
+            }
+            this._lastAppliedPhotoRenderKey = renderKey;
 
             this.gradientEl.style.backgroundImage = '';
             this.photoEl.style.backgroundImage = `url("${displayUrl}")`;
@@ -1332,7 +1364,8 @@
                     console.warn('[Backgrounds] Fallback a predeterminado desde Mi foto:', err);
                     Storage?.setBackgroundPreset?.('default');
                     this._customPhotoRecord = null;
-                    this.photoEl.classList.add('hidden');
+                    this._lastAppliedPhotoRenderKey = '';
+            this.photoEl.classList.add('hidden');
                     this.photoEl.style.backgroundImage = '';
                     this.scrimEl.classList.add('hidden');
                     this.scrimEl.style.backgroundColor = '';
@@ -1345,6 +1378,7 @@
                 }
             }
 
+            this._lastAppliedPhotoRenderKey = '';
             this.photoEl.classList.add('hidden');
             this.photoEl.style.backgroundImage = '';
             this.scrimEl.classList.add('hidden');

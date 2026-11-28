@@ -44,6 +44,7 @@ public class NotificationHelper {
     private static final String KEY_IDS = "alarm_ids";
     private static final String PREFS_NOTIF = "organizador_notif_prefs";
     private static final String KEY_SOUND_MODE = "sound_mode";
+    private static volatile boolean channelsEnsured = false;
 
     public static final String EXTRA_ID = "notif_id";
     public static final String EXTRA_TITLE = "notif_title";
@@ -98,7 +99,7 @@ public class NotificationHelper {
     }
 
     public static void ensureChannel(Context context) {
-        if (context == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        if (context == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O || channelsEnsured) return;
         NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
 
@@ -133,6 +134,7 @@ public class NotificationHelper {
         createChannelIfMissing(nm, CHANNEL_SILENT_ID, "Recordatorios Silenciosos",
                 "Avisos visuales discretos sin sonido.",
                 NotificationManager.IMPORTANCE_DEFAULT, null, null, false);
+        channelsEnsured = true;
     }
 
     private static void createChannelIfMissing(

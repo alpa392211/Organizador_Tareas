@@ -1,17 +1,17 @@
 {
-  "versionCode": 173,
-  "versionName": "1.7.3",
-  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.3.apk",
-  "sha256": "d14258593411ef050f289510001c31b74f3b76a641f9c9eceffad71e904978d0",
-  "sizeBytes": 4663238,
+  "versionCode": 174,
+  "versionName": "1.7.4",
+  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.4.apk",
+  "sha256": "a58b9bba11e6659672e5ba8db39023850e8eca24d4fa65a4c76315fec814d127",
+  "sizeBytes": 4664186,
   "releaseDate": "2026-11-28",
   "forceUpdate": false,
   "changelog": [
-    "Nuevo ícono oficial adaptativo en Android y PWA en todas las densidades",
-    "Optimización móvil profunda (60 FPS): desactivación de readbacks SVG en Android WebView, render diferido de vistas ocultas, caché de foto de perfil y cero FBOs offscreen sin reducir ninguna función",
-    "Cambio de tema Claro ↔ Oscuro ultra fluido con barrido GPU (transform translate3d) y cascada ligera bloque por bloque sin tormenta de repaints",
-    "Guía de bienvenida Spotlight corregida: encuadre exacto de la cabecera desde cualquier scroll y sin doble oscurecimiento del menú lateral",
-    "Desenfoque real al seleccionar tarjetas (pulsación larga) en APK Android y tarjetas nítidas sin transparencia lavada",
-    "Mayor seguridad en Android: depuración WebView desactivada en producción y eliminación de permisos innecesarios que activaban alertas de Google Play Protect"
+    "Optimización extrema para Android y cero congelamientos al reabrir: ciclo de vida WebView completo (onResume/onPause/onDestroy + RendererPriority), puente nativo asíncrono con ExecutorService, canales de notificación cacheados y caché persistente de fondo desenfocado en IndexedDB",
+    "Controles deslizables convertidos a Acrílico Difuminado GPU puro: botones siempre visibles y nítidos encima, indicador más transparente mientras se desliza y textura acrílica al colocarse",
+    "Cambio de tema Claro ↔ Oscuro 100% GPU (translate3d + cascada compositor sin repaints de color/borde ni blurs en barras durante el barrido)",
+    "Menú de Configuración unificado en 5 secciones claras conservando todas las funciones",
+    "Botones de la guía de bienvenida más animados con transiciones direccionales al presionar Siguiente o Anterior",
+    "Vista de Materias y Horarios con límite implícito sin mostrar '/16' al usuario"
   ]
 }

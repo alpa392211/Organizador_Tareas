@@ -852,28 +852,22 @@ html.dark[class*="theme-"] .nav-sliding-indicator {
     --lgx-tint: var(--theme-lg-tint, 51, 65, 85);
 }
 
-/* Reducción de brillo en las píldoras deslizantes Liquid Glass (mantiene refracción real) */
+/* Acabado acrílico limpio en las píldoras deslizantes (reposo sólido-translúcido, transparente al moverse) */
 html .segmented-glass-indicator,
 html .nav-sliding-indicator,
 html .chip-glass-indicator {
-    background:
-        radial-gradient(120% 140% at 18% 0%, rgba(255, 255, 255, var(--lgx-glare-a, 0.15)) 0%, rgba(255, 255, 255, 0) 52%),
-        linear-gradient(165deg, rgba(var(--lgx-tint), calc(var(--lgx-fill-a) + 0.06)) 0%, rgba(var(--lgx-tint), var(--lgx-fill-a)) 50%, rgba(var(--lgx-tint), calc(var(--lgx-fill-a) + 0.04)) 100%) !important;
+    background: linear-gradient(165deg, rgba(var(--lgx-tint), calc(var(--lgx-fill-a) + 0.06)) 0%, rgba(var(--lgx-tint), var(--lgx-fill-a)) 100%) !important;
     box-shadow:
-        inset 1px 1px 0.5px -0.5px var(--lgx-inset-hi),
-        inset -1px -1px 0.5px -0.5px var(--lgx-inset-lo),
-        inset 0 0 10px 1px var(--lgx-inner-glow),
-        0 8px 18px -8px rgba(var(--lgx-shadow), 0.38),
-        0 2px 5px rgba(var(--lgx-shadow), 0.14) !important;
+        inset 0 1px 0 var(--lgx-inset-hi),
+        0 6px 14px -6px rgba(var(--lgx-shadow), 0.28),
+        0 1px 4px rgba(var(--lgx-shadow), 0.10) !important;
 }
 
 html:not(.dark) .segmented-glass-indicator,
 html:not(.dark) .chip-glass-indicator {
     box-shadow:
-        inset 1px 1px 0.5px -0.5px var(--lgx-inset-hi),
-        inset -1px -1px 0.5px -0.5px var(--lgx-inset-lo),
-        inset 0 0 10px 1px rgba(255, 255, 255, 0.24),
-        0 4px 12px -4px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 var(--lgx-inset-hi),
+        0 4px 10px -4px rgba(15, 23, 42, 0.14),
         0 1px 3px rgba(15, 23, 42, 0.08) !important;
 }
 
@@ -883,23 +877,26 @@ html .chip-glass-indicator::after {
     opacity: var(--lgx-sheen-op, 0.20) !important;
 }
 
+html .segmented-glass-indicator.is-animating,
+html .nav-sliding-indicator.is-animating,
+html .chip-glass-indicator.is-animating,
+html .segmented-glass-indicator.is-dragging,
+html .nav-sliding-indicator.is-dragging,
+html .chip-glass-indicator.is-dragging {
+    opacity: 0.56 !important;
+}
+
 /* Reducción de brillo en el thumb de los interruptores */
 html .app-switch-thumb[data-lg-surface] {
-    background-color: rgba(255, 255, 255, 0.22) !important;
-    background-image: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 64%) !important;
-    box-shadow:
-        inset 1px 1px 0.5px rgba(255, 255, 255, 0.50),
-        inset -1px -1px 0.5px rgba(255, 255, 255, 0.22),
-        0 2px 5px rgba(var(--lgx-shadow), 0.26) !important;
+    background-color: rgba(255, 255, 255, 0.34) !important;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.14) 100%) !important;
+    box-shadow: 0 2px 5px rgba(var(--lgx-shadow), 0.24) !important;
 }
 
 html.dark .app-switch-thumb[data-lg-surface] {
-    background-color: rgba(226, 232, 240, 0.28) !important;
-    background-image: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.34) 0%, rgba(148, 163, 184, 0.08) 64%) !important;
-    box-shadow:
-        inset 1px 1px 0.5px rgba(255, 255, 255, 0.32),
-        inset -1px -1px 0.5px rgba(255, 255, 255, 0.14),
-        0 2px 5px rgba(2, 6, 23, 0.42) !important;
+    background-color: rgba(226, 232, 240, 0.30) !important;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(148, 163, 184, 0.10) 100%) !important;
+    box-shadow: 0 2px 5px rgba(2, 6, 23, 0.40) !important;
 }
 
 /* ---------------------------------------------------------------------------

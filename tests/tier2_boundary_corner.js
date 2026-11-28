@@ -10,16 +10,16 @@ const APP_PKG_VERSION = require('../package.json').version;
 
 const tests = [
     // =========================================================================
-    // F01: Version Bump 1.7.3 & Scoped Changelog (Boundary & Corner)
+    // F01: Version Bump 1.7.4 & Scoped Changelog (Boundary & Corner)
     // =========================================================================
     {
         id: 'T2_F01_01_semver_strict_pattern',
         feature: 'F01',
-        name: 'package.json version matches strict semver 1.7.3',
+        name: 'package.json version matches strict semver 1.7.4',
         run: async (page, helpers) => {
             const pkgPath = path.join(helpers.PROJECT_ROOT, 'package.json');
             const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-            helpers.assertEqual(pkg.version, '1.7.3', 'package.json version must be 1.7.3');
+            helpers.assertEqual(pkg.version, '1.7.4', 'package.json version must be 1.7.4');
         }
     },
     {
@@ -31,7 +31,7 @@ const tests = [
                 localStorage.setItem('org_escolar_last_version', '');
             });
             const fallback = await page.evaluate(() => {
-                return window.StorageModule?.getLastSeenVersion?.() || '1.7.3';
+                return window.StorageModule?.getLastSeenVersion?.() || '1.7.4';
             });
             helpers.assert(typeof fallback === 'string' && fallback.length > 0, 'Fallback version must be a non-empty string');
         }
@@ -39,14 +39,14 @@ const tests = [
     {
         id: 'T2_F01_03_changelog_modal_dismiss_records_version',
         feature: 'F01',
-        name: 'Dismissing changelog modal records target 1.7.3 version in LocalStorage',
+        name: 'Dismissing changelog modal records target 1.7.4 version in LocalStorage',
         run: async (page, helpers) => {
             await page.evaluate(() => {
                 window.OrganizadorApp?.openChangelogModal?.();
                 document.getElementById('changelog-confirm-btn')?.click();
             });
             const saved = await page.evaluate(() => localStorage.getItem('org_escolar_last_version'));
-            helpers.assertEqual(saved, '1.7.3', 'LocalStorage must record version 1.7.3');
+            helpers.assertEqual(saved, '1.7.4', 'LocalStorage must record version 1.7.4');
         }
     },
     {
@@ -2617,7 +2617,7 @@ const tests = [
                     }
                     const exported = window.StorageModule?.exportJson?.() || '';
 
-                    // Test blur & scrim UI sliders (Horizontal/Vertical focal sliders intentionally removed in v1.7.3)
+                    // Test blur & scrim UI sliders (Horizontal/Vertical focal sliders intentionally removed in v1.7.4)
                     const setSlider = (id, val) => {
                         const el = document.getElementById(id);
                         if (!el) return;
@@ -3161,7 +3161,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3249,7 +3249,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3292,7 +3292,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3334,7 +3334,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3365,7 +3365,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -5764,7 +5764,7 @@ const tests = [
             await page.evaluate(() => {
                 localStorage.setItem('org_escolar_onboarding_completed_v1', 'true');
                 localStorage.setItem('org_escolar_cycle_configured_v1', 'true');
-                localStorage.setItem('org_escolar_last_version', '1.7.3');
+                localStorage.setItem('org_escolar_last_version', '1.7.4');
                 window.StorageModule?.saveSubjects?.([
                     { id: 'sub_sel_1', name: 'Matemáticas', color: '#4f46e5' }
                 ]);
@@ -5998,7 +5998,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6048,7 +6048,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6111,7 +6111,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6212,7 +6212,7 @@ const tests = [
         }
     },
     // =========================================================================
-    // F33: v1.7.3 Regressions (Drag commit, Nav no-drag, Light clarity, Drawer, Accordion framing, Tour tone, Blur wave)
+    // F33: v1.7.4 Regressions (Drag commit, Nav no-drag, Light clarity, Drawer, Accordion framing, Tour tone, Blur wave)
     // =========================================================================
     {
         id: 'T2_F33_01_v171_drag_nav_light_drawer_settings_tour_theme_perf',
@@ -6225,7 +6225,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
                 window.StorageModule?.unlockCode?.('APOLLO11');
@@ -6399,7 +6399,7 @@ const tests = [
         }
     },
     // =========================================================================
-    // F34: v1.7.3 Regressions (Liquid Glass suave translucency, Sidebar blur, Calendar perf & Tablet split)
+    // F34: v1.7.4 Regressions (Liquid Glass suave translucency, Sidebar blur, Calendar perf & Tablet split)
     // =========================================================================
     {
         id: 'T2_F34_01_v172_glass_suave_sidebar_blur_calendar_perf_tablet',
@@ -6412,7 +6412,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6482,7 +6482,7 @@ const tests = [
         }
     },
     // =========================================================================
-    // F35: v1.7.3 Regressions (Tour scrolled header framing, Android long-press blur, GPU sweep, Play Protect hardening)
+    // F35: v1.7.4 Regressions (Tour scrolled header framing, Android long-press blur, GPU sweep, Play Protect hardening)
     // =========================================================================
     {
         id: 'T2_F35_01_v173_tour_header_longpress_blur_gpu_sweep_play_protect',
@@ -6508,7 +6508,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
                 window.StorageModule?.addSubject?.({ name: 'Cibernetica 1', color: '#4f46e5', days: ['lun', 'vie'], startTime: '09:00', endTime: '11:00' });
@@ -6578,6 +6578,126 @@ const tests = [
             helpers.assertIncludes(res.bdBlur, 'blur', `Android APK long-press backdrop must apply blur (got "${res.bdBlur}")`);
             helpers.assertTrue(res.cloneBg.includes('0.97') || res.cloneBg.includes('0.96') || res.cloneBg.startsWith('rgb('), `Elevated long-press card clone must stay crisp and opaque (got "${res.cloneBg}")`);
             helpers.assertTrue(res.hasSweepNew && res.willChange.includes('transform') && res.sweepCleaned, `Theme sweep must animate GPU transform and clean up cleanly (willChange="${res.willChange}")`);
+        }
+    },
+    // =========================================================================
+    // F36: v1.7.4 Regressions (Acrylic controls, 5 unified Settings accordions, Animated Tour nav, Implicit 16 limit, Android IPC/Lifecycle)
+    // =========================================================================
+    {
+        id: 'T2_F36_01_v174_acrylic_settings_unified_tour_anim_subjects_no16_android_perf',
+        feature: 'F36',
+        name: 'Verify acrylic frosted controls with buttons always above indicator, 5 unified Settings accordions, animated Tour forward/backward transitions, hidden 16 limit with implicit guard, and Android async IPC/WebView lifecycle',
+        run: async (page, helpers) => {
+            const fs = require('fs');
+            const path = require('path');
+            const rootDir = path.resolve(__dirname, '..');
+
+            // 1. Static Android lifecycle & async IPC verification
+            const bridgeJava = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'java', 'com', 'organizador', 'escolar', 'widgets', 'WidgetJsBridge.java'), 'utf8');
+            const mainJava = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'java', 'com', 'organizador', 'escolar', 'MainActivity.java'), 'utf8');
+            const notifJava = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'java', 'com', 'organizador', 'escolar', 'notifications', 'NotificationHelper.java'), 'utf8');
+
+            helpers.assertTrue(bridgeJava.includes('ExecutorService') && bridgeJava.includes('BRIDGE_IO.execute'), 'WidgetJsBridge must offload blocking Binder/disk IPC to ExecutorService');
+            helpers.assertTrue(mainJava.includes('webView.onResume()') && mainJava.includes('webView.destroy()'), 'MainActivity must implement full WebView onResume/onDestroy lifecycle hooks');
+            helpers.assertTrue(notifJava.includes('channelsEnsured'), 'NotificationHelper must cache channel creation with channelsEnsured');
+
+            // 2. Runtime verification
+            await helpers.resetPageState(page);
+            await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+            await page.evaluate(() => {
+                localStorage.setItem('org_escolar_initialized_v3', 'true');
+                window.StorageModule?.setOnboardingCompleted?.(true);
+                window.StorageModule?.setCycleConfigured?.(true);
+                window.StorageModule?.setLastSeenVersion?.('1.7.4');
+                window.StorageModule?.setTourCompleted?.(true);
+                window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
+            });
+            await page.reload({ waitUntil: 'load' });
+            await new Promise(r => setTimeout(r, 150));
+
+            const res = await page.evaluate(async () => {
+                // A. Subjects: no visible "16" or "/16", but implicit limit 16 still enforced
+                window.OrganizadorApp?.switchView?.('subjects');
+                const badgeText = document.getElementById('subjects-count-badge')?.textContent?.trim() || '';
+                const subDesc = document.querySelector('#view-subjects p')?.textContent || '';
+                const chipText = document.getElementById('subjects-bottom-counter-chip')?.textContent?.trim() || '';
+                const maxImpl = window.StorageModule?.MAX_SUBJECTS;
+                for (let i = 0; i < 16; i++) {
+                    window.StorageModule?.addSubject?.({ name: `Materia ${i + 1}`, color: '#4f46e5', days: ['lun'] });
+                }
+                let blockedAt17 = false;
+                try {
+                    window.StorageModule?.addSubject?.({ name: 'Materia 17', color: '#4f46e5', days: ['lun'] });
+                } catch (_) {
+                    blockedAt17 = true;
+                }
+                window.SubjectsModule?.render?.();
+                const badgeFull = document.getElementById('subjects-count-badge')?.textContent?.trim() || '';
+
+                // B. Unified Settings: 5 accordions preserving all controls
+                window.OrganizadorApp?.switchView?.('settings');
+                const accCount = document.querySelectorAll('#view-settings .settings-accordion-header').length;
+                const hasUnifiedControls = Boolean(
+                    document.getElementById('settings-acc-background') &&
+                    document.getElementById('settings-notif-sound-track') &&
+                    document.getElementById('settings-haptics-toggle') &&
+                    document.getElementById('settings-longpress-btn') &&
+                    document.getElementById('settings-archive-purge-toggle') &&
+                    document.getElementById('settings-cycle-form') &&
+                    document.getElementById('settings-export-btn')
+                );
+
+                // C. Acrylic controls: buttons stay z-index >= 3 above indicator (z-index: 1), refractionActive === false
+                const tasksTrack = document.querySelector('#view-tasks .segmented-control-track');
+                window.OrganizadorApp?.switchView?.('tasks');
+                tasksTrack?.classList.add('is-animating-track');
+                const btnDuringAnim = tasksTrack?.querySelector('button');
+                const indDuringAnim = tasksTrack?.querySelector('.segmented-glass-indicator');
+                indDuringAnim?.classList.add('is-animating');
+                const btnZDuringAnim = btnDuringAnim ? parseInt(getComputedStyle(btnDuringAnim).zIndex || '0', 10) : 0;
+                const indZ = indDuringAnim ? parseInt(getComputedStyle(indDuringAnim).zIndex || '0', 10) : 99;
+                const indOpDuringAnim = indDuringAnim ? parseFloat(getComputedStyle(indDuringAnim).opacity || '1') : 1;
+                indDuringAnim?.classList.remove('is-animating');
+                tasksTrack?.classList.remove('is-animating-track');
+                const lgCaps = window.LiquidGlassModule?.getCapabilities?.();
+
+                // D. Tour directional transitions + animated arrow buttons
+                const Tour = window.TourModule;
+                Tour.start({ force: true, startIndex: 0 });
+                Tour.next();
+                const hasForwardClass = document.querySelector('#wt-dialog-card .wt-card-body')?.classList.contains('is-step-forward') === true;
+                const hasArrows = Boolean(document.querySelector('#wt-prev-btn .wt-arrow-prev') && document.querySelector('#wt-next-btn .wt-arrow-next'));
+                Tour.prev();
+                const hasBackwardClass = document.querySelector('#wt-dialog-card .wt-card-body')?.classList.contains('is-step-backward') === true;
+                Tour.close(true);
+
+                return {
+                    badgeHasNo16: !badgeText.includes('/16') && !badgeFull.includes('/16') && !subDesc.includes('16') && !chipText.includes('/16'),
+                    maxImpl,
+                    blockedAt17,
+                    accCount,
+                    hasUnifiedControls,
+                    btnZDuringAnim,
+                    indZ,
+                    indOpDuringAnim,
+                    refractionOff: lgCaps && lgCaps.refractionActive === false,
+                    hasForwardClass,
+                    hasBackwardClass,
+                    hasArrows
+                };
+            });
+
+            await page.setViewport({ width: 1280, height: 800, isMobile: false, hasTouch: false });
+            await helpers.resetPageState(page);
+
+            helpers.assertTrue(res.badgeHasNo16, 'Subjects UI must not display explicit "/16" or "16" limit to user');
+            helpers.assertTrue(res.maxImpl === 16 && res.blockedAt17, 'Implicit 16-subject storage limit must remain enforced');
+            helpers.assertEqual(res.accCount, 5, 'Settings must be unified into 5 clear accordion sections');
+            helpers.assertTrue(res.hasUnifiedControls, 'All Settings controls must remain intact inside unified accordions');
+            helpers.assertTrue(res.btnZDuringAnim >= 3 && res.indZ < res.btnZDuringAnim, `Acrylic buttons must stay visible above indicator (btnZ=${res.btnZDuringAnim}, indZ=${res.indZ})`);
+            helpers.assertTrue(res.indOpDuringAnim < 0.85, `Acrylic indicator must turn more translucent while sliding (opacity=${res.indOpDuringAnim})`);
+            helpers.assertTrue(res.refractionOff, 'Default glass mode must use GPU acrylic without heavy SVG refraction');
+            helpers.assertTrue(res.hasArrows && res.hasForwardClass && res.hasBackwardClass, 'Tour must show animated arrow buttons and apply directional forward/backward transitions');
         }
     }
 ];

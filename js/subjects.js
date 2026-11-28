@@ -159,17 +159,17 @@ window.SubjectsModule = (() => {
             || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
         if (counterChip) {
-            counterChip.textContent = `${subjectsCount}/${maxSubjects}`;
+            counterChip.textContent = `${subjectsCount}`;
         }
         if (subtitle) {
             subtitle.textContent = subjectsCount >= maxSubjects
-                ? `Límite de ${maxSubjects} materias alcanzado`
+                ? 'Límite de materias alcanzado'
                 : 'Toca para desplegar el botón de nueva materia';
         }
         if (helperText) {
             helperText.textContent = subjectsCount >= maxSubjects
-                ? `Alcanzaste el límite máximo de ${maxSubjects} materias. Elimina alguna para agregar otra.`
-                : `Tienes ${subjectsCount} materias registradas. Añade nuevas asignaturas desde aquí (máximo ${maxSubjects}).`;
+                ? 'Alcanzaste el límite de materias permitidas. Elimina alguna para agregar otra.'
+                : `Tienes ${subjectsCount} materias registradas. Añade nuevas asignaturas desde aquí.`;
         }
 
         syncQuickPlacementButtons(useBottomDrawer);
@@ -339,7 +339,7 @@ window.SubjectsModule = (() => {
         const Storage = window.StorageModule;
         const subjects = Storage.getSubjects();
         if (subjects.length >= Storage.MAX_SUBJECTS) {
-            window.showNotification?.(`Has alcanzado el límite máximo de ${Storage.MAX_SUBJECTS} materias. Elimina una si deseas registrar otra.`, 'warning');
+            window.showNotification?.('Has alcanzado el límite de materias permitidas. Elimina una si deseas registrar otra.', 'warning');
             return;
         }
 
@@ -538,9 +538,9 @@ window.SubjectsModule = (() => {
         const subjects = Storage.getSubjects();
         const tasks = Storage.getTasks();
 
-        // Actualizar contador visual de materias (1 a 16)
+        // Actualizar contador visual de materias (el límite queda implícito)
         if (countBadge) {
-            countBadge.textContent = `${subjects.length}/${Storage.MAX_SUBJECTS}`;
+            countBadge.textContent = `${subjects.length}`;
             if (subjects.length >= Storage.MAX_SUBJECTS) {
                 countBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 border border-amber-500/20';
             } else {
@@ -548,12 +548,12 @@ window.SubjectsModule = (() => {
             }
         }
 
-        // Estado del botón añadir si se alcanzó el límite
+        // Estado del botón añadir si se alcanzó el límite implícito
         if (addBtn) {
             if (subjects.length >= Storage.MAX_SUBJECTS) {
                 addBtn.disabled = true;
                 addBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                addBtn.title = `Límite máximo de ${Storage.MAX_SUBJECTS} materias alcanzado`;
+                addBtn.title = 'Límite de materias alcanzado';
             } else {
                 addBtn.disabled = false;
                 addBtn.classList.remove('opacity-50', 'cursor-not-allowed');

@@ -10,6 +10,9 @@ import androidx.core.content.ContextCompat;
 
 import com.organizador.escolar.notifications.NotificationHelper;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 /**
  * Interfaz JavaScript nativa unificada para el WebView Android:
  * - Sincronización de Widgets
@@ -34,6 +37,12 @@ public class WidgetJsBridge {
         void openInstallPermissionSettings();
     }
 
+    private static final ExecutorService BRIDGE_IO = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "org-bridge-io");
+        t.setDaemon(true);
+        return t;
+    });
+
     private final Context context;
     private final NativeHostActions hostActions;
 
@@ -45,8 +54,10 @@ public class WidgetJsBridge {
     @JavascriptInterface
     public void updateWidgets(String jsonPayload) {
         if (jsonPayload != null && !jsonPayload.isEmpty()) {
-            WidgetDataSync.savePayload(context, jsonPayload);
-            WidgetDataSync.updateAllWidgets(context);
+            BRIDGE_IO.execute(() -> {
+                WidgetDataSync.savePayload(context, jsonPayload);
+                WidgetDataSync.updateAllWidgets(context);
+            });
         }
     }
 
@@ -103,22 +114,22 @@ public class WidgetJsBridge {
 
     @JavascriptInterface
     public void scheduleNativeNotification(int id, String title, String body, long triggerAtMs, String action) {
-        NotificationHelper.scheduleNotification(context, id, title, body, triggerAtMs, action);
+        BRIDGE_IO.execute(() -> NotificationHelper.scheduleNotification(context, id, title, body, triggerAtMs, action));
     }
 
     @JavascriptInterface
     public void cancelNativeNotification(int id) {
-        NotificationHelper.cancelNotification(context, id);
+        BRIDGE_IO.execute(() -> NotificationHelper.cancelNotification(context, id));
     }
 
     @JavascriptInterface
     public void cancelAllNativeNotifications() {
-        NotificationHelper.cancelAll(context);
+        BRIDGE_IO.execute(() -> NotificationHelper.cancelAll(context));
     }
 
     @JavascriptInterface
     public void setNotificationSoundMode(String mode) {
-        NotificationHelper.setSoundMode(context, mode);
+        BRIDGE_IO.execute(() -> NotificationHelper.setSoundMode(context, mode));
     }
 
     @JavascriptInterface

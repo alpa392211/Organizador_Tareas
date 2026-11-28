@@ -37,12 +37,12 @@ public class AppUpdateManager {
             PackageInfo pi = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
             long code = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) ? pi.getLongVersionCode() : pi.versionCode;
             out.put("versionCode", code);
-            out.put("versionName", pi.versionName != null ? pi.versionName : "1.7.3");
+            out.put("versionName", pi.versionName != null ? pi.versionName : "1.7.4");
             out.put("canRequestPackageInstalls", true);
         } catch (Exception e) {
             try {
-                out.put("versionCode", 173);
-                out.put("versionName", "1.7.3");
+                out.put("versionCode", 174);
+                out.put("versionName", "1.7.4");
                 out.put("canRequestPackageInstalls", true);
             } catch (Exception ignored) {}
         }
@@ -72,11 +72,11 @@ public class AppUpdateManager {
                 }
                 JSONObject remote = new JSONObject(sb.toString());
                 JSONObject current = new JSONObject(getAppVersionInfoJson(activity));
-                long currentCode = current.optLong("versionCode", 173);
+                long currentCode = current.optLong("versionCode", 174);
                 long remoteCode = remote.optLong("versionCode", currentCode);
 
                 remote.put("currentVersionCode", currentCode);
-                remote.put("currentVersionName", current.optString("versionName", "1.7.3"));
+                remote.put("currentVersionName", current.optString("versionName", "1.7.4"));
                 remote.put("available", remoteCode > currentCode);
                 dispatchJs(activity, webView, "window.AppUpdater?.onNativeCheckResult?.(" + remote.toString() + ");");
             } catch (Exception e) {

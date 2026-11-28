@@ -618,7 +618,7 @@
                         }
 
                         const lastSeenVersion = Storage.getLastSeenVersion?.();
-                        if (lastSeenVersion !== '1.7.3') {
+                        if (lastSeenVersion !== '1.7.4') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this.openChangelogModal?.();
@@ -1192,17 +1192,14 @@
             };
 
             const applySecondaryWork = () => {
-                // Sincronizar color de barra de estado/navegación en APK Android
-                try {
-                    window.AndroidWidgetBridge?.setSystemBarsTheme?.(isDark);
-                } catch (_) {}
-
-                this.setupBottomActionButton();
                 const calModal = document.getElementById('calendar-modal');
                 if (calModal && !calModal.classList.contains('hidden') && window.CalendarModule?.render) {
                     window.CalendarModule.render();
                 }
-                window.BackgroundsModule?.applyBackground?.();
+                const bgPreset = window.BackgroundsModule?.resolveEffectiveBackgroundId?.();
+                if (bgPreset && bgPreset !== 'custom_photo') {
+                    window.BackgroundsModule?.applyBackground?.();
+                }
             };
 
             const applyCoreDom = (freezeAll = false, deferSecondary = false) => {
@@ -1222,6 +1219,10 @@
                     Storage.setTheme(effectiveTheme);
                 }
 
+                try {
+                    window.AndroidWidgetBridge?.setSystemBarsTheme?.(isDark);
+                } catch (_) {}
+
                 this.updateThemeUI(effectiveTheme, !Storage.getTheme());
 
                 if (!deferSecondary) {
@@ -1232,7 +1233,7 @@
             if (shouldAnimate) {
                 try {
                     cleanupThemeCascade();
-                    window.BackgroundsModule?.pauseTemporarily?.(420);
+                    window.BackgroundsModule?.pauseTemporarily?.(360);
 
                     // 1. Capturar el fondo anterior antes de cambiar de tema para hacer barrido GPU limpio
                     const bodyCs = window.getComputedStyle(document.body);
@@ -1241,7 +1242,7 @@
                     const oldBgColor = bodyCs.backgroundColor || (wasDark ? '#070b15' : '#e6ebf5');
                     const oldBgImage = bgCs ? bgCs.backgroundImage : 'none';
 
-                    // 2. Recolectar hasta 10 bloques visibles ordenados de arriba hacia abajo
+                    // 2. Recolectar hasta 8 bloques visibles ordenados de arriba hacia abajo
                     const vh = Math.max(360, window.innerHeight || 800);
                     const activeSection = document.querySelector('main section.view-transition:not(.hidden)');
                     const candidates = new Set();
@@ -1270,13 +1271,13 @@
                         visibleBlocks.push({ el, top: Math.max(0, rect.top) });
                     });
                     visibleBlocks.sort((a, b) => a.top - b.top);
-                    const cappedBlocks = visibleBlocks.slice(0, 10);
+                    const cappedBlocks = visibleBlocks.slice(0, 8);
 
-                    // 3. Asignar retardo progresivo rápido top-to-bottom (0ms -> ~140ms)
-                    const MAX_STAGGER_MS = 140;
+                    // 3. Asignar retardo progresivo rápido top-to-bottom (0ms -> ~110ms)
+                    const MAX_STAGGER_MS = 110;
                     cappedBlocks.forEach(({ el, top }, idx) => {
                         const yRatio = Math.min(1, Math.max(0, top / vh));
-                        const stepDelay = Math.min(MAX_STAGGER_MS, Math.round(yRatio * 120 + Math.min(idx, 5) * 4));
+                        const stepDelay = Math.min(MAX_STAGGER_MS, Math.round(yRatio * 95 + Math.min(idx, 4) * 4));
                         el.style.setProperty('--theme-cascade-delay', `${stepDelay}ms`);
                         el.classList.add('theme-cascade-block');
                     });
@@ -1323,10 +1324,10 @@
                         setTimeout(() => {
                             sweepHost.classList.add('is-done');
                             applySecondaryWork();
-                        }, 280),
+                        }, 245),
                         setTimeout(() => {
                             cleanupThemeCascade();
-                        }, 375)
+                        }, 335)
                     );
                     return;
                 } catch (_) {
@@ -2532,7 +2533,7 @@
                             clearTimeout(this._tourTimer);
                             this._tourTimer = null;
                             window.TourModule.start();
-                        } else if (lastSeenVersion !== '1.7.3') {
+                        } else if (lastSeenVersion !== '1.7.4') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this._changelogTimer = null;
@@ -2580,7 +2581,7 @@
                             clearTimeout(this._tourTimer);
                             this._tourTimer = null;
                             window.TourModule.start();
-                        } else if (lastSeenVersion !== '1.7.3') {
+                        } else if (lastSeenVersion !== '1.7.4') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this._changelogTimer = null;
@@ -3366,7 +3367,7 @@
                     modal.classList.remove('flex');
                     document.body.classList.remove('overflow-hidden');
                 }, 200);
-                window.StorageModule.setLastSeenVersion('1.7.3');
+                window.StorageModule.setLastSeenVersion('1.7.4');
                 this.initApkDownloadBanner?.();
             };
 

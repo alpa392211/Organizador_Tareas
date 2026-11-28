@@ -9,6 +9,7 @@ window.NotificationsModule = (() => {
     const NOTIFIED_CACHE_KEY = 'org_escolar_notified_cache';
     const subjectTimers = new Map();
     let checkIntervalId = null;
+    let initResyncTimerId = null;
     let visibilityListenerBound = false;
 
     function normalizeDayId(d) {
@@ -184,8 +185,16 @@ window.NotificationsModule = (() => {
             if (window.StorageModule?.isOnboardingCompleted?.()) {
                 await this.requestPermission();
             }
-            this.resyncAllScheduled();
-            this.startWatcher();
+            // Diferir el resync de alarmas para no bloquear el primer pintado al abrir/reabrir en celular
+            if (initResyncTimerId) {
+                clearTimeout(initResyncTimerId);
+                initResyncTimerId = null;
+            }
+            initResyncTimerId = setTimeout(() => {
+                initResyncTimerId = null;
+                this.resyncAllScheduled();
+                this.startWatcher();
+            }, 1500);
         },
 
         /**

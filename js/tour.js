@@ -285,9 +285,15 @@
                     <div id="wt-dots" class="wt-dots" role="tablist" aria-label="Pasos del recorrido"></div>
 
                     <div class="wt-actions-row">
-                        <button type="button" id="wt-prev-btn" class="wt-btn-secondary">Anterior</button>
+                        <button type="button" id="wt-prev-btn" class="wt-btn-secondary">
+                            <span class="wt-btn-arrow wt-arrow-prev" aria-hidden="true">←</span>
+                            <span>Anterior</span>
+                        </button>
                         <button type="button" id="wt-auto-btn" class="wt-btn-auto" aria-pressed="false">▶ Auto</button>
-                        <button type="button" id="wt-next-btn" class="wt-btn-primary">Siguiente</button>
+                        <button type="button" id="wt-next-btn" class="wt-btn-primary">
+                            <span id="wt-next-label">Siguiente</span>
+                            <span id="wt-next-arrow" class="wt-btn-arrow wt-arrow-next" aria-hidden="true">→</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -299,16 +305,26 @@
         spotlightEl = wrap.querySelector('.wt-spotlight');
         cardEl = wrap.querySelector('#wt-dialog-card');
 
-        wrap.querySelector('#wt-skip-btn').onclick = () => Tour.close(true);
-        wrap.querySelector('#wt-prev-btn').onclick = () => Tour.prev();
-        wrap.querySelector('#wt-next-btn').onclick = () => {
+        wrap.querySelector('#wt-skip-btn').onclick = (e) => {
+            pulseTourButton(e.currentTarget);
+            Tour.close(true);
+        };
+        wrap.querySelector('#wt-prev-btn').onclick = (e) => {
+            pulseTourButton(e.currentTarget);
+            Tour.prev();
+        };
+        wrap.querySelector('#wt-next-btn').onclick = (e) => {
+            pulseTourButton(e.currentTarget);
             if (currentIdx >= STEPS.length - 1) {
                 Tour.close(true);
             } else {
                 Tour.next();
             }
         };
-        wrap.querySelector('#wt-auto-btn').onclick = () => toggleAutoMode();
+        wrap.querySelector('#wt-auto-btn').onclick = (e) => {
+            pulseTourButton(e.currentTarget);
+            toggleAutoMode();
+        };
 
         // Tocar el cuadro de diálogo revela inmediatamente todas las líneas y chips
         const dialogueBox = wrap.querySelector('#wt-dialogue-box');
@@ -335,6 +351,13 @@
         }, { passive: true });
 
         return wrap;
+    }
+
+    function pulseTourButton(btn) {
+        if (!btn || isMotionReduced()) return;
+        btn.classList.remove('is-tapped');
+        void btn.offsetWidth;
+        btn.classList.add('is-tapped');
     }
 
     function updateAutoButtonUI() {
@@ -656,8 +679,10 @@
         });
     }
 
-    function renderStep(idx) {
+    function renderStep(idx, direction = null) {
+        const prevIdx = currentIdx;
         currentIdx = Math.max(0, Math.min(STEPS.length - 1, idx));
+        const dir = direction || (currentIdx < prevIdx ? 'backward' : 'forward');
         const step = STEPS[currentIdx];
         const wrap = ensureOverlayDOM();
 
@@ -700,21 +725,33 @@
 
         renderDialogueAndPills(step);
 
-        // Animación de entrada de tarjeta (@keyframes wtCardIn)
+        // Animación de entrada de tarjeta y transición direccional de contenido (Anterior ↔ Siguiente)
+        const cardBodyEl = wrap.querySelector('.wt-card-body');
         if (!isMotionReduced() && cardEl) {
             cardEl.classList.remove('is-entering');
             void cardEl.offsetWidth;
             cardEl.classList.add('is-entering');
+            if (cardBodyEl) {
+                cardBodyEl.classList.remove('is-step-forward', 'is-step-backward');
+                void cardBodyEl.offsetWidth;
+                cardBodyEl.classList.add(dir === 'backward' ? 'is-step-backward' : 'is-step-forward');
+            }
         }
 
         // Botones
         const prevBtn = wrap.querySelector('#wt-prev-btn');
         const nextBtn = wrap.querySelector('#wt-next-btn');
+        const nextLabel = wrap.querySelector('#wt-next-label');
+        const nextArrow = wrap.querySelector('#wt-next-arrow');
         if (prevBtn) {
             prevBtn.disabled = currentIdx === 0;
             prevBtn.classList.toggle('is-disabled', currentIdx === 0);
         }
-        if (nextBtn) {
+        if (nextLabel) {
+            const isLast = currentIdx === STEPS.length - 1;
+            nextLabel.textContent = isLast ? '¡Empezar!' : 'Siguiente';
+            if (nextArrow) nextArrow.textContent = isLast ? '✨' : '→';
+        } else if (nextBtn) {
             nextBtn.textContent = currentIdx === STEPS.length - 1 ? '¡Empezar!' : 'Siguiente';
         }
 
@@ -870,14 +907,14 @@
             if (currentIdx >= STEPS.length - 1) {
                 Tour.close(true);
             } else {
-                renderStep(currentIdx + 1);
+                renderStep(currentIdx + 1, 'forward');
             }
         },
 
         prev() {
             if (!Tour.isOpen() || currentIdx <= 0) return;
             window.HapticsModule?.light?.();
-            renderStep(currentIdx - 1);
+            renderStep(currentIdx - 1, 'backward');
         },
 
         goTo(index) {

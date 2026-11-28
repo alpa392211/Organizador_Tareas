@@ -82,7 +82,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        NotificationHelper.ensureChannel(this);
+        final android.content.Context appCtx = getApplicationContext();
+        new Thread(() -> NotificationHelper.ensureChannel(appCtx), "notif-channel-init").start();
 
         boolean isNight = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
@@ -147,6 +148,9 @@ public class MainActivity extends AppCompatActivity {
         boolean isDebuggable = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         WebView.setWebContentsDebuggingEnabled(isDebuggable);
         webView = new WebView(this);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
+        }
         webView.setBackgroundColor(barColor);
         webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -477,14 +481,41 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) {
+            webView.onResume();
+            webView.resumeTimers();
+        }
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
+        if (webView != null) {
+            webView.onPause();
+        }
         final android.content.Context appCtx = getApplicationContext();
         new Thread(() -> {
             try {
                 WidgetDataSync.updateAllWidgets(appCtx);
             } catch (Exception ignored) {}
         }, "widget-pause-sync").start();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (webView != null) {
+            if (rootContainer != null) {
+                rootContainer.removeView(webView);
+            }
+            webView.stopLoading();
+            webView.setWebChromeClient(null);
+            webView.setWebViewClient(new WebViewClient());
+            webView.destroy();
+            webView = null;
+        }
+        super.onDestroy();
     }
 
     private String extractWidgetAction(Intent intent) {
