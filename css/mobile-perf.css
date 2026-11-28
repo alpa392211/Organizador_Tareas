@@ -95,37 +95,97 @@ select,
     }
 }
 
-/* Optimización de overlays, tarjetas en scroll y hojas móviles en APK Android (60 FPS en Modo Alto y Medio) */
-html[data-platform="android-apk"] .app-modal-backdrop:not(#drawer-backdrop) {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+/* Optimización integral de overlays, tarjetas y superficies en APK Android (60 FPS + nitidez sin transparencia lavada) */
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .app-modal-backdrop {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) #card-dynamic-popup-backdrop {
+    backdrop-filter: blur(12px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+    background-color: rgba(10, 15, 32, 0.48) !important;
 }
 html[data-platform="android-apk"]:not([data-reduced-effects="true"]) #drawer-backdrop {
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
 }
 
-html[data-platform="android-apk"] header,
-html[data-platform="android-apk"] #bottom-nav[data-lg-surface="bar"] {
-    backdrop-filter: blur(12px) saturate(165%) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(165%) !important;
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) header,
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) #bottom-nav[data-lg-surface="bar"] {
+    backdrop-filter: blur(10px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
+}
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) header,
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) #bottom-nav[data-lg-surface="bar"] {
+    background: rgba(255, 255, 255, 0.86) !important;
+    border-color: rgba(255, 255, 255, 0.92) !important;
+}
+html[data-platform="android-apk"].dark:not([class*="theme-"]) header,
+html[data-platform="android-apk"].dark:not([class*="theme-"]) #bottom-nav[data-lg-surface="bar"] {
+    background: rgba(15, 23, 42, 0.84) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
+/* Superficies en scroll: sin backdrop-filter por tarjeta ni FBO mask-composite, pero con opacidad rica y nítida */
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .glass-panel,
 html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .subject-card,
 html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .task-card,
 html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .note-card,
 html[data-platform="android-apk"]:not([data-reduced-effects="true"]) #archive-items-grid > div {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    background-image: none !important;
+    box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) .glass-panel,
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) .subject-card,
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) .task-card,
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) .note-card,
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) #archive-items-grid > div {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    border-color: rgba(226, 232, 240, 0.92) !important;
+}
+html[data-platform="android-apk"].dark:not([class*="theme-"]) .glass-panel,
+html[data-platform="android-apk"].dark:not([class*="theme-"]) .subject-card,
+html[data-platform="android-apk"].dark:not([class*="theme-"]) .task-card,
+html[data-platform="android-apk"].dark:not([class*="theme-"]) .note-card,
+html[data-platform="android-apk"].dark:not([class*="theme-"]) #archive-items-grid > div {
+    background-color: rgba(16, 25, 46, 0.86) !important;
+    border-color: rgba(255, 255, 255, 0.13) !important;
+    box-shadow: 0 8px 22px -8px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .subject-card,
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .task-card,
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .note-card,
+html[data-platform="android-apk"]:not([data-reduced-effects="true"]) #archive-items-grid > div {
     content-visibility: auto;
-    contain-intrinsic-size: auto 116px;
+    contain-intrinsic-size: auto 124px;
 }
 
+/* Eliminar FBO offscreen de mask-composite: exclude en paneles y barras en APK Android */
+html[data-platform="android-apk"] .glass-panel::before,
+html[data-platform="android-apk"] header::before,
+html[data-platform="android-apk"] #bottom-nav::before {
+    display: none !important;
+}
 html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .subject-card::before,
-html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .task-card::before,
 html[data-platform="android-apk"]:not([data-reduced-effects="true"]) .note-card::before {
     -webkit-mask: none;
     mask: none;
+}
+
+/* Tarjeta elevada al seleccionar (long-press): siempre sólida y nítida sobre el fondo desenfocado */
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) .longpress-card-clone-elevated,
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) .longpress-card-clone-elevated.subject-card,
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) .longpress-card-clone-elevated.task-card,
+html[data-platform="android-apk"]:not(.dark):not([class*="theme-"]) .longpress-card-clone-elevated.note-card {
+    background-color: rgba(255, 255, 255, 0.97) !important;
+}
+html[data-platform="android-apk"].dark:not([class*="theme-"]) .longpress-card-clone-elevated,
+html[data-platform="android-apk"].dark:not([class*="theme-"]) .longpress-card-clone-elevated.subject-card,
+html[data-platform="android-apk"].dark:not([class*="theme-"]) .longpress-card-clone-elevated.task-card,
+html[data-platform="android-apk"].dark:not([class*="theme-"]) .longpress-card-clone-elevated.note-card {
+    background-color: rgba(19, 29, 54, 0.97) !important;
 }
 
 @media (max-width: 767px) {

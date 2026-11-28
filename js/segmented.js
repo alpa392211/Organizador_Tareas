@@ -537,11 +537,17 @@ window.SegmentedControl = (() => {
                 state.mutationObserver = mo;
             }
 
-            // ResizeObserver para recalcular cuando pasa de display:none -> visible o cambia tamaño
+            // ResizeObserver coalescido por rAF para evitar reflows síncronos en cascada
             if (typeof ResizeObserver !== 'undefined') {
+                let roRaf = 0;
                 const ro = new ResizeObserver(() => {
-                    if (state.isSyncing) return;
-                    syncTrack(track, { instant: true });
+                    if (state.isSyncing || roRaf || track.offsetParent === null) return;
+                    roRaf = requestAnimationFrame(() => {
+                        roRaf = 0;
+                        if (track.isConnected && track.offsetParent !== null) {
+                            syncTrack(track, { instant: true });
+                        }
+                    });
                 });
                 ro.observe(track);
                 getTrackButtons(track).forEach(btn => ro.observe(btn));
@@ -895,7 +901,7 @@ window.SegmentedControl = (() => {
         document.querySelectorAll(TRACK_SELECTOR).forEach(track => {
             if (!track._segmentedObserved) {
                 initTrack(track);
-            } else {
+            } else if (track.offsetParent !== null) {
                 syncTrack(track, options);
             }
         });

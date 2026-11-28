@@ -45,6 +45,17 @@ def main() -> None:
     base_icon = Image.open(SRC_ICON).convert('RGBA')
     maskable_icon = Image.open(SRC_MASKABLE if SRC_MASKABLE.exists() else SRC_ICON).convert('RGBA')
 
+    # Muestrear el color de fondo real en las esquinas del icono para un icono adaptativo sin costuras
+    bw, bh = base_icon.size
+    corners = [
+        base_icon.getpixel((2, 2))[:3],
+        base_icon.getpixel((max(0, bw - 3), 2))[:3],
+        base_icon.getpixel((2, max(0, bh - 3)))[:3],
+        base_icon.getpixel((max(0, bw - 3), max(0, bh - 3)))[:3],
+    ]
+    bg_rgb = tuple(round(sum(c[i] for c in corners) / 4) for i in range(3))
+    bg_hex = f'#{bg_rgb[0]:02X}{bg_rgb[1]:02X}{bg_rgb[2]:02X}'
+
     for density, px in DENSITIES.items():
         out_dir = RES_DIR / f'mipmap-{density}'
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -55,9 +66,9 @@ def main() -> None:
     for density, px in ADAPTIVE_DENSITIES.items():
         out_dir = RES_DIR / f'mipmap-{density}'
         out_dir.mkdir(parents=True, exist_ok=True)
-        canvas = Image.new('RGBA', (px, px), (0, 0, 0, 0))
+        canvas = Image.new('RGBA', (px, px), (bg_rgb[0], bg_rgb[1], bg_rgb[2], 255))
         inner = int(round(px * 0.72))
-        fg = maskable_icon.resize((inner, inner), Image.Resampling.LANCZOS)
+        fg = base_icon.resize((inner, inner), Image.Resampling.LANCZOS)
         offset = (px - inner) // 2
         canvas.paste(fg, (offset, offset), fg)
         canvas.save(out_dir / 'ic_launcher_foreground.png', format='PNG')
@@ -79,12 +90,12 @@ def main() -> None:
     (values_dir / 'ic_launcher_background.xml').write_text(
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<resources>\n'
-        '    <color name="ic_launcher_background">#140632</color>\n'
+        f'    <color name="ic_launcher_background">{bg_hex}</color>\n'
         '</resources>\n',
         encoding='utf-8',
     )
 
-    print(f'Iconos Android generados correctamente desde {SRC_ICON.name} en {RES_DIR}')
+    print(f'Iconos Android generados correctamente desde {SRC_ICON.name} ({bg_hex}) en {RES_DIR}')
 
 
 if __name__ == '__main__':

@@ -618,7 +618,7 @@
                         }
 
                         const lastSeenVersion = Storage.getLastSeenVersion?.();
-                        if (lastSeenVersion !== '1.7.2') {
+                        if (lastSeenVersion !== '1.7.3') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this.openChangelogModal?.();
@@ -653,14 +653,50 @@
             safeStep('refresh.renderDrawer', () => this.renderDrawer());
             safeStep('refresh.syncPeriodUI', () => this.syncPeriodUI());
             safeStep('refresh.settingsProfile', () => this.refreshSettingsProfileUI?.());
-            safeStep('refresh.subjects', () => window.SubjectsModule?.render?.());
-            safeStep('refresh.tasks', () => window.TasksModule?.render?.());
-            safeStep('refresh.notes', () => window.NotesModule?.render?.());
-            safeStep('refresh.archive', () => window.ArchiveModule?.render?.());
+
+            // Renderizado inmediato SOLO de la vista activa; vistas ocultas se actualizan en micro-idle
+            // o de forma instantánea al navegar hacia ellas (evita trabones al editar en celular)
+            const active = this.currentView || 'subjects';
+            const viewRenderers = {
+                subjects: () => window.SubjectsModule?.render?.(),
+                tasks: () => window.TasksModule?.render?.(),
+                notes: () => window.NotesModule?.render?.(),
+                archive: () => window.ArchiveModule?.render?.()
+            };
+            if (!this._dirtyViews) this._dirtyViews = new Set();
+
+            if (viewRenderers[active]) {
+                this._dirtyViews.delete(active);
+                safeStep(`refresh.${active}`, viewRenderers[active]);
+            }
+            Object.keys(viewRenderers).forEach(v => {
+                if (v !== active) this._dirtyViews.add(v);
+            });
+
+            clearTimeout(this._deferredRefreshTimer);
+            this._deferredRefreshTimer = setTimeout(() => {
+                this._deferredRefreshTimer = null;
+                if (!this._dirtyViews || this._dirtyViews.size === 0) return;
+                const pending = Array.from(this._dirtyViews);
+                this._dirtyViews.clear();
+                pending.forEach(v => {
+                    if (viewRenderers[v]) safeStep(`refresh.deferred.${v}`, viewRenderers[v]);
+                });
+            }, 60);
+
             safeStep('refresh.headerStats', () => this.updateHeaderStats());
             safeStep('refresh.cycleBadges', () => this.updateCycleBadges());
-            safeStep('refresh.storageMetrics', () => this.updateStorageMetrics());
-            safeStep('refresh.widgetSync', () => window.WidgetSyncModule?.sync?.());
+
+            if (active === 'settings') {
+                safeStep('refresh.storageMetrics', () => this.updateStorageMetrics());
+            }
+
+            // Debounce de sincronización JNI con Widgets Android para no bloquear toques consecutivos
+            clearTimeout(this._widgetSyncTimer);
+            this._widgetSyncTimer = setTimeout(() => {
+                this._widgetSyncTimer = null;
+                safeStep('refresh.widgetSync', () => window.WidgetSyncModule?.sync?.());
+            }, 120);
         }
 
         renderHeader() {
@@ -693,7 +729,8 @@
             }
 
             const logoContainer = document.getElementById('header-inst-logo');
-            if (logoContainer) {
+            if (logoContainer && this._lastHeaderPhotoKey !== userPhoto) {
+                this._lastHeaderPhotoKey = userPhoto;
                 if (userPhoto) {
                     logoContainer.innerHTML = `<img src="${userPhoto}" class="w-10 h-10 rounded-2xl object-cover border border-slate-200/60 dark:border-slate-700/60 shadow-xs" alt="Foto de perfil">`;
                 } else {
@@ -726,7 +763,8 @@
             }
 
             const drawerLogo = document.getElementById('drawer-inst-logo');
-            if (drawerLogo) {
+            if (drawerLogo && this._lastDrawerPhotoKey !== userPhoto) {
+                this._lastDrawerPhotoKey = userPhoto;
                 if (userPhoto) {
                     drawerLogo.innerHTML = `<img src="${userPhoto}" class="w-12 h-12 rounded-2xl object-cover border border-slate-200/60 dark:border-slate-700/60 shadow-sm" alt="Foto de perfil">`;
                 } else {
@@ -1153,7 +1191,21 @@
                 document.querySelectorAll('.theme-bg-sweep-host, .theme-blur-wave, .theme-wipe-fallback-curtain').forEach(el => el.remove());
             };
 
-            const applyCoreDom = (freezeAll = false) => {
+            const applySecondaryWork = () => {
+                // Sincronizar color de barra de estado/navegación en APK Android
+                try {
+                    window.AndroidWidgetBridge?.setSystemBarsTheme?.(isDark);
+                } catch (_) {}
+
+                this.setupBottomActionButton();
+                const calModal = document.getElementById('calendar-modal');
+                if (calModal && !calModal.classList.contains('hidden') && window.CalendarModule?.render) {
+                    window.CalendarModule.render();
+                }
+                window.BackgroundsModule?.applyBackground?.();
+            };
+
+            const applyCoreDom = (freezeAll = false, deferSecondary = false) => {
                 if (freezeAll && wasDark !== isDark) {
                     root.classList.add('theme-switching');
                     root.classList.toggle('dark', isDark);
@@ -1170,42 +1222,30 @@
                     Storage.setTheme(effectiveTheme);
                 }
 
-                // Sincronizar color de barra de estado/navegación en APK Android
-                try {
-                    window.AndroidWidgetBridge?.setSystemBarsTheme?.(isDark);
-                } catch (_) {}
-
                 this.updateThemeUI(effectiveTheme, !Storage.getTheme());
-                this.setupBottomActionButton();
-                const calModal = document.getElementById('calendar-modal');
-                if (calModal && !calModal.classList.contains('hidden') && window.CalendarModule?.render) {
-                    window.CalendarModule.render();
+
+                if (!deferSecondary) {
+                    applySecondaryWork();
                 }
-                window.BackgroundsModule?.applyBackground?.();
             };
 
             if (shouldAnimate) {
                 try {
                     cleanupThemeCascade();
-                    window.BackgroundsModule?.pauseTemporarily?.(520);
+                    window.BackgroundsModule?.pauseTemporarily?.(420);
 
-                    // 1. Capturar el fondo anterior antes de cambiar de tema para hacer barrido limpio
+                    // 1. Capturar el fondo anterior antes de cambiar de tema para hacer barrido GPU limpio
                     const bodyCs = window.getComputedStyle(document.body);
                     const bgEl = document.getElementById('app-background');
                     const bgCs = bgEl ? window.getComputedStyle(bgEl) : null;
                     const oldBgColor = bodyCs.backgroundColor || (wasDark ? '#070b15' : '#e6ebf5');
                     const oldBgImage = bgCs ? bgCs.backgroundImage : 'none';
 
-                    // 2. Recolectar bloques de información visibles en pantalla, ordenados de arriba hacia abajo
+                    // 2. Recolectar hasta 10 bloques visibles ordenados de arriba hacia abajo
                     const vh = Math.max(360, window.innerHeight || 800);
                     const activeSection = document.querySelector('main section.view-transition:not(.hidden)');
-                    const blockSelectors = [
-                        'header.liquid-glass-nav',
-                        '#bottom-nav',
-                        '#tablet-quick-rail'
-                    ];
                     const candidates = new Set();
-                    blockSelectors.forEach(sel => {
+                    ['header.liquid-glass-nav', '#bottom-nav', '#tablet-quick-rail'].forEach(sel => {
                         const node = document.querySelector(sel);
                         if (node) candidates.add(node);
                     });
@@ -1213,7 +1253,6 @@
                         activeSection.querySelectorAll(
                             '.glass-panel, .stagger-card, .subject-card, .task-card, .note-card, .settings-accordion-card, .cal-grid-card, #cal-view-day-details, #cal-view-cycle-banner, .segmented-control-track, .notes-segmented-control, #vault-card-container, #archive-empty-state'
                         ).forEach(el => {
-                            // Evitar anidar un bloque dentro de otro bloque salvo tarjetas dentro de contenedores no-bloque
                             if (el.offsetParent === null) return;
                             const parentBlock = el.parentElement?.closest('.glass-panel, .settings-accordion-card, .stagger-card');
                             if (parentBlock && parentBlock !== el) return;
@@ -1231,17 +1270,18 @@
                         visibleBlocks.push({ el, top: Math.max(0, rect.top) });
                     });
                     visibleBlocks.sort((a, b) => a.top - b.top);
+                    const cappedBlocks = visibleBlocks.slice(0, 10);
 
-                    // 3. Asignar retardo progresivo rápido de arriba hacia abajo (0ms -> ~210ms)
-                    const MAX_STAGGER_MS = 210;
-                    visibleBlocks.forEach(({ el, top }, idx) => {
+                    // 3. Asignar retardo progresivo rápido top-to-bottom (0ms -> ~140ms)
+                    const MAX_STAGGER_MS = 140;
+                    cappedBlocks.forEach(({ el, top }, idx) => {
                         const yRatio = Math.min(1, Math.max(0, top / vh));
-                        const stepDelay = Math.min(MAX_STAGGER_MS, Math.round(yRatio * 185 + Math.min(idx, 6) * 6));
+                        const stepDelay = Math.min(MAX_STAGGER_MS, Math.round(yRatio * 120 + Math.min(idx, 5) * 4));
                         el.style.setProperty('--theme-cascade-delay', `${stepDelay}ms`);
                         el.classList.add('theme-cascade-block');
                     });
 
-                    // 4. Montar capa de barrido SOLO para el fondo (z-index: 2, debajo del contenido en z-index: 10)
+                    // 4. Montar capa de barrido GPU-only (transform translate3d) SOLO para el fondo
                     const sweepHost = document.createElement('div');
                     sweepHost.className = `theme-bg-sweep-host ${isDark ? 'to-dark' : 'to-light'}`;
                     sweepHost.setAttribute('aria-hidden', 'true');
@@ -1260,13 +1300,12 @@
                     sweepHost.appendChild(newLayer);
                     document.body?.appendChild(sweepHost);
 
-                    // Activar transiciones progresivas en bloques y lanzar cambio de tema + barrido de fondo en sincronía
+                    // Activar cascada y disparar el cambio + barrido GPU en sincronía sin trabajos pesados en el frame
                     root.classList.add('theme-cascade-active');
                     void sweepHost.offsetHeight;
 
                     requestAnimationFrame(() => {
-                        applyCoreDom(false);
-                        // Copiar el nuevo fondo ambiental real al sweep para que el barrido sea idéntico al tema/fondo activo
+                        applyCoreDom(false, true);
                         try {
                             const nextBodyCs = window.getComputedStyle(document.body);
                             const nextBgCs = bgEl ? window.getComputedStyle(bgEl) : null;
@@ -1283,10 +1322,11 @@
                     this._themeWaveTimers.push(
                         setTimeout(() => {
                             sweepHost.classList.add('is-done');
-                        }, 340),
+                            applySecondaryWork();
+                        }, 280),
                         setTimeout(() => {
                             cleanupThemeCascade();
-                        }, 460)
+                        }, 375)
                     );
                     return;
                 } catch (_) {
@@ -1294,7 +1334,7 @@
                 }
             }
 
-            applyCoreDom(true);
+            applyCoreDom(true, false);
         }
 
         setTheme(themeMode) {
@@ -1648,7 +1688,8 @@
                 }
             });
 
-            // Re-renderizado de la vista activada
+            // Re-renderizado de la vista activada (y limpieza de bandera sucia si estaba pendiente)
+            this._dirtyViews?.delete?.(viewName);
             if (viewName === 'dashboard') {
                 this.renderHeader?.();
                 this.renderDrawer?.();
@@ -1664,7 +1705,6 @@
             }
             if (viewName === 'secret-codes') this.renderVaultInventory();
 
-            window.SegmentedControl?.syncAll?.({ instant: true });
             requestAnimationFrame(() => {
                 this.updateNavIndicators(viewName);
                 if (viewName === 'notes') {
@@ -1673,8 +1713,10 @@
                 window.SegmentedControl?.syncAll?.({ instant: true });
             });
 
-            // Scroll suave hacia la parte superior
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Scroll hacia arriba: instantáneo en APK Android o durante el tutorial para evitar colisión de frames
+            const useInstantScroll = document.documentElement.classList.contains('has-welcome-tour')
+                || document.documentElement.dataset.platform === 'android-apk';
+            window.scrollTo({ top: 0, behavior: useInstantScroll ? 'auto' : 'smooth' });
         }
 
         setupSidebarDrawer() {
@@ -2490,7 +2532,7 @@
                             clearTimeout(this._tourTimer);
                             this._tourTimer = null;
                             window.TourModule.start();
-                        } else if (lastSeenVersion !== '1.7.2') {
+                        } else if (lastSeenVersion !== '1.7.3') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this._changelogTimer = null;
@@ -2538,7 +2580,7 @@
                             clearTimeout(this._tourTimer);
                             this._tourTimer = null;
                             window.TourModule.start();
-                        } else if (lastSeenVersion !== '1.7.2') {
+                        } else if (lastSeenVersion !== '1.7.3') {
                             clearTimeout(this._changelogTimer);
                             this._changelogTimer = setTimeout(() => {
                                 this._changelogTimer = null;
@@ -3324,7 +3366,7 @@
                     modal.classList.remove('flex');
                     document.body.classList.remove('overflow-hidden');
                 }, 200);
-                window.StorageModule.setLastSeenVersion('1.7.2');
+                window.StorageModule.setLastSeenVersion('1.7.3');
                 this.initApkDownloadBanner?.();
             };
 

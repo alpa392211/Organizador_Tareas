@@ -144,7 +144,8 @@ public class MainActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT
         ));
 
-        WebView.setWebContentsDebuggingEnabled(true);
+        boolean isDebuggable = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        WebView.setWebContentsDebuggingEnabled(isDebuggable);
         webView = new WebView(this);
         webView.setBackgroundColor(barColor);
         webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
@@ -478,7 +479,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        WidgetDataSync.updateAllWidgets(this);
+        final android.content.Context appCtx = getApplicationContext();
+        new Thread(() -> {
+            try {
+                WidgetDataSync.updateAllWidgets(appCtx);
+            } catch (Exception ignored) {}
+        }, "widget-pause-sync").start();
     }
 
     private String extractWidgetAction(Intent intent) {

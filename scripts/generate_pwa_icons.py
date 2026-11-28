@@ -21,13 +21,21 @@ def generate_icons(src_path, output_dir, project_root):
     w, h = src.size
     print(f"Source loaded: {w}x{h} ({src_path})")
 
-    # Sample background color near edges: #0c0143 cosmic purple
-    bg_color = (12, 1, 67)
+    # Sample actual corner background color dynamically so padding/maskable blends seamlessly
+    corners = [
+        src.getpixel((2, 2)),
+        src.getpixel((max(0, w - 3), 2)),
+        src.getpixel((2, max(0, h - 3))),
+        src.getpixel((max(0, w - 3), max(0, h - 3)))
+    ]
+    bg_color = tuple(round(sum(c[i] for c in corners) / 4) for i in range(3))
+    print(f"Sampled background color: RGB{bg_color} (#{bg_color[0]:02x}{bg_color[1]:02x}{bg_color[2]:02x})")
 
-    # 2. Base 1024x1024 squared image (pad 20px horizontally on left and right)
-    base_1024 = Image.new('RGB', (1024, 1024), bg_color)
-    paste_x = (1024 - w) // 2
-    base_1024.paste(src, (paste_x, 0))
+    # 2. Base 1024x1024 squared image preserving aspect ratio without cropping
+    side = max(w, h)
+    squared = Image.new('RGB', (side, side), bg_color)
+    squared.paste(src, ((side - w) // 2, (side - h) // 2))
+    base_1024 = squared if side == 1024 else squared.resize((1024, 1024), Image.Resampling.LANCZOS)
 
     # 3. Standard icons (purpose: any)
     for sz in [512, 192]:

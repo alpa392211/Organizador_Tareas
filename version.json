@@ -1,20 +1,17 @@
 {
-  "versionCode": 172,
-  "versionName": "1.7.2",
-  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.2.apk",
-  "sha256": "e2f8d3252c8358f9b7283bdaa241237ebc92b971918e1a1aa1c92681891f3ced",
-  "sizeBytes": 4792050,
+  "versionCode": 173,
+  "versionName": "1.7.3",
+  "apkUrl": "https://raw.githubusercontent.com/alpa392211/Organizador_Tareas/main/downloads/Organizador-v1.7.3.apk",
+  "sha256": "d14258593411ef050f289510001c31b74f3b76a641f9c9eceffad71e904978d0",
+  "sizeBytes": 4663238,
   "releaseDate": "2026-11-28",
   "forceUpdate": false,
   "changelog": [
-    "Nuevo recorrido guiado de bienvenida con efecto Spotlight (máscara inversa, bottom sheet en móvil/tablet vertical, seguimiento dinámico, diálogos escalonados y modo automático)",
-    "Transición Claro ↔ Oscuro renovada: cambio progresivo y rápido bloque por bloque de arriba hacia abajo con barrido limpio del fondo",
-    "Corrección de Liquid Glass en calidad suave y modo rendimiento para que los controles deslizables nunca se vuelvan opacos ni oculten sus etiquetas",
-    "Mayor desenfoque y difuminado en el menú lateral (#sidebar-drawer y #drawer-backdrop)",
-    "Ajustes de Mi foto simplificados: se quitaron Horizontal/Vertical y quedaron únicamente Desenfoque y Oscurecer/Aclarar",
-    "Sonidos de notificación más cálidos y acústicos (menos robóticos) con nuevos canales Android v3",
-    "Calendario mensual y botón de calendario reconstruidos sin lag (sin blurs anidados, selección instantánea en el mismo mes y vista en 2 columnas en tablet/horizontal)",
-    "Optimización integral para tablets y orientación horizontal en cabecera, tareas, ajustes y modales",
-    "Widgets Android más redondeados e interactivos con acciones táctiles específicas y nuevo widget de Calendario Mensual Completo con materias y navegación por mes"
+    "Nuevo ícono oficial adaptativo en Android y PWA en todas las densidades",
+    "Optimización móvil profunda (60 FPS): desactivación de readbacks SVG en Android WebView, render diferido de vistas ocultas, caché de foto de perfil y cero FBOs offscreen sin reducir ninguna función",
+    "Cambio de tema Claro ↔ Oscuro ultra fluido con barrido GPU (transform translate3d) y cascada ligera bloque por bloque sin tormenta de repaints",
+    "Guía de bienvenida Spotlight corregida: encuadre exacto de la cabecera desde cualquier scroll y sin doble oscurecimiento del menú lateral",
+    "Desenfoque real al seleccionar tarjetas (pulsación larga) en APK Android y tarjetas nítidas sin transparencia lavada",
+    "Mayor seguridad en Android: depuración WebView desactivada en producción y eliminación de permisos innecesarios que activaban alertas de Google Play Protect"
   ]
 }

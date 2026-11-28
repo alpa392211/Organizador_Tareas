@@ -124,6 +124,9 @@
         if (!supportsSvgBackdropFilter()) return false;
         if (isReducedTransparency()) return false;
         if (force === 'on') return true;
+        // En APK Android WebView, backdrop-filter: url(#svg) fuerza readback por software en Skia
+        // y reduce los FPS al hacer scroll/tocar. Usar cristal CSS GPU nativo salvo ?lg=on.
+        if (document.documentElement?.dataset?.platform === 'android-apk') return false;
         if (isLowEndDevice()) return false;
         return true;
     }

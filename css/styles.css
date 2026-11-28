@@ -1842,7 +1842,7 @@ html.theme-switching *::after {
     transition: none !important;
 }
 
-/* Capa de barrido SOLO para el fondo (z-index: 2, debajo del contenido en main/header) */
+/* Capa de barrido GPU-only SOLO para el fondo (z-index: 2, debajo del contenido en main/header) */
 .theme-bg-sweep-host {
     position: fixed;
     inset: 0;
@@ -1851,7 +1851,7 @@ html.theme-switching *::after {
     overflow: hidden;
     contain: strict;
     opacity: 1;
-    transition: opacity 110ms ease-out;
+    transition: opacity 90ms ease-out;
 }
 .theme-bg-sweep-host.is-done {
     opacity: 0;
@@ -1868,10 +1868,9 @@ html.theme-switching *::after {
     background-size: cover;
     background-position: center;
     background-color: #e6ebf5;
-    clip-path: inset(0 0 100% 0);
-    -webkit-clip-path: inset(0 0 100% 0);
-    will-change: clip-path;
-    transition: clip-path 340ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-clip-path 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate3d(0, -100%, 0);
+    will-change: transform;
+    transition: transform 270ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .theme-bg-sweep-new.to-dark {
     background-color: #070b15;
@@ -1880,37 +1879,34 @@ html.theme-switching *::after {
     background-color: #e6ebf5;
 }
 .theme-bg-sweep-new.is-sweeping {
-    clip-path: inset(0 0 0% 0);
-    -webkit-clip-path: inset(0 0 0% 0);
+    transform: translate3d(0, 0, 0);
 }
 
-/* Cascada rápida y progresiva de color en cada bloque de información (de arriba hacia abajo) */
+/* Cascada rápida y ligera de arriba hacia abajo sin tormenta de repaints en nodos hijos */
+@keyframes themeBlockCascadeWave {
+    0% {
+        opacity: 0.88;
+        transform: translate3d(0, -3px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+html.theme-cascade-active * {
+    transition: none !important;
+}
+html.theme-cascade-active .theme-bg-sweep-host {
+    transition: opacity 90ms ease-out !important;
+}
+html.theme-cascade-active .theme-bg-sweep-new {
+    transition: transform 270ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
 html.theme-cascade-active .theme-cascade-block {
     transition:
-        background-color 210ms cubic-bezier(0.22, 1, 0.36, 1) var(--theme-cascade-delay, 0ms),
-        border-color 190ms ease var(--theme-cascade-delay, 0ms),
-        color 190ms ease var(--theme-cascade-delay, 0ms),
-        box-shadow 210ms ease var(--theme-cascade-delay, 0ms) !important;
-}
-html.theme-cascade-active .theme-cascade-block h1,
-html.theme-cascade-active .theme-cascade-block h2,
-html.theme-cascade-active .theme-cascade-block h3,
-html.theme-cascade-active .theme-cascade-block h4,
-html.theme-cascade-active .theme-cascade-block h5,
-html.theme-cascade-active .theme-cascade-block p,
-html.theme-cascade-active .theme-cascade-block span,
-html.theme-cascade-active .theme-cascade-block a,
-html.theme-cascade-active .theme-cascade-block button,
-html.theme-cascade-active .theme-cascade-block label,
-html.theme-cascade-active .theme-cascade-block input,
-html.theme-cascade-active .theme-cascade-block select,
-html.theme-cascade-active .theme-cascade-block svg {
-    transition:
-        background-color 200ms cubic-bezier(0.22, 1, 0.36, 1) var(--theme-cascade-delay, 0ms),
-        color 180ms ease var(--theme-cascade-delay, 0ms),
-        border-color 180ms ease var(--theme-cascade-delay, 0ms),
-        fill 180ms ease var(--theme-cascade-delay, 0ms),
-        stroke 180ms ease var(--theme-cascade-delay, 0ms) !important;
+        background-color 140ms ease-out var(--theme-cascade-delay, 0ms),
+        border-color 140ms ease-out var(--theme-cascade-delay, 0ms) !important;
+    animation: themeBlockCascadeWave 175ms cubic-bezier(0.22, 1, 0.36, 1) var(--theme-cascade-delay, 0ms) both;
 }
 
 /* En APK Android: eliminar 10x backdrop-filter + mask-composite en tarjetas apiladas de Configuración para 60 FPS */
@@ -4046,12 +4042,17 @@ html body #vault-reveal-modal .modal-dialog {
     pointer-events: none !important;
     z-index: 10 !important;
     transform-origin: 0 0 !important;
-    box-shadow: 0 26px 52px -12px rgba(15, 23, 42, 0.36), 0 0 0 1.5px rgba(99, 102, 241, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 26px 52px -12px rgba(15, 23, 42, 0.38), 0 0 0 1.5px rgba(99, 102, 241, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
     transition:
-        transform 0.38s cubic-bezier(0.32, 1.25, 0.4, 1),
-        box-shadow 0.28s var(--ease-smooth),
-        opacity 0.22s var(--ease-smooth);
+        transform 0.36s cubic-bezier(0.32, 1.25, 0.4, 1),
+        box-shadow 0.24s var(--ease-smooth),
+        opacity 0.2s var(--ease-smooth);
     will-change: transform;
+}
+html.dark .longpress-card-clone-elevated {
+    background-color: rgba(18, 28, 52, 0.96) !important;
+    box-shadow: 0 26px 52px -12px rgba(2, 6, 23, 0.65), 0 0 0 1.5px rgba(129, 140, 248, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
 .longpress-card-clone-elevated.longpress-clone-cropped {
@@ -5570,10 +5571,17 @@ html.bg-low-motion #app-bg-gradient {
    ======================================================== */
 html.has-welcome-tour,
 body.has-welcome-tour {
-    overflow: hidden !important;
+    /* NO usar overflow:hidden aquí porque rompe position:sticky de <header> en WebView/Chromium;
+       el bloqueo de scroll lo ejecutan los listeners capture-phase en tour.js */
     overscroll-behavior: none !important;
     touch-action: none !important;
     scroll-behavior: auto !important;
+}
+html.has-welcome-tour #drawer-backdrop {
+    opacity: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    pointer-events: none !important;
 }
 html.has-welcome-tour main > * {
     animation: none !important;

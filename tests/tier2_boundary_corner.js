@@ -10,16 +10,16 @@ const APP_PKG_VERSION = require('../package.json').version;
 
 const tests = [
     // =========================================================================
-    // F01: Version Bump 1.7.2 & Scoped Changelog (Boundary & Corner)
+    // F01: Version Bump 1.7.3 & Scoped Changelog (Boundary & Corner)
     // =========================================================================
     {
         id: 'T2_F01_01_semver_strict_pattern',
         feature: 'F01',
-        name: 'package.json version matches strict semver 1.7.2',
+        name: 'package.json version matches strict semver 1.7.3',
         run: async (page, helpers) => {
             const pkgPath = path.join(helpers.PROJECT_ROOT, 'package.json');
             const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-            helpers.assertEqual(pkg.version, '1.7.2', 'package.json version must be 1.7.2');
+            helpers.assertEqual(pkg.version, '1.7.3', 'package.json version must be 1.7.3');
         }
     },
     {
@@ -31,7 +31,7 @@ const tests = [
                 localStorage.setItem('org_escolar_last_version', '');
             });
             const fallback = await page.evaluate(() => {
-                return window.StorageModule?.getLastSeenVersion?.() || '1.7.2';
+                return window.StorageModule?.getLastSeenVersion?.() || '1.7.3';
             });
             helpers.assert(typeof fallback === 'string' && fallback.length > 0, 'Fallback version must be a non-empty string');
         }
@@ -39,14 +39,14 @@ const tests = [
     {
         id: 'T2_F01_03_changelog_modal_dismiss_records_version',
         feature: 'F01',
-        name: 'Dismissing changelog modal records target 1.7.2 version in LocalStorage',
+        name: 'Dismissing changelog modal records target 1.7.3 version in LocalStorage',
         run: async (page, helpers) => {
             await page.evaluate(() => {
                 window.OrganizadorApp?.openChangelogModal?.();
                 document.getElementById('changelog-confirm-btn')?.click();
             });
             const saved = await page.evaluate(() => localStorage.getItem('org_escolar_last_version'));
-            helpers.assertEqual(saved, '1.7.2', 'LocalStorage must record version 1.7.2');
+            helpers.assertEqual(saved, '1.7.3', 'LocalStorage must record version 1.7.3');
         }
     },
     {
@@ -2617,7 +2617,7 @@ const tests = [
                     }
                     const exported = window.StorageModule?.exportJson?.() || '';
 
-                    // Test blur & scrim UI sliders (Horizontal/Vertical focal sliders intentionally removed in v1.7.2)
+                    // Test blur & scrim UI sliders (Horizontal/Vertical focal sliders intentionally removed in v1.7.3)
                     const setSlider = (id, val) => {
                         const el = document.getElementById(id);
                         if (!el) return;
@@ -3161,7 +3161,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3249,7 +3249,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3292,7 +3292,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3334,7 +3334,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -3365,7 +3365,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -5764,7 +5764,7 @@ const tests = [
             await page.evaluate(() => {
                 localStorage.setItem('org_escolar_onboarding_completed_v1', 'true');
                 localStorage.setItem('org_escolar_cycle_configured_v1', 'true');
-                localStorage.setItem('org_escolar_last_version', '1.7.2');
+                localStorage.setItem('org_escolar_last_version', '1.7.3');
                 window.StorageModule?.saveSubjects?.([
                     { id: 'sub_sel_1', name: 'Matemáticas', color: '#4f46e5' }
                 ]);
@@ -5998,7 +5998,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6048,7 +6048,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6111,7 +6111,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6212,7 +6212,7 @@ const tests = [
         }
     },
     // =========================================================================
-    // F33: v1.7.2 Regressions (Drag commit, Nav no-drag, Light clarity, Drawer, Accordion framing, Tour tone, Blur wave)
+    // F33: v1.7.3 Regressions (Drag commit, Nav no-drag, Light clarity, Drawer, Accordion framing, Tour tone, Blur wave)
     // =========================================================================
     {
         id: 'T2_F33_01_v171_drag_nav_light_drawer_settings_tour_theme_perf',
@@ -6225,7 +6225,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
                 window.StorageModule?.unlockCode?.('APOLLO11');
@@ -6399,7 +6399,7 @@ const tests = [
         }
     },
     // =========================================================================
-    // F34: v1.7.2 Regressions (Liquid Glass suave translucency, Sidebar blur, Calendar perf & Tablet split)
+    // F34: v1.7.3 Regressions (Liquid Glass suave translucency, Sidebar blur, Calendar perf & Tablet split)
     // =========================================================================
     {
         id: 'T2_F34_01_v172_glass_suave_sidebar_blur_calendar_perf_tablet',
@@ -6412,7 +6412,7 @@ const tests = [
                 localStorage.setItem('org_escolar_initialized_v3', 'true');
                 window.StorageModule?.setOnboardingCompleted?.(true);
                 window.StorageModule?.setCycleConfigured?.(true);
-                window.StorageModule?.setLastSeenVersion?.('1.7.2');
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
                 window.StorageModule?.setTourCompleted?.(true);
                 window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
             });
@@ -6479,6 +6479,105 @@ const tests = [
             helpers.assertEqual(res.modalCellBlur, 'none', 'Calendar modal day cells must not use nested backdrop-filter');
             helpers.assertTrue(res.hasSubjectsByDay, 'WidgetSyncModule payload must expose subjectsByDay for Monthly Calendar widget');
             helpers.assertTrue(res.docOverflow, 'Tablet viewport must have 0px horizontal overflow');
+        }
+    },
+    // =========================================================================
+    // F35: v1.7.3 Regressions (Tour scrolled header framing, Android long-press blur, GPU sweep, Play Protect hardening)
+    // =========================================================================
+    {
+        id: 'T2_F35_01_v173_tour_header_longpress_blur_gpu_sweep_play_protect',
+        feature: 'F35',
+        name: 'Verify Tour frames sticky header from scrolled Settings, Android APK long-press blurs backdrop with crisp card, GPU transform theme sweep, and Play Protect manifest hardening',
+        run: async (page, helpers) => {
+            const fs = require('fs');
+            const path = require('path');
+            const rootDir = path.resolve(__dirname, '..');
+
+            // 1. Static Android Play Protect hardening verification
+            const manifestXml = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'AndroidManifest.xml'), 'utf8');
+            const mainActivityJava = fs.readFileSync(path.join(rootDir, 'android', 'app', 'src', 'main', 'java', 'com', 'organizador', 'escolar', 'MainActivity.java'), 'utf8');
+            helpers.assertFalse(manifestXml.includes('REQUEST_INSTALL_PACKAGES'), 'AndroidManifest must not request REQUEST_INSTALL_PACKAGES (Play Protect dropper trigger)');
+            helpers.assertFalse(manifestXml.includes('USE_EXACT_ALARM'), 'AndroidManifest must not request restricted USE_EXACT_ALARM');
+            helpers.assertFalse(manifestXml.includes('WAKE_LOCK'), 'AndroidManifest must not request unused WAKE_LOCK');
+            helpers.assertFalse(mainActivityJava.includes('setWebContentsDebuggingEnabled(true)'), 'MainActivity must not unconditionally enable WebView debugging in release');
+
+            // 2. Runtime checks on mobile Android-APK platform
+            await helpers.resetPageState(page);
+            await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+            await page.evaluate(() => {
+                localStorage.setItem('org_escolar_initialized_v3', 'true');
+                window.StorageModule?.setOnboardingCompleted?.(true);
+                window.StorageModule?.setCycleConfigured?.(true);
+                window.StorageModule?.setLastSeenVersion?.('1.7.3');
+                window.StorageModule?.setTourCompleted?.(true);
+                window.StorageModule?.setAcademicCycle?.('2026-08-10', '2026-12-18');
+                window.StorageModule?.addSubject?.({ name: 'Cibernetica 1', color: '#4f46e5', days: ['lun', 'vie'], startTime: '09:00', endTime: '11:00' });
+            });
+            await page.reload({ waitUntil: 'load' });
+            await new Promise(r => setTimeout(r, 150));
+
+            const res = await page.evaluate(async () => {
+                document.documentElement.dataset.platform = 'android-apk';
+                window.LiquidGlassModule?.refreshAll?.();
+
+                // A. Android APK disables Skia SVG displacement readback
+                const lgApkCap = window.LiquidGlassModule?.getCapabilities?.();
+
+                // B. Start Welcome Tour from scrolled-down Settings -> Step 2 (header) must frame actual sticky header (>= 44px tall)
+                window.OrganizadorApp?.switchView?.('settings');
+                window.scrollTo(0, 1200);
+                window.TourModule?.start?.({ force: true, startIndex: 0 });
+                window.TourModule?.goTo?.(1);
+                await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                const spotRect = document.querySelector('.wt-spotlight')?.getBoundingClientRect();
+                const hdrRect = document.querySelector('header')?.getBoundingClientRect();
+                window.TourModule?.close?.(true);
+
+                // C. Long-press CardContextMenu on android-apk: backdrop MUST apply blur AND elevated clone must be opaque (>= 0.9)
+                window.OrganizadorApp?.switchView?.('subjects');
+                const subCard = document.querySelector('#subjects-grid .subject-card');
+                window.CardContextMenu?.show?.({ targetEl: subCard, title: 'Cibernetica 1', onEdit: () => {}, onDelete: () => {} });
+                await new Promise(r => requestAnimationFrame(r));
+                const bdStyle = getComputedStyle(document.getElementById('card-dynamic-popup-backdrop'));
+                const bdBlur = bdStyle.backdropFilter || bdStyle.webkitBackdropFilter || '';
+                const cloneEl = document.querySelector('.longpress-card-clone-elevated');
+                const cloneBg = cloneEl ? getComputedStyle(cloneEl).backgroundColor : '';
+                window.CardContextMenu?.close?.();
+
+                // D. GPU transform theme sweep (no clip-path animation)
+                const cssCheck = (() => {
+                    window.OrganizadorApp?.toggleTheme?.();
+                    const sweepNew = document.querySelector('.theme-bg-sweep-new');
+                    const willChange = sweepNew ? getComputedStyle(sweepNew).willChange : '';
+                    return { hasSweepNew: Boolean(sweepNew), willChange };
+                })();
+                await new Promise(r => setTimeout(r, 450));
+                const sweepCleaned = !document.querySelector('.theme-bg-sweep-host');
+
+                delete document.documentElement.dataset.platform;
+                window.LiquidGlassModule?.refreshAll?.();
+
+                return {
+                    apkRefractionOff: lgApkCap && lgApkCap.refractionActive === false,
+                    spotHeight: spotRect ? Math.round(spotRect.height) : 0,
+                    spotTop: spotRect ? Math.round(spotRect.top) : -1,
+                    hdrHeight: hdrRect ? Math.round(hdrRect.height) : 0,
+                    bdBlur,
+                    cloneBg,
+                    hasSweepNew: cssCheck.hasSweepNew,
+                    willChange: cssCheck.willChange,
+                    sweepCleaned
+                };
+            });
+
+            await page.setViewport({ width: 1280, height: 800, isMobile: false, hasTouch: false });
+            await helpers.resetPageState(page);
+
+            helpers.assertTrue(res.apkRefractionOff, 'Android APK must disable heavy SVG displacement readback by default for 60 FPS');
+            helpers.assertTrue(res.spotHeight >= 44 && res.spotTop >= 0 && res.spotTop < 40, `Tour step 2 header spotlight must frame visible sticky header cleanly (got top=${res.spotTop}, height=${res.spotHeight}, hdr=${res.hdrHeight})`);
+            helpers.assertIncludes(res.bdBlur, 'blur', `Android APK long-press backdrop must apply blur (got "${res.bdBlur}")`);
+            helpers.assertTrue(res.cloneBg.includes('0.97') || res.cloneBg.includes('0.96') || res.cloneBg.startsWith('rgb('), `Elevated long-press card clone must stay crisp and opaque (got "${res.cloneBg}")`);
+            helpers.assertTrue(res.hasSweepNew && res.willChange.includes('transform') && res.sweepCleaned, `Theme sweep must animate GPU transform and clean up cleanly (willChange="${res.willChange}")`);
         }
     }
 ];

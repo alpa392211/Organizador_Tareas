@@ -659,8 +659,12 @@ window.CardContextMenu = {
 
                 const computed = window.getComputedStyle(targetEl);
                 if (computed) {
-                    if (computed.backgroundColor && computed.backgroundColor !== 'rgba(0, 0, 0, 0)') {
-                        clone.style.backgroundColor = computed.backgroundColor;
+                    const bg = computed.backgroundColor || '';
+                    const rgbaMatch = bg.match(/rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*([\d.]+)\s*\)/);
+                    const alpha = rgbaMatch ? parseFloat(rgbaMatch[1]) : (bg === 'transparent' ? 0 : 1);
+                    // Solo copiar fondo si es prácticamente sólido; de lo contrario usar el fondo elevado nítido del clon
+                    if (bg && bg !== 'rgba(0, 0, 0, 0)' && alpha >= 0.94) {
+                        clone.style.backgroundColor = bg;
                     }
                     if (computed.color) {
                         clone.style.color = computed.color;

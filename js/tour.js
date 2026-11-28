@@ -425,12 +425,32 @@
         }
     }
 
+    function scrollInstantTo(top = 0) {
+        const html = document.documentElement;
+        const prevBehavior = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        try {
+            window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'instant' });
+        } catch (_) {
+            window.scrollTo(0, Math.max(0, top));
+        }
+        html.style.scrollBehavior = prevBehavior;
+    }
+
     function frameTargetInstantly(target, step) {
-        if (!target || step.fixedTarget) return;
+        if (!target) return;
+        if (step.id === 'header') {
+            if (window.scrollY > 0 || target.getBoundingClientRect().top < 0) {
+                scrollInstantTo(0);
+            }
+            return;
+        }
+        if (step.fixedTarget) return;
         const vw = window.innerWidth || 390;
         const vh = window.innerHeight || 844;
         const headerEl = document.querySelector('header');
-        const safeTop = (headerEl ? headerEl.getBoundingClientRect().bottom : 68) + 12;
+        const hRect = headerEl ? headerEl.getBoundingClientRect() : null;
+        const safeTop = (hRect && hRect.bottom > 10 && hRect.bottom < vh * 0.35 ? hRect.bottom : 68) + 12;
         const mobile = vw <= MOBILE_BREAKPOINT;
         const cardHeight = mobile && cardEl ? Math.min(vh * 0.48, cardEl.offsetHeight || 240) : 0;
         const safeBottom = mobile ? (vh - cardHeight - 24) : (vh - 24);
@@ -438,15 +458,7 @@
         const rect = target.getBoundingClientRect();
         if (rect.top < safeTop || rect.bottom > safeBottom) {
             const targetScrollTop = Math.max(0, window.scrollY + rect.top - safeTop - 8);
-            const html = document.documentElement;
-            const prevBehavior = html.style.scrollBehavior;
-            html.style.scrollBehavior = 'auto';
-            try {
-                window.scrollTo({ top: targetScrollTop, left: 0, behavior: 'instant' });
-            } catch (_) {
-                window.scrollTo(0, targetScrollTop);
-            }
-            html.style.scrollBehavior = prevBehavior;
+            scrollInstantTo(targetScrollTop);
         }
     }
 
@@ -469,7 +481,11 @@
 
         rootEl.classList.remove('is-centered-step');
 
-        const rawRect = target.getBoundingClientRect();
+        let rawRect = target.getBoundingClientRect();
+        if (step.id === 'header' && (rawRect.top < -4 || rawRect.bottom < 32)) {
+            scrollInstantTo(0);
+            rawRect = target.getBoundingClientRect();
+        }
         const pad = mobile ? 4 : 6;
         const edge = 2;
 
@@ -658,6 +674,9 @@
             if (window.OrganizadorApp.currentView !== step.previewAction) {
                 window.OrganizadorApp.switchView(step.previewAction);
             }
+            scrollInstantTo(0);
+        } else if (step.id === 'header') {
+            scrollInstantTo(0);
         }
         if (step.openSidebarAlways || (step.openSidebarMobile && isMobileSheetLayout())) {
             openSidebarForTour();
@@ -834,7 +853,8 @@
             isAutoPlaying = Boolean(opts.auto);
 
             document.documentElement.classList.add('has-welcome-tour');
-            document.body.classList.add('has-welcome-tour', 'overflow-hidden');
+            document.body.classList.add('has-welcome-tour');
+            scrollInstantTo(0);
 
             wrap.classList.remove('hidden');
             wrap.classList.add('active');
